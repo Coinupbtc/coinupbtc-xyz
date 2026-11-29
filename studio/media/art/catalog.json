@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "coastal-lighthouse",
+    "title": "Twilight Lighthouse",
+    "src": "media/art/coastal-lighthouse.webp",
+    "native": "2752\u00d71536",
+    "model": "MiniMax-H3-Image",
+    "elapsed": "16.9 s",
+    "prompt": "A realistic vertical photograph of a single lighthouse standing on a wave-cut rocky coast at dusk. The tapered tower rises from weathered granite outcrops, its pale plaster walls dimming to grey in the twilight, with a dark iron gallery railing and a lantern room at the top glowing warm amber from within, its light spilling through the glazing and throwing a faint soft beam over the sea. At the tower's base, a small stone keeper's cottage shows one warmly lit window, its orange glow reflecting on wet rock nearby. Tide pools and dark, salt-stained boulders fill the foreground and catch warm reflections from the windows, while gentle waves break into thin white spray against the rocks. The sky is deep dusk blue overhead, fading into a narrow band of burnt orange and rose along the horizon just behind the tower, streaked with thin clouds and the first faint stars. Shot from a low vantage point on the rocks slightly above the waterline, with a 35mm photographic look, a tripod steadied exposure that smooths the moving water slightly, cool ambient twilight contrasting with the warm interior light, natural grain, and physically plausible tower proportions and lighting."
+  },
+  {
+    "slug": "tonkotsu-ramen",
+    "title": "Tonkotsu Ramen",
+    "src": "media/art/tonkotsu-ramen.webp",
+    "native": "2752\u00d71536",
+    "model": "MiniMax-H3-Image",
+    "elapsed": "16.6 s",
+    "prompt": "A top-down food photograph shot directly overhead, centered on a deep ceramic ramen bowl with a charcoal-gray glazed exterior, resting on a rustic table of warm oak planks with visible wood grain. The golden, slightly cloudy broth holds a swirl of wavy egg noodles, two slices of chashu pork with marbled fat edges, a halved soft-boiled ajitama egg with a jammy orange yolk, a narutomaki fish cake showing its pink spiral, bright green scallion rings, a dark sheet of nori tucked at one side, menma bamboo shoots, and a light scatter of black sesame seeds. Delicate white steam rises from the hot broth, curling into soft translucent wisps that drift across the upper rim of the bowl and gently haze the nearest noodles. A pair of wooden chopsticks and a small wooden spoon rest on the table just beside the bowl's edge. Soft diffused daylight falls from the upper left, casting a gentle warm shadow off the bowl's lower right, with crisp detail at the center and a natural, shallow falloff toward the frame edges in the style of clean editorial food photography."
+  },
+  {
+    "slug": "drones-dusk",
+    "title": "Suburban Dusk Patrol",
+    "src": "media/art/drones-dusk.webp",
+    "native": "2752\u00d71536",
+    "model": "MiniMax-H3-Image",
+    "elapsed": "16.4 s",
+    "prompt": "A quiet American suburban street at night seen from above at rooftop height: identical small houses with warm glowing windows, neat lawns, a parked minivan, and dozens of small grey military drones with blinking red lights hovering low over the rooftops in a loose swarm, one hovering right outside a child's lit bedroom window. Cold blue moonlight, light fog, deep shadows. Quiet, eerie, cinematic 35mm music video still, sharp detail."
+  },
+  {
+    "slug": "cypress-bayou",
+    "title": "Moonlit Cypress Bayou",
+    "src": "media/art/cypress-bayou.webp",
+    "native": "2752\u00d71536",
+    "model": "MiniMax-H3-Image",
+    "elapsed": "15.8 s",
+    "prompt": "Black still bayou water at night between dark cypress trunks and hanging Spanish moss, a low moon behind thin cloud, mist drifting low over the surface. Far across the water the red flicker of a motel neon sign reflects in long broken streaks on the ripples. Dead still, heavy and humid, deep blacks, faint moonlight silver on the moss. Cinematic 35mm music video still, sharp detail, filmic grain."
+  },
+  {
+    "slug": "neon-vacancy",
+    "title": "Roadside Vacancy",
+    "src": "media/art/neon-vacancy.webp",
+    "native": "2752\u00d71536",
+    "model": "MiniMax-H3-Image",
+    "elapsed": "16.2 s",
+    "prompt": "A buzzing red neon VACANCY sign bolted above the office of a decaying roadside motel at night, half its letters dead and dark, mounted on peeling rain-stained stucco crawling with shadow. Moths spiral in the red glow, wet asphalt below reflects the sign in long broken streaks, a flickering blue pool of light from a vending machine at the edge of frame. Deep black night sky, humid haze, high contrast. Cinematic 35mm music video still, sharp detail, filmic grain."
+  },
+  {
+    "slug": "night-stadium",
+    "title": "Stadium of Screens",
+    "src": "media/art/night-stadium.webp",
+    "native": "2752\u00d71536",
+    "model": "MiniMax-H3-Image",
+    "elapsed": "15.8 s",
+    "prompt": "A wide, symmetrical photograph of a vast dim stadium crowd at night where every single person holds a smartphone directly in front of their face, faces lit cold blue by the screens, nobody looking up, rows of identical glowing rectangles stretching into the dark haze, a few scattered red emergency lights on the ceiling, a stage barely visible in the far distance. Cold blue and deep shadow, eerie, satirical, cinematic 35mm music video still, sharp detail."
+  }
+]

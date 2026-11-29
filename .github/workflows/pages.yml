@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html 404.html favicon.ico CNAME robots.txt sitemap.xml .nojekyll _site/
-          cp -r assets notes _site/
+          cp -r assets notes studio _site/
           cp -r demos _site/
           rm -rf _site/demos/host/docs _site/demos/host/CONTRACT.md _site/demos/host/NOTES.md
       - uses: actions/upload-pages-artifact@v3

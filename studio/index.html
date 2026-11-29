@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Local AI Studio · coinupbtc.xyz</title>
+  <meta name="description" content="Short films, 2.7K stills and original music rendered 100% locally on home NVIDIA DGX Sparks: MiniMax H3 video, MiniMax-H3-Image (15.8–16.9 s/frame), and MiniMax Music 3.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080c0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Lab">
+  <meta property="og:title" content="Local AI Studio · coinupbtc.xyz">
+  <meta property="og:description" content="4 short films, 4 original songs with a live Web Audio FFT analyzer, and 6 native 2.7K stills — rendered locally on home DGX Sparks. Zero cloud.">
+  <meta property="og:url" content="https://coinupbtc.xyz/studio/">
+  <meta property="og:image" content="https://coinupbtc.xyz/studio/media/art/studio-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@coinupbtc">
+  <meta name="twitter:image" content="https://coinupbtc.xyz/studio/media/art/studio-og.jpg">
+  <link rel="canonical" href="https://coinupbtc.xyz/studio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b52'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f5f7f6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('coinupbtc-theme'); } catch (e) {}
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/lab.css">
+  <style>
+    :root {
+      --step--2: 0.72rem; --step--1: 0.8125rem; --step-0: 1.01rem; --step-1: 1.2rem;
+      --step-2: clamp(1.48rem, 1.2rem + 1vw, 1.9rem);
+      --step-3: clamp(2.1rem, 1.35rem + 3vw, 3.4rem);
+      --wrap: 74rem;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --glass-bar: rgba(243, 246, 244, 0.82);
+      --rule-strong: rgba(9, 104, 78, 0.3);
+      --accent-glow: rgba(9, 104, 78, 0.14);
+      --grid-dot: rgba(15, 23, 21, 0.08);
+      --shadow-card: 0 1px 2px rgba(10, 20, 17, 0.04), 0 14px 32px -18px rgba(10, 20, 17, 0.14);
+      --shadow-lift: 0 2px 6px rgba(10, 20, 17, 0.06), 0 24px 48px -20px rgba(9, 104, 78, 0.24);
+    }
+    @media (prefers-color-scheme: dark) {
+      html:root:not([data-theme="light"]) {
+        --surface-glass: rgba(16, 24, 21, 0.8);
+        --glass-bar: rgba(8, 12, 11, 0.8);
+        --rule-strong: rgba(62, 232, 168, 0.34);
+        --accent-glow: rgba(62, 232, 168, 0.17);
+        --grid-dot: rgba(145, 210, 185, 0.11);
+        --shadow-card: 0 1px 0 rgba(255,255,255,0.03) inset, 0 18px 40px -24px rgba(0,0,0,0.75);
+        --shadow-lift: 0 1px 0 rgba(62,232,168,0.14) inset, 0 28px 60px -24px rgba(0,0,0,0.88), 0 0 38px -12px rgba(62,232,168,0.25);
+      }
+    }
+    html:root[data-theme="dark"] {
+      --surface-glass: rgba(16, 24, 21, 0.8);
+      --glass-bar: rgba(8, 12, 11, 0.8);
+      --rule-strong: rgba(62, 232, 168, 0.34);
+      --accent-glow: rgba(62, 232, 168, 0.17);
+      --grid-dot: rgba(145, 210, 185, 0.11);
+      --shadow-card: 0 1px 0 rgba(255,255,255,0.03) inset, 0 18px 40px -24px rgba(0,0,0,0.75);
+      --shadow-lift: 0 1px 0 rgba(62,232,168,0.14) inset, 0 28px 60px -24px rgba(0,0,0,0.88), 0 0 38px -12px rgba(62,232,168,0.25);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background-color: var(--ink);
+      background-image:
+        radial-gradient(960px 520px at 78% -4%, var(--accent-glow), transparent 60%),
+        radial-gradient(820px 460px at 14% 6%, color-mix(in srgb, var(--cool) 12%, transparent), transparent 60%),
+        radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      color: var(--paper); font: 400 var(--step-0)/1.6 var(--font-body);
+      overflow-x: clip;
+    }
+    a { color: var(--acid); text-underline-offset: 0.2em; }
+    :focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; border-radius: 3px; }
+    h1, h2, h3, p { margin: 0; }
+    img { max-width: 100%; display: block; }
+    .wrap {
+      max-width: var(--wrap); margin-inline: auto;
+      padding-left: max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
+    }
+    .label { font: 500 var(--step--2)/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+
+    /* Header */
+    .header-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--glass-bar); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .top { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; padding-block: 0.85rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; font: 600 1.125rem/1 var(--font-display); color: var(--paper); text-decoration: none; margin-right: auto; }
+    .brand-mark { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; background: linear-gradient(135deg, var(--acid), var(--cool)); color: var(--ink); }
+    .brand span.sub { color: var(--mute); font-weight: 500; }
+    .top nav { display: flex; gap: 0.15rem 1.15rem; flex-wrap: wrap; align-items: center; }
+    .top nav a { color: var(--paper-2); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 0.4rem 0.15rem; }
+    .top nav a:hover { color: var(--acid); }
+    .pill-btn {
+      font: 500 var(--step--2)/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--paper-2); background: var(--surface-glass); border: 1px solid var(--line);
+      border-radius: 999px; padding: 0.48rem 0.78rem; min-height: 34px; cursor: pointer;
+    }
+    .pill-btn:hover { color: var(--acid); border-color: var(--rule-strong); }
+
+    /* Hero */
+    .hero { padding-block: clamp(2.2rem, 5vw, 3.8rem) clamp(1.8rem, 3.5vw, 2.6rem); display: grid; gap: 1.1rem; }
+    .kicker {
+      justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.34rem 0.75rem; border-radius: 999px;
+      background: var(--acid-soft); border: 1px solid var(--rule-strong);
+      font: 600 var(--step--2)/1.2 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--acid);
+    }
+    .led { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 8px var(--acid); }
+    .hero h1 { font-size: var(--step-3); max-width: 22ch; line-height: 1.09; }
+    .hero h1::after { content: none; }
+    .hero h1 .hl { background: linear-gradient(120deg, var(--acid), var(--cool)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lede { max-width: 60ch; color: var(--paper-2); font-size: clamp(1rem, 0.94rem + 0.3vw, 1.14rem); }
+    .spec-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface-glass); overflow: hidden;
+      margin-top: 0.4rem;
+    }
+    .spec-strip div { padding: 0.9rem 1.15rem; }
+    .spec-strip div + div { border-left: 1px solid var(--line); }
+    .spec-strip strong { display: block; font: 600 0.95rem/1.3 var(--font-mono); color: var(--paper); margin-top: 0.2rem; }
+    .spec-strip span { font-size: 0.85rem; color: var(--mute); }
+
+    /* Sections */
+    section { padding-block: clamp(2.2rem, 4.8vw, 3.6rem); border-top: 1px solid var(--line); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .sec-head h2 { font-size: var(--step-2); margin-top: 0.3rem; }
+    .sec-head p.sub { color: var(--mute); margin-top: 0.35rem; max-width: 58ch; }
+    .sec-pill { font: 600 var(--step--2)/1 var(--font-mono); color: var(--acid); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.65rem; border-radius: 999px; background: var(--acid-soft); border: 1px solid var(--rule-strong); }
+
+    /* 01 Cinema Theater */
+    .theater {
+      border-radius: 16px; border: 1px solid var(--rule-strong);
+      background: var(--surface-glass); box-shadow: var(--shadow-lift); overflow: hidden;
+    }
+    .theater-bezel {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      padding: 0.7rem 1.1rem; border-bottom: 1px solid var(--line);
+      background: var(--ink-3); font: 500 0.74rem/1.2 var(--font-mono); color: var(--mute);
+    }
+    .theater-bezel strong { color: var(--paper); }
+    .theater-stage {
+      position: relative; background: #050807; aspect-ratio: 16 / 9; max-height: 540px; width: 100%;
+      display: grid; place-items: center;
+    }
+    .theater-stage video { width: 100%; height: 100%; object-fit: contain; display: block; background: #050807; }
+    .theater-caption {
+      padding: 0.95rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+    }
+    .theater-caption h3 { font-size: 1.15rem; }
+    .theater-caption p { color: var(--mute); font-size: 0.92rem; margin-top: 0.2rem; }
+    .reel-grid {
+      margin-top: 1rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem;
+    }
+    .reel-card {
+      text-align: left; cursor: pointer; padding: 0; overflow: hidden;
+      border-radius: 11px; border: 1px solid var(--line); background: var(--surface-glass);
+      color: var(--paper); display: grid; transition: all 160ms ease;
+    }
+    .reel-card:hover { border-color: var(--rule-strong); transform: translateY(-2px); }
+    .reel-card[aria-pressed="true"] { border-color: var(--acid); box-shadow: 0 0 0 1px var(--acid), 0 12px 30px -16px var(--acid); }
+    .reel-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #050807; }
+    .reel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .reel-dur {
+      position: absolute; right: 7px; bottom: 7px; padding: 2px 6px; border-radius: 4px;
+      background: rgba(5, 9, 8, 0.84); color: #ebf2ee; font: 600 0.68rem/1.2 var(--font-mono);
+    }
+    .reel-meta { padding: 0.7rem 0.8rem; display: grid; gap: 0.2rem; }
+    .reel-meta strong { font-size: 0.92rem; font-weight: 600; }
+    .reel-meta small { font: 500 0.72rem/1.2 var(--font-mono); color: var(--mute); }
+
+    /* 02 Live Audio FFT Deck */
+    .audio-deck {
+      border-radius: 16px; border: 1px solid var(--rule-strong);
+      background: var(--surface-glass); box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .fft-stage { position: relative; height: 180px; background: color-mix(in srgb, var(--ink) 88%, #000); border-bottom: 1px solid var(--line); }
+    .fft-stage canvas { width: 100%; height: 100%; display: block; }
+    .fft-hud {
+      position: absolute; top: 10px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      pointer-events: none; font: 600 0.7rem/1.2 var(--font-mono); color: var(--mute);
+    }
+    .fft-hud strong { color: var(--acid); }
+    .deck-controls {
+      padding: 1rem 1.2rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.85rem 1.15rem; align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .play-btn {
+      min-width: 96px; min-height: 44px; padding: 0.6rem 1rem; border-radius: 8px; border: 0; cursor: pointer;
+      background: linear-gradient(135deg, var(--acid), color-mix(in srgb, var(--acid) 72%, var(--cool)));
+      color: var(--ink); font: 600 0.85rem/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .play-btn:hover { filter: brightness(1.08); }
+    .scrub-col { display: grid; gap: 0.35rem; }
+    .now-title { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .now-title strong { font-size: 0.98rem; }
+    .now-title span { font: 500 0.76rem/1 var(--font-mono); color: var(--mute); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--acid); cursor: pointer; }
+    .vol-wrap { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.72rem/1 var(--font-mono); color: var(--mute); width: 118px; }
+    .track-list { list-style: none; margin: 0; padding: 0.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .track-btn {
+      width: 100%; text-align: left; cursor: pointer; padding: 0.8rem 0.95rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--ink-3); color: var(--paper);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      transition: all 150ms ease;
+    }
+    .track-btn:hover { border-color: var(--rule-strong); }
+    .track-btn[aria-pressed="true"] { background: var(--acid-soft); border-color: var(--acid); }
+    .track-btn strong { display: block; font-size: 0.95rem; }
+    .track-btn small { font: 500 0.74rem/1.2 var(--font-mono); color: var(--mute); }
+    .track-dur { font: 600 0.76rem/1 var(--font-mono); color: var(--acid); font-variant-numeric: tabular-nums; }
+
+    /* 03 2.7K Art Gallery */
+    .art-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    .art-card {
+      padding: 0; text-align: left; cursor: pointer; overflow: hidden;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--surface-glass);
+      color: var(--paper); box-shadow: var(--shadow-card); display: grid;
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .art-card:hover { transform: translateY(-3px); border-color: var(--rule-strong); box-shadow: var(--shadow-lift); }
+    .art-img-wrap { aspect-ratio: 16 / 9; overflow: hidden; background: #050807; }
+    .art-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
+    .art-card:hover .art-img-wrap img { transform: scale(1.03); }
+    .art-meta { padding: 0.85rem 0.95rem; display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+    .art-meta strong { font-size: 0.96rem; font-weight: 600; }
+    .art-meta span { font: 500 0.72rem/1 var(--font-mono); color: var(--acid); white-space: nowrap; }
+
+    /* Lightbox Modal */
+    .lb-backdrop {
+      position: fixed; inset: 0; z-index: 95; display: none; place-items: center; padding: 18px;
+      background: rgba(4, 8, 7, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .lb-backdrop[data-open="true"] { display: grid; }
+    .lb-box {
+      width: min(980px, 100%); max-height: 90vh; overflow: auto;
+      background: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: 14px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.7);
+    }
+    .lb-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--line);
+      font: 600 0.8rem/1.2 var(--font-mono);
+    }
+    .lb-close { background: var(--ink-3); border: 1px solid var(--line); color: var(--mute); border-radius: 6px; padding: 0.35rem 0.65rem; font: 600 0.72rem/1 var(--font-mono); cursor: pointer; }
+    .lb-box img { width: 100%; height: auto; background: #050807; }
+    .lb-info { padding: 1rem 1.15rem; display: grid; gap: 0.55rem; }
+    .lb-specs { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font: 600 0.74rem/1.2 var(--font-mono); color: var(--acid); }
+    .lb-prompt { color: var(--paper-2); font-size: 0.9rem; line-height: 1.55; }
+
+    footer {
+      padding-block: 2rem 3rem; border-top: 1px solid var(--line);
+      color: var(--mute); font: 400 0.86rem/1.5 var(--font-mono);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
+    }
+    footer a { color: var(--mute); }
+    footer a:hover { color: var(--acid); }
+
+    @media (max-width: 880px) {
+      .reel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-strip { grid-template-columns: 1fr; }
+      .spec-strip div + div { border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 640px) {
+      .deck-controls { grid-template-columns: 1fr; }
+      .track-list, .art-grid { grid-template-columns: 1fr; }
+      .vol-wrap { width: 100%; }
+      .top nav { order: 3; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.001ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5,3 13,8 5,13"/></svg>
+          </span>
+          Coinupbtc <span class="sub">· Studio</span>
+        </a>
+        <nav aria-label="Studio">
+          <a href="#cinema">Films</a>
+          <a href="#audio">Music</a>
+          <a href="#art">2.7K Art</a>
+          <a href="/">The Lab</a>
+          <a href="https://coinupbtc.com/">coinupbtc.com</a>
+        </nav>
+        <button class="pill-btn" id="theme-toggle" type="button" aria-pressed="false">Theme</button>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <div class="hero">
+        <span class="kicker"><i class="led" aria-hidden="true"></i>100% local renders · NVIDIA DGX Spark cluster · zero cloud APIs</span>
+        <h1>Films, music, and 2.7K art rendered <span class="hl">on hardware at home</span></h1>
+        <p class="lede">Everything on this page was generated on my local NVIDIA DGX Spark machines — no cloud video services, no Suno, no hosted image APIs. Every frame, note, and render time is recorded straight from the local library.</p>
+        <div class="spec-strip">
+          <div><span class="label">Video</span><strong>MiniMax H3 (local)</strong><span>4 short films with audio</span></div>
+          <div><span class="label">Audio</span><strong>MiniMax Music 3 (local)</strong><span>4 full tracks · live Web Audio FFT</span></div>
+          <div><span class="label">Stills</span><strong>MiniMax-H3-Image (local)</strong><span>2752×1536 native · 15.8–16.9 s/frame</span></div>
+        </div>
+      </div>
+
+      <!-- 01 CINEMA REEL -->
+      <section id="cinema" aria-labelledby="cinema-h">
+        <div class="sec-head">
+          <div>
+            <p class="label">01 · Cinema Reel</p>
+            <h2 id="cinema-h">Short films rendered locally with MiniMax H3</h2>
+            <p class="sub">Pick any reel below. Streams directly from static H.264 with native audio.</p>
+          </div>
+          <span class="sec-pill">4 local films</span>
+        </div>
+
+        <div class="theater">
+          <div class="theater-bezel">
+            <span id="vid-bezel-title"><strong>Four Sparks</strong> · Hardware Product Film</span>
+            <span id="vid-bezel-spec">MINIMAX H3 · 13.5 s · H.264 + AAC · LOCAL</span>
+          </div>
+          <div class="theater-stage">
+            <video id="main-video" controls playsinline preload="metadata" poster="media/video/four-sparks.webp">
+              <source id="main-video-src" src="media/video/four-sparks.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="theater-caption">
+            <div>
+              <h3 id="vid-title">Four Sparks</h3>
+              <p id="vid-desc">Four matte-black DGX Sparks on a wood desk, macro QSFP DAC cable latch, and a live telemetry monitor — rendered by the machines themselves.</p>
+            </div>
+            <span class="label" id="vid-meta">768×448 · 13.5 s</span>
+          </div>
+        </div>
+
+        <div class="reel-grid" role="group" aria-label="Select local short film">
+          <button class="reel-card" type="button" data-vid="four-sparks" aria-pressed="true">
+            <div class="reel-thumb"><img src="media/video/four-sparks.webp" alt="Four Sparks hardware film"><span class="reel-dur">0:14</span></div>
+            <div class="reel-meta"><strong>Four Sparks</strong><small>Hardware reel · H3</small></div>
+          </button>
+          <button class="reel-card" type="button" data-vid="hummingbird" aria-pressed="false">
+            <div class="reel-thumb"><img src="media/video/hummingbird.webp" alt="Hummingbird macro film"><span class="reel-dur">0:26</span></div>
+            <div class="reel-meta"><strong>Hummingbird</strong><small>Macro cinema · dawn chorus</small></div>
+          </button>
+          <button class="reel-card" type="button" data-vid="storm-light" aria-pressed="false">
+            <div class="reel-thumb"><img src="media/video/storm-light.webp" alt="Storm Light lighthouse film"><span class="reel-dur">0:29</span></div>
+            <div class="reel-meta"><strong>Storm Light</strong><small>Coastal lighthouse · storm audio</small></div>
+          </button>
+          <button class="reel-card" type="button" data-vid="neon-koi" aria-pressed="false">
+            <div class="reel-thumb"><img src="media/video/neon-koi.webp" alt="Neon Koi Alley film"><span class="reel-dur">0:35</span></div>
+            <div class="reel-meta"><strong>Neon Koi Alley</strong><small>Holographic koi · rainy alley</small></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 02 AUDIO DECK -->
+      <section id="audio" aria-labelledby="audio-h">
+        <div class="sec-head">
+          <div>
+            <p class="label">02 · Local Audio Deck</p>
+            <h2 id="audio-h">Original tracks from local MiniMax Music 3</h2>
+            <p class="sub">Four full-length genres generated on local Spark hardware. Press play to drive the live 64-band Web Audio FFT analyzer and oscilloscope.</p>
+          </div>
+          <span class="sec-pill">Live Web Audio FFT</span>
+        </div>
+
+        <div class="audio-deck">
+          <div class="fft-stage">
+            <canvas id="fft-canvas" aria-hidden="true"></canvas>
+            <div class="fft-hud">
+              <span>ANALYZER · <strong id="fft-state">STANDBY</strong></span>
+              <span id="fft-peak">FFT 256 · 64 BANDS</span>
+            </div>
+          </div>
+          <div class="deck-controls">
+            <button class="play-btn" id="audio-play" type="button">Play ▶</button>
+            <div class="scrub-col">
+              <div class="now-title">
+                <strong id="now-track">Highway Glow · Alt-Rock</strong>
+                <span id="now-time">0:00 / 2:45</span>
+              </div>
+              <input id="audio-scrub" type="range" min="0" max="1000" value="0" aria-label="Track position">
+            </div>
+            <label class="vol-wrap">VOL <input id="audio-vol" type="range" min="0" max="1" step="0.02" value="0.85" aria-label="Volume"></label>
+          </div>
+          <ul class="track-list" role="group" aria-label="Select track">
+            <li><button class="track-btn" type="button" data-track="0" aria-pressed="true"><div><strong>Highway Glow</strong><small>Alt-Rock · MiniMax Music 3 (local)</small></div><span class="track-dur">2:45</span></button></li>
+            <li><button class="track-btn" type="button" data-track="1" aria-pressed="false"><div><strong>Neon Nights</strong><small>Hip-Hop / 808 · MiniMax Music 3 (local)</small></div><span class="track-dur">2:08</span></button></li>
+            <li><button class="track-btn" type="button" data-track="2" aria-pressed="false"><div><strong>Summer Nights</strong><small>Synth-Pop · MiniMax Music 3 (local)</small></div><span class="track-dur">2:36</span></button></li>
+            <li><button class="track-btn" type="button" data-track="3" aria-pressed="false"><div><strong>Edge of Everything</strong><small>Epic Orchestral · MiniMax Music 3 (local)</small></div><span class="track-dur">1:37</span></button></li>
+          </ul>
+          <audio id="studio-audio" preload="none" crossorigin="anonymous"></audio>
+        </div>
+      </section>
+
+      <!-- 03 2.7K ART GALLERY -->
+      <section id="art" aria-labelledby="art-h">
+        <div class="sec-head">
+          <div>
+            <p class="label">03 · 2.7K Stills Gallery</p>
+            <h2 id="art-h">Native 2752×1536 frames from MiniMax-H3-Image</h2>
+            <p class="sub">Every image rendered locally in ~16 seconds. Click any frame to inspect the full resolution, render time, and exact prompt.</p>
+          </div>
+          <span class="sec-pill">6 native 2.7K stills</span>
+        </div>
+        <div class="art-grid" id="art-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Coinupbtc · 100% locally rendered · Zero trackers</span>
+      <span><a href="/">The Lab</a> · <a href="https://coinupbtc.com/">coinupbtc.com</a> · <a href="https://github.com/Coinupbtc">GitHub</a></span>
+    </footer>
+  </div>
+
+  <!-- Art Lightbox -->
+  <div class="lb-backdrop" id="lb-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-box">
+      <div class="lb-head">
+        <span id="lb-title">Inspect Frame</span>
+        <button class="lb-close" id="lb-close" type="button">ESC</button>
+      </div>
+      <img id="lb-img" alt="">
+      <div class="lb-info">
+        <div class="lb-specs" id="lb-specs"></div>
+        <p class="lb-prompt" id="lb-prompt"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      function isDark() {
+        var t = root.getAttribute('data-theme');
+        if (t) return t === 'dark';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncTheme() {
+        var d = isDark();
+        themeBtn.textContent = d ? 'Light' : 'Dark';
+        themeBtn.setAttribute('aria-pressed', String(d));
+      }
+      themeBtn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('coinupbtc-theme', next); } catch (e) {}
+        syncTheme();
+      });
+      syncTheme();
+
+      /* 01 Cinema Reel Switcher */
+      var videos = {
+        'four-sparks': {
+          title: 'Four Sparks',
+          sub: 'Hardware Product Film',
+          spec: 'MINIMAX H3 · 13.5 s · H.264 + AAC · LOCAL',
+          meta: '768×448 · 13.5 s',
+          desc: 'Four matte-black DGX Sparks on a wood desk, macro QSFP DAC cable latch, and a live telemetry monitor — rendered by the machines themselves.',
+          src: 'media/video/four-sparks.mp4',
+          poster: 'media/video/four-sparks.webp'
+        },
+        'hummingbird': {
+          title: 'Hummingbird',
+          sub: 'Macro Nature Cinema',
+          spec: 'MINIMAX H3 · 26.3 s · 960×528 + DAWN CHORUS · LOCAL',
+          meta: '1280×704 source · 26.3 s',
+          desc: 'Shallow-depth macro cinema of an iridescent emerald hummingbird hovering at a trumpet flower at golden hour, paired with a layered dawn-chorus soundscape.',
+          src: 'media/video/hummingbird.mp4',
+          poster: 'media/video/hummingbird.webp'
+        },
+        'storm-light': {
+          title: 'Storm Light',
+          sub: 'Coastal Lighthouse Study',
+          spec: 'MINIMAX H3 · 28.6 s · H.264 + STORM AUDIO · LOCAL',
+          meta: '768×448 · 28.6 s',
+          desc: 'Ocean swells breaking against coastal granite under storm clouds, cutting into the rotating brass-and-glass Fresnel lantern.',
+          src: 'media/video/storm-light.mp4',
+          poster: 'media/video/storm-light.webp'
+        },
+        'neon-koi': {
+          title: 'Neon Koi Alley',
+          sub: 'Surreal Short Cut',
+          spec: 'MINIMAX H3 · 35.0 s · H.264 + AUDIO · LOCAL',
+          meta: '768×448 · 35.0 s',
+          desc: 'A translucent neon koi drifts through a rain-slicked Tokyo ramen alley while a tabby cat watches from the wooden counter.',
+          src: 'media/video/neon-koi.mp4',
+          poster: 'media/video/neon-koi.webp'
+        }
+      };
+      var mainVid = document.getElementById('main-video');
+      var mainSrc = document.getElementById('main-video-src');
+      document.querySelectorAll('.reel-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var v = videos[card.getAttribute('data-vid')];
+          if (!v) return;
+          document.querySelectorAll('.reel-card').forEach(function (c) { c.setAttribute('aria-pressed', String(c === card)); });
+          document.getElementById('vid-bezel-title').innerHTML = '<strong>' + v.title + '</strong> · ' + v.sub;
+          document.getElementById('vid-bezel-spec').textContent = v.spec;
+          document.getElementById('vid-title').textContent = v.title;
+          document.getElementById('vid-desc').textContent = v.desc;
+          document.getElementById('vid-meta').textContent = v.meta;
+          mainVid.poster = v.poster;
+          mainSrc.src = v.src;
+          mainVid.load();
+          mainVid.play().catch(function () {});
+        });
+      });
+
+      /* 02 Local Sound Deck + Real Web Audio FFT Analyzer */
+      var tracks = [
+        { title: 'Highway Glow · Alt-Rock', dur: '2:45', src: 'media/audio/highway-glow.mp3' },
+        { title: 'Neon Nights · Hip-Hop / 808', dur: '2:08', src: 'media/audio/neon-nights.mp3' },
+        { title: 'Summer Nights · Synth-Pop', dur: '2:36', src: 'media/audio/summer-nights.mp3' },
+        { title: 'Edge of Everything · Epic Orchestral', dur: '1:37', src: 'media/audio/edge-of-everything.mp3' }
+      ];
+      var audio = document.getElementById('studio-audio');
+      var playBtn = document.getElementById('audio-play');
+      var scrub = document.getElementById('audio-scrub');
+      var vol = document.getElementById('audio-vol');
+      var nowTrack = document.getElementById('now-track');
+      var nowTime = document.getElementById('now-time');
+      var fftState = document.getElementById('fft-state');
+      var curTrack = 0;
+      audio.src = tracks[0].src;
+      audio.volume = 0.85;
+
+      var actx = null, analyser = null, freqData = null, waveData = null;
+      function ensureAudioGraph() {
+        if (actx) {
+          if (actx.state === 'suspended') actx.resume();
+          return;
+        }
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        actx = new AC();
+        var srcNode = actx.createMediaElementSource(audio);
+        analyser = actx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.8;
+        srcNode.connect(analyser);
+        analyser.connect(actx.destination);
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        waveData = new Uint8Array(analyser.fftSize);
+      }
+
+      function fmt(s) {
+        if (!isFinite(s) || s < 0) return '0:00';
+        var m = Math.floor(s / 60), r = Math.floor(s % 60);
+        return m + ':' + (r < 10 ? '0' : '') + r;
+      }
+
+      function loadTrack(idx, autoplay) {
+        curTrack = idx;
+        var tr = tracks[idx];
+        document.querySelectorAll('.track-btn').forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === idx)); });
+        nowTrack.textContent = tr.title;
+        nowTime.textContent = '0:00 / ' + tr.dur;
+        scrub.value = '0';
+        audio.src = tr.src;
+        audio.load();
+        if (autoplay) {
+          ensureAudioGraph();
+          audio.play().catch(function () {});
+        }
+      }
+
+      document.querySelectorAll('.track-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          loadTrack(Number(b.getAttribute('data-track')), true);
+        });
+      });
+
+      playBtn.addEventListener('click', function () {
+        ensureAudioGraph();
+        if (audio.paused) audio.play().catch(function () {});
+        else audio.pause();
+      });
+      audio.addEventListener('play', function () { playBtn.textContent = 'Pause ❚❚'; fftState.textContent = 'LIVE SIGNAL'; });
+      audio.addEventListener('pause', function () { playBtn.textContent = 'Play ▶'; fftState.textContent = 'STANDBY'; });
+      audio.addEventListener('ended', function () { loadTrack((curTrack + 1) % tracks.length, true); });
+      audio.addEventListener('timeupdate', function () {
+        if (!audio.duration) return;
+        scrub.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+        nowTime.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+      });
+      scrub.addEventListener('input', function () {
+        if (audio.duration) audio.currentTime = (Number(scrub.value) / 1000) * audio.duration;
+      });
+      vol.addEventListener('input', function () { audio.volume = Number(vol.value); });
+
+      /* 60fps FFT Spectrum + Oscilloscope Canvas */
+      var fcan = document.getElementById('fft-canvas');
+      var fctx = fcan.getContext('2d');
+      var FW = 600, FH = 180;
+      function resizeFFT() {
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var r = fcan.parentElement.getBoundingClientRect();
+        FW = Math.max(280, Math.floor(r.width));
+        FH = Math.max(140, Math.floor(r.height));
+        fcan.width = Math.floor(FW * dpr);
+        fcan.height = Math.floor(FH * dpr);
+        fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeFFT();
+      window.addEventListener('resize', resizeFFT, { passive: true });
+
+      function drawFFT(t) {
+        fctx.clearRect(0, 0, FW, FH);
+        var dark = isDark();
+        var colA = dark ? '#3ee8a8' : '#09684e';
+        var colB = dark ? '#38bdf8' : '#126b8a';
+        var grid = dark ? 'rgba(190,225,212,0.08)' : 'rgba(15,23,21,0.08)';
+        fctx.strokeStyle = grid; fctx.lineWidth = 1;
+        fctx.beginPath();
+        for (var gy = 36; gy < FH; gy += 36) { fctx.moveTo(0, gy); fctx.lineTo(FW, gy); }
+        fctx.stroke();
+
+        var bars = 64;
+        var bw = (FW - 28) / bars;
+        var playing = !audio.paused && analyser && freqData;
+        if (playing) {
+          analyser.getByteFrequencyData(freqData);
+          analyser.getByteTimeDomainData(waveData);
+        }
+        var grad = fctx.createLinearGradient(0, FH, 0, 24);
+        grad.addColorStop(0, colA);
+        grad.addColorStop(1, colB);
+        fctx.fillStyle = grad;
+        for (var i = 0; i < bars; i++) {
+          var v = playing
+            ? freqData[i] / 255
+            : 0.05 + 0.035 * Math.sin(t * 0.002 + i * 0.28) * Math.cos(t * 0.0011 - i * 0.12);
+          var bh = Math.max(3, v * (FH - 42));
+          var bx = 14 + i * bw;
+          fctx.fillRect(bx, FH - 14 - bh, Math.max(2, bw - 3), bh);
+        }
+        /* Oscilloscope waveform overlay */
+        fctx.strokeStyle = dark ? 'rgba(235,242,238,0.65)' : 'rgba(15,23,21,0.55)';
+        fctx.lineWidth = 1.5;
+        fctx.beginPath();
+        var pts = playing ? waveData.length : 120;
+        for (var w = 0; w < pts; w++) {
+          var wx = 14 + (w / (pts - 1)) * (FW - 28);
+          var wy = playing
+            ? FH * 0.45 + ((waveData[w] - 128) / 128) * (FH * 0.32)
+            : FH * 0.48 + Math.sin(t * 0.0022 + w * 0.14) * 7;
+          if (w === 0) fctx.moveTo(wx, wy); else fctx.lineTo(wx, wy);
+        }
+        fctx.stroke();
+        if (!document.hidden) requestAnimationFrame(drawFFT);
+      }
+      requestAnimationFrame(drawFFT);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) requestAnimationFrame(drawFFT);
+      });
+
+      /* 03 2.7K Art Gallery + Lightbox */
+      var artItems = [
+        { title: 'Twilight Lighthouse', src: 'media/art/coastal-lighthouse.webp', native: '2752×1536', model: 'MiniMax-H3-Image', elapsed: '16.9 s', prompt: 'A realistic photograph of a single lighthouse standing on a wave-cut rocky coast at dusk. Tapered weathered granite tower, warm amber lantern glow, stone keeper cottage reflecting in tide pools under deep dusk blue and burnt orange horizon.' },
+        { title: 'Tonkotsu Ramen', src: 'media/art/tonkotsu-ramen.webp', native: '2752×1536', model: 'MiniMax-H3-Image', elapsed: '16.6 s', prompt: 'Top-down overhead food photograph of a deep charcoal ceramic tonkotsu ramen bowl on warm oak planks: wavy egg noodles, chashu pork, halved ajitama egg, narutomaki, scallions, nori, sesame seeds, and rising translucent steam.' },
+        { title: 'Suburban Dusk Patrol', src: 'media/art/drones-dusk.webp', native: '2752×1536', model: 'MiniMax-H3-Image', elapsed: '16.4 s', prompt: 'Quiet American suburban street at night from rooftop height: warm glowing windows, neat lawns, and dozens of small grey drones with red nav lights hovering low over rooftops in cold blue moonlight and light fog.' },
+        { title: 'Moonlit Cypress Bayou', src: 'media/art/cypress-bayou.webp', native: '2752×1536', model: 'MiniMax-H3-Image', elapsed: '15.8 s', prompt: 'Black still bayou water at night between dark cypress trunks and hanging Spanish moss, low moon behind thin cloud, mist drifting low, crimson neon motel reflection streaking across the ripples.' },
+        { title: 'Roadside Vacancy', src: 'media/art/neon-vacancy.webp', native: '2752×1536', model: 'MiniMax-H3-Image', elapsed: '16.2 s', prompt: 'Buzzing red neon VACANCY sign bolted above a weathered roadside motel office at night, moths circling the red glow, rain-slicked asphalt reflection, cool blue vending machine spill on the edge of frame.' },
+        { title: 'Stadium of Screens', src: 'media/art/night-stadium.webp', native: '2752×1536', model: 'MiniMax-H3-Image', elapsed: '15.8 s', prompt: 'Wide symmetrical photograph of a vast dim stadium crowd at night where every viewer holds a glowing smartphone in front of their face, rows of cold blue rectangles stretching into dark haze.' }
+      ];
+      var grid = document.getElementById('art-grid');
+      var lb = document.getElementById('lb-modal');
+      artItems.forEach(function (it) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'art-card';
+        btn.innerHTML = '<div class="art-img-wrap"><img src="' + it.src + '" alt="' + it.title + '" loading="lazy"></div><div class="art-meta"><strong>' + it.title + '</strong><span>' + it.native + ' · ' + it.elapsed + '</span></div>';
+        btn.addEventListener('click', function () {
+          document.getElementById('lb-title').textContent = it.title;
+          var im = document.getElementById('lb-img');
+          im.src = it.src; im.alt = it.title;
+          document.getElementById('lb-specs').textContent = it.model + '  ·  ' + it.native + ' native  ·  ' + it.elapsed + ' local render';
+          document.getElementById('lb-prompt').textContent = 'Prompt: ' + it.prompt;
+          lb.setAttribute('data-open', 'true');
+        });
+        grid.appendChild(btn);
+      });
+      function closeLB() { lb.removeAttribute('data-open'); }
+      document.getElementById('lb-close').addEventListener('click', closeLB);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLB(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLB(); });
+    })();
+  </script>
+</body>
+</html>

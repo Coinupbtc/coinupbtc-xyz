@@ -283,6 +283,33 @@
       background: var(--ink-3); border: 1px solid var(--line); color: var(--paper-2); white-space: nowrap;
     }
 
+    /* Featured Local AI Studio Band */
+    .studio-feature {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem;
+      padding: clamp(1.2rem, 2.8vw, 1.65rem); border-radius: 15px;
+      background: var(--surface-glass); border: 1px solid var(--rule-strong); box-shadow: var(--shadow-lift);
+    }
+    .studio-vid-wrap {
+      position: relative; border-radius: 10px; overflow: hidden; background: #050807;
+      border: 1px solid var(--line); aspect-ratio: 16 / 9;
+    }
+    .studio-vid-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .studio-vid-bar {
+      position: absolute; left: 10px; right: 10px; bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.38rem 0.65rem; border-radius: 7px;
+      background: rgba(8, 12, 11, 0.8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      font: 600 0.68rem/1.2 var(--font-mono); color: #ebf2ee;
+    }
+    .studio-vid-bar button {
+      background: rgba(62, 232, 168, 0.16); color: #3ee8a8; border: 1px solid rgba(62, 232, 168, 0.4);
+      border-radius: 5px; padding: 3px 8px; font: 600 0.68rem/1.2 var(--font-mono); cursor: pointer;
+    }
+    .studio-side { display: grid; gap: 0.85rem; align-content: space-between; }
+    .studio-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .studio-thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px; border: 1px solid var(--line); display: block; }
+    @media (max-width: 860px) { .studio-feature { grid-template-columns: 1fr; } }
+
     footer {
       padding-block: 2rem 3rem; border-top: 1px solid var(--line);
       color: var(--mute); font: 400 0.86rem/1.5 var(--font-mono);
@@ -344,6 +371,7 @@
         </a>
         <nav aria-label="Site">
           <a href="#play">Play</a>
+          <a href="studio/">Studio</a>
           <a href="#bench">Bench</a>
           <a href="#notes">Notes</a>
           <a href="https://coinupbtc.com/">coinupbtc.com</a>
@@ -484,6 +512,37 @@
         </ul>
       </section>
 
+      <section id="studio" aria-labelledby="studio-h">
+        <div class="sec-head">
+          <div class="sec-head-copy">
+            <p class="label">Local AI Studio · zero cloud APIs</p>
+            <h2 id="studio-h">Films, music, and 2.7K stills rendered on home Sparks</h2>
+          </div>
+          <span class="sec-count">4 films · 4 songs · 6 stills</span>
+        </div>
+        <div class="studio-feature">
+          <div class="studio-vid-wrap">
+            <video id="xyz-studio-vid" autoplay muted loop playsinline preload="metadata" poster="studio/media/video/four-sparks.webp">
+              <source src="studio/media/video/four-sparks.mp4" type="video/mp4">
+            </video>
+            <div class="studio-vid-bar">
+              <span>MINIMAX H3 · FOUR SPARKS (13.5 s · LOCAL)</span>
+              <button type="button" id="xyz-vid-mute">Unmute 🔊</button>
+            </div>
+          </div>
+          <div class="studio-side">
+            <div class="studio-thumbs">
+              <img src="studio/media/art/coastal-lighthouse.webp" alt="Twilight Lighthouse (MiniMax-H3-Image, 2752×1536)" loading="lazy">
+              <img src="studio/media/art/tonkotsu-ramen.webp" alt="Tonkotsu Ramen (MiniMax-H3-Image, 2752×1536)" loading="lazy">
+              <img src="studio/media/art/drones-dusk.webp" alt="Suburban Dusk Patrol (MiniMax-H3-Image, 2752×1536)" loading="lazy">
+              <img src="studio/media/art/neon-vacancy.webp" alt="Roadside Vacancy (MiniMax-H3-Image, 2752×1536)" loading="lazy">
+            </div>
+            <p class="what">Watch 4 locally-rendered MiniMax H3 short films, listen to 4 original MiniMax Music 3 tracks through a live 64-band Web Audio FFT analyzer, and inspect native 2752×1536 stills (~16 s/frame).</p>
+            <a class="open" href="studio/">Enter Local AI Studio <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
       <section id="bench" aria-labelledby="bench-h">
         <div class="sec-head">
           <div class="sec-head-copy">
@@ -554,7 +613,7 @@
             </div>
             <h3>Context carry</h3>
             <p class="what">Every agent step re-reads the whole session, every tool result included. Watch old tool output pile up step by step, then turn on clearing it and see what that saves.</p>
-            <p class="measured"><span class="label">Measured</span> <span>On my agent, <span class="num">50.8%</span> of everything read was old tool output, each token re-read <span class="num">54×</span>.</span></p>
+            <p class="measured"><span class="label">Measured</span> <span>Oct 20–28 audit: <span class="num">50.8%</span> of reads were old tool output, each token re-read <span class="num">54×</span>.</span></p>
             <a class="open" href="demos/context-carry.html">Open the demo <span aria-hidden="true">→</span></a>
           </li>
 
@@ -894,11 +953,22 @@
       });
 
       /* Command Palette */
+      var xyzVid = document.getElementById('xyz-studio-vid');
+      var xyzMute = document.getElementById('xyz-vid-mute');
+      if (xyzVid && xyzMute) {
+        if (reduced) { xyzVid.pause(); xyzVid.removeAttribute('autoplay'); }
+        xyzMute.addEventListener('click', function () {
+          xyzVid.muted = !xyzVid.muted;
+          if (!xyzVid.muted) xyzVid.play().catch(function () {});
+          xyzMute.textContent = xyzVid.muted ? 'Unmute 🔊' : 'Mute 🔇';
+        });
+      }
       var cmdModal = document.getElementById('cmd-modal');
       var cmdInput = document.getElementById('cmd-input');
       var cmdList = document.getElementById('cmd-list');
       var cmdIdx = 0;
       var cmds = [
+        { label: 'Local AI Studio (4 films, 4 songs + FFT, 6 2.7K stills)', tag: 'Studio', href: 'studio/' },
         { label: 'The Arcade (22 browser games)', tag: 'Play', href: 'https://coinupbtc.com/arcade/' },
         { label: 'Blockfield (live Bitcoin mempool)', tag: 'Play', href: 'https://coinupbtc.com/bitcoin-blockfield/' },
         { label: 'Falling Sand (25-element chemistry)', tag: 'Play', href: 'https://coinupbtc.com/falling-sand/' },

@@ -2,7 +2,7 @@
 
 ![coinupbtc.xyz homepage](docs/screenshots/hero.webp)
 
-Source for **[coinupbtc.xyz](https://coinupbtc.xyz/)**: browser toys and six measured interactive instruments tied to real numbers from local NVIDIA DGX Spark machines. The hiring homepage is **[coinupbtc.com](https://coinupbtc.com/)** ([repo](https://github.com/Coinupbtc/Coinupbtc.github.io)).
+Source for **[coinupbtc.xyz](https://coinupbtc.xyz/)**: browser toys, the **[Local AI Studio](https://coinupbtc.xyz/studio/)** (films, 2.7K stills, and original music rendered locally on home NVIDIA DGX Sparks), and six measured interactive instruments. The hiring homepage is **[coinupbtc.com](https://coinupbtc.com/)** ([repo](https://github.com/Coinupbtc/Coinupbtc.github.io)).
 
 ## The bench (6 interactive demos)
 
