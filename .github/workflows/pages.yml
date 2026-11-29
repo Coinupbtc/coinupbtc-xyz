@@ -1,0 +1,39 @@
+# Deploys only the public site files to GitHub Pages on every push to main.
+# Keeps README, scripts and ops notes out of the published web root.
+name: Deploy to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage site files
+        run: |
+          mkdir -p _site
+          cp index.html 404.html favicon.ico CNAME robots.txt sitemap.xml .nojekyll _site/
+          cp -r assets notes _site/
+          cp -r demos _site/
+          rm -rf _site/demos/host/docs _site/demos/host/CONTRACT.md _site/demos/host/NOTES.md
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

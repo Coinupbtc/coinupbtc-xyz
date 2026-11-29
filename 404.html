@@ -5,190 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nothing on this bench — coinupbtc.xyz</title>
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1312" media="(prefers-color-scheme: dark)">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e13'/%3E%3Crect x='4' y='22' width='24' height='6' fill='%23c8f54a'/%3E%3C/svg%3E">
-
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b52'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f5f7f6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('coinupbtc-theme'); } catch (e) {}
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/lab.css">
-
   <style>
-    :root {
-      --ink: #0c0e13;
-      --ink-2: #12151c;
-      --paper: #ece8df;
-      --acid: #c8f54a;
-      --mute: #8b9287;
-      --dim: #7d847a;
-      --line: color-mix(in srgb, var(--paper) 14%, transparent);
-      --line-soft: color-mix(in srgb, var(--paper) 7%, transparent);
-      --font-display: Fraunces, Georgia, "Times New Roman", serif;
-      --font-body: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
-      --pad: clamp(1.15rem, 4vw, 4rem);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: var(--font-body);
       background: var(--ink);
       color: var(--paper);
-      line-height: 1.5;
+      line-height: 1.6;
       min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      position: relative;
-      isolation: isolate;
-      padding-left: env(safe-area-inset-left, 0px);
-      padding-right: env(safe-area-inset-right, 0px);
+      display: flex; flex-direction: column;
     }
-
-    a { color: inherit; text-underline-offset: 4px; transition: color .18s ease; }
-    a:hover { color: var(--acid); }
-    :focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
-
-    .skip-link {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--acid); color: var(--ink); padding: .6rem .9rem; z-index: 50;
-    }
-    .skip-link:focus { left: .5rem; top: .5rem; }
-
-    .wrap { width: min(1180px, 100%); margin-inline: auto; padding-inline: var(--pad); }
-
-    .top {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-      font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mute);
-      padding: max(1rem, env(safe-area-inset-top, 0px)) var(--pad) 1rem;
-      background: color-mix(in srgb, var(--ink) 88%, transparent);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-    }
-    .top strong { color: var(--paper); font-weight: 500; letter-spacing: .1em; }
-    .top nav { display: flex; flex-wrap: wrap; gap: .2rem .15rem; }
-    .top nav a {
-      min-height: 44px; display: inline-flex; align-items: center;
-      padding: 0 .7rem; text-decoration: none;
-      border-bottom: 2px solid transparent;
-    }
-    .top nav a:hover { border-bottom-color: var(--acid); }
-
-    main { flex: 1; padding-block: clamp(2rem, 8vw, 5rem) clamp(3rem, 8vw, 5rem); }
-
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(2rem, 8vw, 4.5rem);
-      line-height: 1;
-      letter-spacing: -.035em;
-      display: inline;
-      background: linear-gradient(var(--acid), var(--acid)) no-repeat 0 92% / 100% .14em;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-    }
-
-    .lede {
-      margin-top: 1.8rem;
-      max-width: 56ch;
-      color: var(--paper-2);
-      font-size: clamp(.92rem, 2.2vw, 1.08rem);
-      line-height: 1.7;
-    }
-
-    .units {
-      list-style: none;
-      margin-top: clamp(2rem, 6vw, 3.5rem);
-      border-top: 1px solid var(--line-soft);
-    }
-    .units li {
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .units a {
-      display: block;
-      min-height: 44px;
-      padding: .9rem 0;
-      text-decoration: none;
-      color: var(--paper);
-      font-size: clamp(.92rem, 2.4vw, 1.05rem);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-    .units a:hover { color: var(--acid); }
-
-    .home { margin-top: clamp(2rem, 6vw, 3rem); }
-    .home a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      text-decoration: none;
-      border-bottom: 1px solid var(--line);
-      color: var(--paper);
-    }
-    .home a:hover { color: var(--acid); border-bottom-color: var(--acid); }
-
-    footer {
-      border-top: 1px solid var(--line-soft);
-      padding: 1.8rem 0 max(1.8rem, env(safe-area-inset-bottom, 0px));
-      font-size: .68rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--dim);
-    }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; }
-    footer a { min-height: 44px; display: inline-flex; align-items: center; }
-
-    @media (max-width: 480px) {
-      .top { flex-wrap: wrap; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      a, .top nav a, .home a { transition: none; }
-    }
+    a { color: var(--acid); text-underline-offset: 4px; }
+    .wrap { width: min(1152px, 100%); margin-inline: auto; padding-inline: clamp(18px, 4vw, 32px); }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .brand { font: 600 1.1rem/1 var(--font-display); color: var(--paper); text-decoration: none; }
+    nav { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.92rem; }
+    nav a { color: var(--paper-2); text-decoration: none; }
+    nav a:hover { color: var(--acid); }
+    main { flex: 1; padding-block: clamp(3rem, 8vw, 5.5rem); }
+    .label { font: 600 0.75rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--hot); margin-bottom: 1rem; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08; margin-bottom: 1rem; max-width: 18ch; }
+    h1::after { content: none; }
+    .lede { color: var(--mute); max-width: 52ch; margin-bottom: 2rem; }
+    .units { list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--ink-2); overflow: hidden; max-width: 720px; }
+    .units li + li { border-top: 1px solid var(--line); }
+    .units a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; text-decoration: none; color: var(--paper); }
+    .units a:hover { background: var(--acid-soft); color: var(--acid); }
+    .units small { font: 500 0.74rem/1 var(--font-mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.07em; }
+    .btn { display: inline-block; margin-top: 1.8rem; background: var(--acid); color: var(--ink); padding: 0.72rem 1.1rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.2rem; font: 400 0.84rem/1.4 var(--font-mono); color: var(--mute); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.5rem; }
+    footer a { color: var(--mute); }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <div class="wrap top">
-    <strong>The lab</strong>
-    <nav aria-label="Site">
-      <a href="/#play">Play</a>
-      <a href="/#bench">Bench</a>
-      <a href="https://coinupbtc.com/">coinupbtc.com</a>
-      <a href="https://github.com/Coinupbtc">GitHub</a>
-    </nav>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">Coinupbtc · Lab</a>
+      <nav aria-label="Site">
+        <a href="/#play">Play</a>
+        <a href="/#bench">Bench</a>
+        <a href="/#notes">Notes</a>
+        <a href="https://coinupbtc.com/">coinupbtc.com</a>
+      </nav>
+    </header>
   </div>
 
-  <main id="main" class="wrap">
+  <main class="wrap">
+    <p class="label">404 · empty bench</p>
     <h1>Nothing on this bench.</h1>
-    <p class="lede">The page you asked for isn't here. Everything that is, is listed below.</p>
+    <p class="lede">The page you asked for isn’t here. Every live toy, demo and write-up is listed below.</p>
 
     <ul class="units">
-      <li><a href="https://coinupbtc.com/arcade/">Play &#183; The Arcade</a></li>
-      <li><a href="https://coinupbtc.com/bitcoin-blockfield/">Play &#183; Blockfield</a></li>
-      <li><a href="https://coinupbtc.com/falling-sand/">Play &#183; Falling sand</a></li>
-      <li><a href="https://coinupbtc.com/gravity-lander/">Play &#183; Gravity lander</a></li>
-      <li><a href="/demos/moire.html">Play &#183; Moir&#233; bench</a></li>
-      <li><a href="/demos/render-cost.html">Bench &#183; Render cost</a></li>
-      <li><a href="/demos/spec-decode.html">Bench &#183; Speculative decoding</a></li>
-      <li><a href="/demos/memory-pack.html">Bench &#183; Memory packer</a></li>
-      <li><a href="/demos/context-carry.html">Bench &#183; Context carry</a></li>
+      <li><a href="https://coinupbtc.com/arcade/"><span>The Arcade (22 games)</span><small>Play</small></a></li>
+      <li><a href="https://coinupbtc.com/bitcoin-blockfield/"><span>Blockfield</span><small>Play</small></a></li>
+      <li><a href="https://coinupbtc.com/falling-sand/"><span>Falling sand</span><small>Play</small></a></li>
+      <li><a href="https://coinupbtc.com/gravity-lander/"><span>Gravity lander</span><small>Play</small></a></li>
+      <li><a href="/demos/render-cost.html"><span>Render cost</span><small>Bench</small></a></li>
+      <li><a href="/demos/spec-decode.html"><span>Speculative decoding</span><small>Bench</small></a></li>
+      <li><a href="/demos/memory-pack.html"><span>Memory packer</span><small>Bench</small></a></li>
+      <li><a href="/demos/context-carry.html"><span>Context carry</span><small>Bench</small></a></li>
+      <li><a href="/demos/lean-audit.html"><span>Lean audit</span><small>Bench</small></a></li>
+      <li><a href="/demos/moire.html"><span>Moiré bench</span><small>Bench</small></a></li>
+      <li><a href="/notes/lean-ai.html"><span>Lean AI</span><small>Write-up</small></a></li>
+      <li><a href="/notes/hermes-agent-two-sparks.html"><span>Hermes Agent on two Sparks</span><small>Write-up</small></a></li>
+      <li><a href="/notes/prefill-interleave.html"><span>A 90-second stall, fixed</span><small>Write-up</small></a></li>
     </ul>
 
-    <p class="home"><a href="/">Back to the lab &#8594;</a></p>
+    <a class="btn" href="/">Back to the lab →</a>
   </main>
 
   <footer>
     <div class="wrap">
-      <span><a href="https://coinupbtc.com/">coinupbtc.com</a></span>
-      <span><a href="https://github.com/Coinupbtc">github.com/Coinupbtc</a></span>
-      <span><a href="https://x.com/coinupbtc">x.com/coinupbtc</a></span>
       <span>coinupbtc.xyz</span>
+      <span><a href="https://coinupbtc.com/">coinupbtc.com</a> · <a href="https://github.com/Coinupbtc">GitHub</a> · <a href="https://x.com/coinupbtc">@coinupbtc</a></span>
     </div>
   </footer>
 </body>

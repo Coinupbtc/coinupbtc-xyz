@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Lab · coinupbtc.xyz</title>
-  <meta name="description" content="Browser games, toys and small instruments: an arcade of 22 games, a live Bitcoin block war, falling sand, a lunar lander, and four things I measured. Built by Coinupbtc.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1312" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Browser games, live instruments and measured demos: an arcade of 22 games, a live Bitcoin block war, falling sand, a lunar lander, and six interactive proofs built by Coinupbtc.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080c0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Lab">
   <meta property="og:title" content="The Lab · coinupbtc.xyz">
-  <meta property="og:description" content="Things to play with, and things I measured: an arcade, live Bitcoin, falling sand, a lunar lander and four timed demos.">
+  <meta property="og:description" content="Things to play with, and things I measured: 22 browser games, live Bitcoin, falling sand, a lunar lander and six timed instruments.">
   <meta property="og:url" content="https://coinupbtc.xyz/">
   <meta property="og:image" content="https://coinupbtc.xyz/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -25,196 +25,939 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b52'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f5f7f6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('coinupbtc-theme'); } catch (e) {}
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "The Lab · coinupbtc.xyz",
+    "url": "https://coinupbtc.xyz/",
+    "author": { "@type": "Person", "name": "Coinupbtc", "url": "https://coinupbtc.com/" }
+  }
+  </script>
   <link rel="stylesheet" href="/assets/lab.css">
   <style>
-    /* Same system as coinupbtc.com: one reading column, a 2x2 bench of demo cards. Tokens come from lab.css. */
     :root {
-      --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.625rem;
-      --step-3: clamp(2.1rem, 1.4rem + 3.2vw, 3.4rem);
-      --wrap: 72rem; --measure: 66ch;
+      --step--2: 0.72rem;
+      --step--1: 0.8125rem;
+      --step-0: 1.02rem;
+      --step-1: 1.2rem;
+      --step-2: clamp(1.48rem, 1.2rem + 1vw, 1.88rem);
+      --step-3: clamp(2.1rem, 1.35rem + 3vw, 3.45rem);
+      --wrap: 74rem;
+      --measure: 64ch;
+      --surface-glass: rgba(255, 255, 255, 0.84);
+      --glass-bar: rgba(243, 246, 244, 0.82);
+      --rule-strong: rgba(9, 104, 78, 0.3);
+      --accent-glow: rgba(9, 104, 78, 0.14);
+      --grid-dot: rgba(15, 23, 21, 0.08);
+      --shadow-card: 0 1px 2px rgba(10, 20, 17, 0.04), 0 14px 32px -18px rgba(10, 20, 17, 0.14);
+      --shadow-lift: 0 2px 6px rgba(10, 20, 17, 0.06), 0 24px 48px -20px rgba(9, 104, 78, 0.24);
     }
+    @media (prefers-color-scheme: dark) {
+      html:root:not([data-theme="light"]) {
+        --surface-glass: rgba(16, 24, 21, 0.76);
+        --glass-bar: rgba(8, 12, 11, 0.78);
+        --rule-strong: rgba(62, 232, 168, 0.34);
+        --accent-glow: rgba(62, 232, 168, 0.17);
+        --grid-dot: rgba(145, 210, 185, 0.11);
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.72);
+        --shadow-lift: 0 1px 0 rgba(62, 232, 168, 0.14) inset, 0 28px 60px -24px rgba(0, 0, 0, 0.88), 0 0 38px -12px rgba(62, 232, 168, 0.25);
+      }
+    }
+    html:root[data-theme="dark"] {
+      --surface-glass: rgba(16, 24, 21, 0.76);
+      --glass-bar: rgba(8, 12, 11, 0.78);
+      --rule-strong: rgba(62, 232, 168, 0.34);
+      --accent-glow: rgba(62, 232, 168, 0.17);
+      --grid-dot: rgba(145, 210, 185, 0.11);
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.72);
+      --shadow-lift: 0 1px 0 rgba(62, 232, 168, 0.14) inset, 0 28px 60px -24px rgba(0, 0, 0, 0.88), 0 0 38px -12px rgba(62, 232, 168, 0.25);
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0; background: var(--ink); color: var(--paper);
+      margin: 0;
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(960px 520px at 80% -4%, var(--accent-glow), transparent 60%),
+        radial-gradient(820px 480px at 10% 8%, color-mix(in srgb, var(--cool) 12%, transparent), transparent 60%),
+        radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      color: var(--paper);
       font: 400 var(--step-0)/1.6 var(--font-body);
-      padding-left: max(16px, env(safe-area-inset-left, 0px));
-      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      overflow-x: clip;
     }
-    a { color: var(--acid); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+    .caliper-rail { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+    .caliper-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--acid), var(--cool)); box-shadow: 0 0 12px var(--acid); }
+
+    a { color: var(--acid); text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: color 150ms ease; }
     a:hover { text-decoration-thickness: 2px; }
-    :focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; border-radius: 2px; }
+    :focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; border-radius: 3px; }
     h1, h2, h3, p { margin: 0; }
-    .wrap { max-width: var(--wrap); margin-inline: auto; }
-    .label { font: 500 0.8125rem/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+    .wrap {
+      max-width: var(--wrap); margin-inline: auto;
+      padding-left: max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
+    }
+    .label { font: 500 var(--step--2)/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
     .skip { position: absolute; left: -999px; }
-    .skip:focus { left: max(16px, env(safe-area-inset-left, 0px)); top: 8px; background: var(--ink-2); padding: 6px 10px; z-index: 5; }
+    .skip:focus { left: 16px; top: 10px; background: var(--ink-2); padding: 8px 12px; z-index: 80; border: 1px solid var(--acid); border-radius: 6px; }
 
-    .top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
-    .brand { font: 600 1.125rem/1 var(--font-display); color: var(--paper); text-decoration: none; margin-right: auto; }
-    .brand span { color: var(--mute); font-weight: 600; }
-    .top nav { display: flex; gap: 0.25rem 1.25rem; flex-wrap: wrap; }
-    .top nav a { color: var(--paper); text-decoration: none; font-size: 0.95rem; padding-block: 0.4rem; }
+    /* Sticky Glass Header */
+    .header-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--glass-bar);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      backdrop-filter: blur(14px) saturate(135%);
+      border-bottom: 1px solid var(--line);
+    }
+    .top { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; padding-block: 0.85rem; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font: 600 1.125rem/1 var(--font-display); color: var(--paper); text-decoration: none; margin-right: auto;
+    }
+    .brand-mark {
+      width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--acid), var(--cool)); color: var(--ink); flex-shrink: 0;
+      box-shadow: 0 0 16px -4px var(--acid);
+    }
+    .brand span.sub { color: var(--mute); font-weight: 500; }
+    .top nav { display: flex; gap: 0.15rem 1.15rem; flex-wrap: wrap; align-items: center; }
+    .top nav a { color: var(--paper-2); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 0.4rem 0.15rem; }
     .top nav a:hover { color: var(--acid); }
+    .header-actions { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font: 500 var(--step--2)/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--paper-2); background: var(--surface-glass); border: 1px solid var(--line);
+      border-radius: 999px; padding: 0.48rem 0.72rem; min-height: 34px; cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .pill-btn:hover { color: var(--acid); border-color: var(--rule-strong); background: var(--acid-soft); }
+    .pill-btn kbd { font: 600 0.68rem/1 var(--font-mono); padding: 2px 5px; border-radius: 4px; background: var(--ink-3); border: 1px solid var(--line); color: var(--mute); }
 
-    .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; display: grid; gap: 1.25rem; }
-    .hero h1 { font-size: var(--step-3); max-width: 20ch; line-height: 1.12; }
-    .hero h1::after { content: none; }
-    .hero p:not(.label) { font-size: clamp(var(--step-0), 1rem + 0.5vw, var(--step-1)); line-height: 1.55; max-width: 58ch; }
+    /* Interactive Generative Hero Chamber */
+    .hero-shell {
+      position: relative; margin-top: clamp(1.25rem, 3vw, 2rem); margin-bottom: clamp(2rem, 4vw, 3rem);
+      border-radius: 16px; border: 1px solid var(--rule-strong);
+      background: var(--surface-glass); box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .hero-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+      opacity: 0.78; cursor: crosshair;
+    }
+    .hero-overlay {
+      position: relative; z-index: 2; pointer-events: none;
+      padding: clamp(2rem, 5vw, 3.6rem) clamp(1.4rem, 4vw, 2.8rem) clamp(1.4rem, 3vw, 2rem);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 88%, transparent) 0%, color-mix(in srgb, var(--ink) 56%, transparent) 58%, transparent 100%);
+      display: grid; gap: 1.25rem;
+    }
+    .hero-overlay a, .hero-overlay button { pointer-events: auto; }
+    .kicker-pill {
+      justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.34rem 0.72rem; border-radius: 999px;
+      background: var(--acid-soft); border: 1px solid var(--rule-strong);
+      font: 600 var(--step--2)/1.2 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--acid);
+    }
+    .led {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--acid);
+      box-shadow: 0 0 8px var(--acid); animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hero-overlay h1 { font-size: var(--step-3); max-width: 19ch; line-height: 1.09; letter-spacing: -0.02em; }
+    .hero-overlay h1::after { content: none; }
+    .hero-overlay h1 .hl {
+      background: linear-gradient(120deg, var(--acid), var(--cool));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-overlay p.lede { font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem); line-height: 1.56; max-width: 54ch; color: var(--paper-2); }
 
-    section { padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
-    .sec-head { display: grid; gap: 0.5rem; margin-bottom: 1.75rem; max-width: var(--measure); }
+    .hero-hud {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; flex-wrap: wrap;
+      padding: 0.65rem clamp(1.2rem, 3vw, 2.2rem);
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--ink-2) 86%, transparent);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      font: 500 var(--step--2)/1.2 var(--font-mono); color: var(--mute);
+    }
+    .mode-tabs { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .mode-btn {
+      font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 0.42rem 0.68rem; border-radius: 6px; border: 1px solid var(--line);
+      background: transparent; color: var(--mute); cursor: pointer; min-height: 30px;
+      transition: all 140ms ease;
+    }
+    .mode-btn:hover { color: var(--paper); border-color: var(--rule-strong); }
+    .mode-btn[aria-pressed="true"] { background: var(--acid-soft); color: var(--acid); border-color: var(--rule-strong); }
+    .hud-readout { display: inline-flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+    .hud-readout strong { color: var(--paper); font-weight: 600; }
+
+    /* Sections */
+    section { padding-block: clamp(2.25rem, 5vw, 3.8rem); border-top: 1px solid var(--line); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+    .sec-head-copy { display: grid; gap: 0.45rem; max-width: var(--measure); }
     .sec-head h2 { font-size: var(--step-2); }
     .sec-head p { color: var(--mute); }
+    .sec-count { font: 600 var(--step--2)/1 var(--font-mono); color: var(--acid); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.65rem; border-radius: 999px; background: var(--acid-soft); border: 1px solid var(--rule-strong); }
 
+    /* Symmetrical Bento Grids */
     .bench { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
     .unit {
-      display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 0.75rem; min-width: 0;
-      background: var(--ink-2); border: 1px solid var(--line); border-radius: 8px; padding: clamp(1.25rem, 3vw, 1.75rem);
+      position: relative; overflow: hidden;
+      display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 0.7rem; min-width: 0;
+      background: var(--surface-glass); border: 1px solid var(--line); border-radius: 13px;
+      padding: clamp(1.2rem, 2.8vw, 1.65rem); box-shadow: var(--shadow-card);
+      transition: border-color 200ms ease, box-shadow 220ms ease, transform 200ms ease;
     }
+    .unit::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--acid), var(--cool), transparent);
+      opacity: 0; transition: opacity 220ms ease;
+    }
+    .unit::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(400px circle at var(--mx, -200px) var(--my, -200px), var(--accent-glow), transparent 60%);
+      opacity: 0; transition: opacity 220ms ease;
+    }
+    .unit:hover { border-color: var(--rule-strong); box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+    .unit:hover::before, .unit:hover::after { opacity: 1; }
+    .unit > * { position: relative; z-index: 1; }
+
+    .unit-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .unit-viz {
+      height: 52px; border-radius: 8px; padding: 6px 10px;
+      background: var(--ink-3); border: 1px solid var(--line);
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .unit-viz svg { width: 100%; height: 100%; display: block; }
+    .unit:hover .moire-shift { transform: translateX(4px); }
+    .moire-shift { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+
     .unit h3 { font-size: var(--step-1); }
-    .unit .what { color: var(--paper); }
+    .unit .what { color: var(--paper-2); font-size: 0.96rem; }
     .measured {
       justify-self: start; display: inline-flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: baseline;
-      border: 1px dashed var(--acid); border-radius: 4px; padding: 0.45rem 0.7rem; background: var(--acid-soft); font-size: 0.95rem;
+      border: 1px dashed var(--rule-strong); border-radius: 6px; padding: 0.44rem 0.72rem;
+      background: var(--acid-soft); font-size: 0.9rem;
     }
     .measured .label { color: var(--acid); }
     .open {
-      justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px;
-      padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none;
-      background: var(--acid); color: var(--ink);
+      justify-self: start; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 42px;
+      padding: 0.58rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.94rem; text-decoration: none;
+      background: linear-gradient(135deg, var(--acid), color-mix(in srgb, var(--acid) 74%, var(--cool)));
+      color: var(--ink);
+      transition: transform 150ms ease, filter 150ms ease;
     }
-    .open:hover { filter: brightness(1.08); }
-    .num { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .open:hover { filter: brightness(1.08); text-decoration: none; }
+    .open span { transition: transform 160ms ease; }
+    .open:hover span { transform: translateX(3px); }
+    .num { font-family: var(--font-mono); font-size: 0.94em; font-weight: 600; color: var(--paper); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    .notes { list-style: none; margin: 0; padding: 0; }
-    .notes li { display: grid; gap: 0.25rem; padding-block: 1rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); max-width: var(--measure); }
-    .notes a { font-weight: 600; }
-    .notes p { color: var(--mute); }
+    /* Write-ups (clean single hairline dividers, zero double border!) */
+    .notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .notes li {
+      display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 0.4rem 1.25rem; align-items: baseline;
+      padding-block: 1.2rem; border-bottom: 1px solid var(--line);
+      transition: background 150ms ease;
+    }
+    .note-idx { font: 600 0.78rem/1 var(--font-mono); color: var(--acid); }
+    .note-main { display: grid; gap: 0.35rem; max-width: var(--measure); }
+    .note-main a { font-family: var(--font-display); font-size: 1.18rem; font-weight: 600; text-decoration: none; }
+    .note-main a:hover { text-decoration: underline; }
+    .note-main p { color: var(--mute); font-size: 0.95rem; }
+    .note-stat {
+      font: 600 0.72rem/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.32rem 0.62rem; border-radius: 6px;
+      background: var(--ink-3); border: 1px solid var(--line); color: var(--paper-2); white-space: nowrap;
+    }
 
-    footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--mute); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    footer {
+      padding-block: 2rem 3rem; border-top: 1px solid var(--line);
+      color: var(--mute); font: 400 0.86rem/1.5 var(--font-mono);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
     footer a { color: var(--mute); }
+    footer a:hover { color: var(--acid); }
 
-    @media (max-width: 760px) { .bench { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 600px) { .top nav { order: 3; width: 100%; } }
+    /* Command Palette */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(4, 8, 7, 0.68); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      display: none; place-items: center; padding: 16px;
+    }
+    .modal-backdrop[data-open="true"] { display: grid; }
+    .modal {
+      width: min(580px, 100%); background: var(--ink-2); border: 1px solid var(--rule-strong);
+      border-radius: 14px; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55); overflow: hidden;
+    }
+    .cmd-input-wrap { padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 0.6rem; }
+    .cmd-input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--paper); font: 400 0.98rem/1.4 var(--font-body); }
+    .modal-close { background: var(--ink-3); border: 1px solid var(--line); color: var(--mute); border-radius: 6px; padding: 0.35rem 0.6rem; font: 500 0.72rem/1 var(--font-mono); cursor: pointer; }
+    .cmd-list { list-style: none; margin: 0; padding: 0.45rem; display: grid; gap: 2px; max-height: 54vh; overflow: auto; }
+    .cmd-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.62rem 0.8rem; border-radius: 8px; cursor: pointer; color: var(--paper); text-decoration: none; font-size: 0.92rem; }
+    .cmd-item[aria-selected="true"], .cmd-item:hover { background: var(--acid-soft); color: var(--acid); }
+    .cmd-item small { font: 500 0.72rem/1 var(--font-mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    @media (max-width: 800px) {
+      .bench { grid-template-columns: minmax(0, 1fr); }
+      .notes li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+      .note-stat { grid-column: 2; justify-self: start; margin-top: 0.35rem; }
+    }
+    @media (max-width: 600px) {
+      .top nav { order: 3; width: 100%; }
+      .hero-overlay { background: color-mix(in srgb, var(--ink) 78%, transparent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .led { animation: none; }
+      * { transition-duration: 0.001ms !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="caliper-rail" aria-hidden="true"><div class="caliper-fill" id="caliper-fill"></div></div>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="https://coinupbtc.com/">Coinupbtc <span>· Lab</span></a>
-      <nav aria-label="Site">
-        <a href="#play">Play</a>
-        <a href="#bench">Bench</a>
-        <a href="#notes">Notes</a>
-        <a href="https://coinupbtc.com/">coinupbtc.com</a>
-        <a href="https://github.com/Coinupbtc">GitHub</a>
-      </nav>
-    </header>
 
+  <div class="header-bar">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 10c2-6 4-6 6 0s4 6 6 0"/>
+            </svg>
+          </span>
+          Coinupbtc <span class="sub">· Lab</span>
+        </a>
+        <nav aria-label="Site">
+          <a href="#play">Play</a>
+          <a href="#bench">Bench</a>
+          <a href="#notes">Notes</a>
+          <a href="https://coinupbtc.com/">coinupbtc.com</a>
+          <a href="https://github.com/Coinupbtc">GitHub</a>
+        </nav>
+        <div class="header-actions">
+          <button class="pill-btn" id="cmd-open" type="button" aria-label="Open command palette">Search <kbd>⌘K</kbd></button>
+          <button class="pill-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme" aria-pressed="false">Theme</button>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
     <main id="main">
-      <div class="hero">
-        <p class="label">The lab</p>
-        <h1>Things to play with, and things I measured</h1>
-        <p>Toys first, instruments second. Where a number was measured on my own machines, it links to the file. For who I am and the work behind this, start at <a href="https://coinupbtc.com/">coinupbtc.com</a>.</p>
+      <div class="hero-shell" id="hero-shell">
+        <canvas class="hero-canvas" id="lab-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay">
+          <span class="kicker-pill"><i class="led" aria-hidden="true"></i>Interactive bench · move or click the field</span>
+          <h1>Things to play with, and <span class="hl">things I measured</span></h1>
+          <p class="lede">Toys first, calibrated instruments second. Every number links straight to the file or runs live in your browser. For who I am and the quality engineering work behind this, start at <a href="https://coinupbtc.com/">coinupbtc.com</a>.</p>
+        </div>
+        <div class="hero-hud">
+          <div class="mode-tabs" role="group" aria-label="Live background instrument mode">
+            <button class="mode-btn" type="button" data-mode="moire" aria-pressed="true">Moiré Lattice</button>
+            <button class="mode-btn" type="button" data-mode="scope" aria-pressed="false">Oscilloscope</button>
+            <button class="mode-btn" type="button" data-mode="nodes" aria-pressed="false">Token Field</button>
+            <button class="mode-btn" type="button" id="canvas-pause" aria-pressed="false">Pause</button>
+          </div>
+          <div class="hud-readout">
+            <span>Δφ <strong id="hud-phase">0.00°</strong></span>
+            <span>FPS <strong id="hud-fps">60</strong></span>
+            <span>PULSES <strong id="hud-pulses">0</strong></span>
+          </div>
+        </div>
       </div>
 
       <section id="play" aria-labelledby="play-h">
         <div class="sec-head">
-          <p class="label">Play</p>
-          <h2 id="play-h">Things to play with</h2>
+          <div class="sec-head-copy">
+            <p class="label">Play</p>
+            <h2 id="play-h">Things to play with</h2>
+          </div>
+          <span class="sec-count">4 live builds</span>
         </div>
         <ul class="bench">
           <li class="unit" id="unit-arcade">
-            <p class="label">Games</p>
+            <div class="unit-top"><p class="label">Games</p><span class="label">22 titles</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <g>
+                  <rect x="0" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="13" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="26" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="39" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="52" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="65" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="78" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="91" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="104" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="117" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="130" y="10" width="9" height="20" rx="2" fill="var(--acid)"/>
+                  <rect x="143" y="14" width="9" height="16" rx="2" fill="var(--cool)" opacity="0.65"/>
+                  <rect x="156" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="169" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="182" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="195" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="208" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="221" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="234" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="247" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="260" y="18" width="9" height="12" rx="2" fill="var(--line)"/>
+                  <rect x="273" y="18" width="7" height="12" rx="2" fill="var(--line)"/>
+                </g>
+              </svg>
+            </div>
             <h3>The Arcade</h3>
             <p class="what">22 browser games I built off the clock, phone-first: horde survivors, a bridge-physics puzzle, tower defence, a rhythm game, blackjack, a zombie FPS. Pick one and play.</p>
             <p class="measured"><span class="label">Checked</span> <span>Every game is held to the same <a href="https://coinupbtc.com/arcade/checklist/">quality checklist</a>: <span class="num">11</span> of <span class="num">22</span> pass every item today.</span></p>
             <a class="open" href="https://coinupbtc.com/arcade/">Open the arcade <span aria-hidden="true">→</span></a>
           </li>
+
           <li class="unit" id="unit-blockfield">
-            <p class="label">Live data</p>
+            <div class="unit-top"><p class="label">Live data</p><span class="label">mempool.space</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <rect x="4" y="6" width="80" height="28" rx="4" fill="var(--acid)" opacity="0.88"/>
+                <rect x="94" y="10" width="80" height="24" rx="4" fill="var(--cool)" opacity="0.65"/>
+                <rect x="184" y="14" width="80" height="20" rx="4" fill="var(--hot)" opacity="0.55"/>
+                <circle cx="24" cy="20" r="3" fill="var(--ink)"/>
+                <circle cx="38" cy="14" r="2" fill="var(--ink)"/>
+                <circle cx="54" cy="24" r="3.5" fill="var(--ink)"/>
+                <circle cx="122" cy="22" r="2.5" fill="var(--ink)"/>
+                <circle cx="148" cy="18" r="3" fill="var(--ink)"/>
+              </svg>
+            </div>
             <h3>Blockfield</h3>
             <p class="what">The Bitcoin mempool as a block war: the next three blocks fighting for fee bands, live, with inscriptions floating through. Refreshes itself; nothing to configure.</p>
             <p class="measured"><span class="label">Live</span> <span>Reads mempool.space every few seconds. The purge floor, hashrate and halving countdown are the real numbers right now.</span></p>
             <a class="open" href="https://coinupbtc.com/bitcoin-blockfield/">Watch it <span aria-hidden="true">→</span></a>
           </li>
+
           <li class="unit" id="unit-falling-sand">
-            <p class="label">Toy</p>
+            <div class="unit-top"><p class="label">Toy</p><span class="label">25 elements</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <path d="M0 34 Q40 24 85 30 T175 26 T280 32 L280 40 L0 40 Z" fill="var(--hot)" opacity="0.72"/>
+                <path d="M90 30 Q130 22 175 26 L175 40 L90 40 Z" fill="var(--cool)" opacity="0.7"/>
+                <circle cx="62" cy="14" r="2.5" fill="var(--acid)"/>
+                <circle cx="68" cy="20" r="2" fill="var(--acid)"/>
+                <circle cx="56" cy="22" r="2" fill="var(--acid)"/>
+                <circle cx="204" cy="12" r="2.5" fill="var(--hot)"/>
+                <circle cx="212" cy="18" r="2" fill="var(--hot)"/>
+              </svg>
+            </div>
             <h3>Falling sand</h3>
             <p class="what">Draw with sand, water, stone, wood and fire and let them react. Drop little people in and build them a bridge. A chemistry set with no cleanup.</p>
             <p class="measured"><span class="label">Try</span> <span>Pick 👤 Person, draw a floor, then light a fire under the wood.</span></p>
             <a class="open" href="https://coinupbtc.com/falling-sand/">Play it <span aria-hidden="true">→</span></a>
           </li>
+
           <li class="unit" id="unit-gravity-lander">
-            <p class="label">Game</p>
+            <div class="unit-top"><p class="label">Game</p><span class="label">Three.js 3D</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <path d="M0 36 L38 28 L72 34 L125 34 L165 34 L205 22 L245 31 L280 27" stroke="var(--mute)" stroke-width="1.5"/>
+                <line x1="125" y1="34" x2="165" y2="34" stroke="var(--acid)" stroke-width="3"/>
+                <path d="M24 6 Q92 8 145 30" stroke="var(--cool)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <polygon points="145,20 140,29 150,29" fill="var(--acid)"/>
+                <polygon points="143,29 147,29 145,34" fill="var(--hot)"/>
+              </svg>
+            </div>
             <h3>Gravity lander</h3>
             <p class="what">Land on the moon from your phone. Thrust is a thumb, the fuel is real, and the ground is less forgiving than it looks.</p>
             <p class="measured"><span class="label">Try</span> <span>Built phone-first in Three.js; works in landscape and portrait.</span></p>
             <a class="open" href="https://coinupbtc.com/gravity-lander/">Fly it <span aria-hidden="true">→</span></a>
           </li>
-<li class="unit" id="unit-moire">
-            <p class="label">Measurement</p>
-            <h3>Moiré bench</h3>
-            <p class="what">Two grids that almost line up. The pattern you see is where they disagree. A vernier caliper reads small differences the same way: a tiny mismatch between two scales becomes easy to see.</p>
-            <p class="measured"><span class="label">Try</span> <span>Move one layer’s spacing by a single 1% step and watch the pattern shift a long way.</span></p>
-            <a class="open" href="demos/moire.html">Open the demo <span aria-hidden="true">→</span></a>
-          </li>        </ul>
+        </ul>
       </section>
 
       <section id="bench" aria-labelledby="bench-h">
         <div class="sec-head">
-          <p class="label">The bench</p>
-          <h2 id="bench-h">Four things measured</h2>
+          <div class="sec-head-copy">
+            <p class="label">The bench</p>
+            <h2 id="bench-h">Six instruments measured in the browser</h2>
+          </div>
+          <span class="sec-count">6 interactive proofs</span>
         </div>
         <ul class="bench">
-<li class="unit" id="unit-render-cost">
-            <p class="label">Performance</p>
+          <li class="unit" id="unit-render-cost">
+            <div class="unit-top"><p class="label">Performance</p><span class="label">1,733× speedup</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <rect x="0" y="8" width="276" height="10" rx="3" fill="var(--hot)"/>
+                <rect x="0" y="24" width="276" height="10" rx="3" fill="var(--line)"/>
+                <rect x="0" y="24" width="5" height="10" rx="2" fill="var(--acid)"/>
+              </svg>
+            </div>
             <h3>Render cost</h3>
             <p class="what">Selecting one row used to rebuild every row in the list. This runs the bug and the fix side by side and times both in your browser.</p>
             <p class="measured"><span class="label">Measured</span> <span>In the real app: <span class="num">13 s</span> before the fix, <span class="num">7.5 ms</span> after, at <span class="num">516</span> records.</span></p>
             <a class="open" href="demos/render-cost.html">Open the demo <span aria-hidden="true">→</span></a>
-          </li><li class="unit" id="unit-spec-decode">
-            <p class="label">AI serving</p>
+          </li>
+
+          <li class="unit" id="unit-spec-decode">
+            <div class="unit-top"><p class="label">AI serving</p><span class="label">2.17× throughput</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <rect x="4" y="12" width="18" height="16" rx="3" fill="var(--acid)"/>
+                <rect x="28" y="12" width="18" height="16" rx="3" fill="var(--acid)"/>
+                <rect x="52" y="12" width="18" height="16" rx="3" fill="var(--acid)"/>
+                <rect x="76" y="12" width="18" height="16" rx="3" fill="var(--acid)"/>
+                <rect x="100" y="12" width="18" height="16" rx="3" fill="var(--hot)" opacity="0.8"/>
+                <path d="M132 20 L156 20 M150 14 L156 20 L150 26" stroke="var(--cool)" stroke-width="2"/>
+                <rect x="170" y="8" width="104" height="24" rx="5" fill="var(--acid-soft)" stroke="var(--acid)" stroke-width="1.5"/>
+              </svg>
+            </div>
             <h3>Speculative decoding</h3>
             <p class="what">A small model drafts the next few words and the big model checks them all in one pass. Move the sliders to see when drafting saves time and when it costs time.</p>
             <p class="measured"><span class="label">Measured</span> <span>On a copy-heavy refactor, <span class="num">34.33 → 74.48</span> tokens per second.</span> <a href="https://github.com/Coinupbtc/miaai35-tune/blob/main/REPORT.md#9-addendum-2026-07-09-v3-pass13-ngram-speculative-decode--kept--balanced-v3">Report §9</a></p>
             <a class="open" href="demos/spec-decode.html">Open the demo <span aria-hidden="true">→</span></a>
-          </li><li class="unit" id="unit-memory-pack">
-            <p class="label">Capacity planning</p>
+          </li>
+
+          <li class="unit" id="unit-memory-pack">
+            <div class="unit-top"><p class="label">Capacity planning</p><span class="label">121 GiB / node</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <rect x="2" y="8" width="130" height="24" rx="4" fill="var(--line)"/>
+                <rect x="2" y="8" width="96" height="24" rx="4" fill="var(--acid)" opacity="0.85"/>
+                <rect x="148" y="8" width="130" height="24" rx="4" fill="var(--line)"/>
+                <rect x="148" y="8" width="114" height="24" rx="4" fill="var(--hot)" opacity="0.8"/>
+              </svg>
+            </div>
             <h3>Memory packer</h3>
             <p class="what">Pick one, two or three DGX Spark machines and the models you want to run, and see whether they fit. Each machine has its own memory; two machines are not one big pool.</p>
             <p class="measured"><span class="label">Measured</span> <span><span class="num">121</span> GiB per machine; the video model holds <span class="num">89.42</span> GiB on one after loading.</span> <a href="https://github.com/Coinupbtc/MiniMax-H3-2x-DGX-Spark/blob/main/docs/RESULTS.md#load-profile">Results</a></p>
             <a class="open" href="demos/memory-pack.html">Open the demo <span aria-hidden="true">→</span></a>
-          </li><li class="unit" id="unit-context-carry">
-            <p class="label">Agent efficiency</p>
+          </li>
+
+          <li class="unit" id="unit-context-carry">
+            <div class="unit-top"><p class="label">Agent efficiency</p><span class="label">54× re-reads</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <path d="M4 34 L60 28 L120 20 L185 11 L274 4 L274 34 Z" fill="var(--hot)" opacity="0.28"/>
+                <path d="M4 34 L60 28 L120 20 L185 11 L274 4" stroke="var(--hot)" stroke-width="2"/>
+                <path d="M4 34 L60 32 L120 31 L185 30 L274 29" stroke="var(--acid)" stroke-width="2.2"/>
+              </svg>
+            </div>
             <h3>Context carry</h3>
             <p class="what">Every agent step re-reads the whole session, every tool result included. Watch old tool output pile up step by step, then turn on clearing it and see what that saves.</p>
-            <p class="measured"><span class="label">Measured</span> <span>On my agent, <span class="num">50.8%</span> of everything read was old tool output, each token re-read <span class="num">54×</span>.</span> <a href="demos/lean-audit.html">The audit</a></p>
+            <p class="measured"><span class="label">Measured</span> <span>On my agent, <span class="num">50.8%</span> of everything read was old tool output, each token re-read <span class="num">54×</span>.</span></p>
             <a class="open" href="demos/context-carry.html">Open the demo <span aria-hidden="true">→</span></a>
-          </li>        </ul>
+          </li>
+
+          <li class="unit" id="unit-lean-audit">
+            <div class="unit-top"><p class="label">Waste walk</p><span class="label">7.6B tokens</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <rect x="2" y="11" width="142" height="18" rx="3" fill="var(--hot)" opacity="0.85"/>
+                <rect x="148" y="11" width="62" height="18" rx="3" fill="var(--cool)" opacity="0.72"/>
+                <rect x="214" y="11" width="64" height="18" rx="3" fill="var(--acid)" opacity="0.9"/>
+              </svg>
+            </div>
+            <h3>Lean audit</h3>
+            <p class="what">Explore the actual token-stream waste breakdown across four months of local Hermes Agent sessions — Inventory (WIP), Overprocessing, and Value-Add side by side.</p>
+            <p class="measured"><span class="label">Tool</span> <span>Backed by read-only <a href="https://github.com/Coinupbtc/lean-ai">leanaudit</a> and the <a href="notes/lean-ai.html">Lean AI write-up</a>.</span></p>
+            <a class="open" href="demos/lean-audit.html">Open the audit <span aria-hidden="true">→</span></a>
+          </li>
+
+          <li class="unit" id="unit-moire">
+            <div class="unit-top"><p class="label">Measurement</p><span class="label">1% vernier step</span></div>
+            <div class="unit-viz" aria-hidden="true">
+              <svg viewBox="0 0 280 40" fill="none">
+                <g stroke="var(--mute)" stroke-width="1.4" opacity="0.55">
+                  <line x1="10" y1="4" x2="10" y2="36"/><line x1="26" y1="4" x2="26" y2="36"/><line x1="42" y1="4" x2="42" y2="36"/><line x1="58" y1="4" x2="58" y2="36"/><line x1="74" y1="4" x2="74" y2="36"/><line x1="90" y1="4" x2="90" y2="36"/><line x1="106" y1="4" x2="106" y2="36"/><line x1="122" y1="4" x2="122" y2="36"/><line x1="138" y1="4" x2="138" y2="36"/><line x1="154" y1="4" x2="154" y2="36"/><line x1="170" y1="4" x2="170" y2="36"/><line x1="186" y1="4" x2="186" y2="36"/><line x1="202" y1="4" x2="202" y2="36"/><line x1="218" y1="4" x2="218" y2="36"/><line x1="234" y1="4" x2="234" y2="36"/><line x1="250" y1="4" x2="250" y2="36"/><line x1="266" y1="4" x2="266" y2="36"/>
+                </g>
+                <g class="moire-shift" stroke="var(--acid)" stroke-width="1.5" opacity="0.9">
+                  <line x1="12" y1="4" x2="12" y2="36"/><line x1="29" y1="4" x2="29" y2="36"/><line x1="46" y1="4" x2="46" y2="36"/><line x1="63" y1="4" x2="63" y2="36"/><line x1="80" y1="4" x2="80" y2="36"/><line x1="97" y1="4" x2="97" y2="36"/><line x1="114" y1="4" x2="114" y2="36"/><line x1="131" y1="4" x2="131" y2="36"/><line x1="148" y1="4" x2="148" y2="36"/><line x1="165" y1="4" x2="165" y2="36"/><line x1="182" y1="4" x2="182" y2="36"/><line x1="199" y1="4" x2="199" y2="36"/><line x1="216" y1="4" x2="216" y2="36"/><line x1="233" y1="4" x2="233" y2="36"/><line x1="250" y1="4" x2="250" y2="36"/><line x1="267" y1="4" x2="267" y2="36"/>
+                </g>
+              </svg>
+            </div>
+            <h3>Moiré bench</h3>
+            <p class="what">Two grids that almost line up. The pattern you see is where they disagree. A vernier caliper reads small differences the same way: a tiny mismatch between two scales becomes easy to see.</p>
+            <p class="measured"><span class="label">Try</span> <span>Move one layer’s spacing by a single 1% step and watch the pattern shift a long way.</span></p>
+            <a class="open" href="demos/moire.html">Open the demo <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
       </section>
 
       <section id="notes" aria-labelledby="notes-h">
         <div class="sec-head">
-          <p class="label">Notes</p>
-          <h2 id="notes-h">Write-ups</h2>
+          <div class="sec-head-copy">
+            <p class="label">Notes</p>
+            <h2 id="notes-h">Write-ups</h2>
+          </div>
+          <span class="sec-count">3 field notes</span>
         </div>
         <ul class="notes">
-          <li><a href="notes/lean-ai.html">Lean AI</a><p>A quality engineer's waste walk through four months of Hermes Agent: 7.6 billion tokens read to write 36 million. Half of what it reads is tool output it already read, and the fix was already in Hermes, switched off.</p></li>
-          <li><a href="notes/hermes-agent-two-sparks.html">Hermes Agent on two DGX Sparks</a><p>Four months of Nous Research's agent on a local DeepSeek-V4.1 pair: what runs, the three engine patches now upstream, and four lessons from running Hermes all day, checked against today's code.</p></li>
-          <li><a href="notes/prefill-interleave.html">A 90-second stall, fixed</a><p>One long prompt stalled every live conversation on a two-machine setup, for two minutes on mine. I wrote the patch and it was merged upstream. The bug, the fix, and who measured what.</p></li>
+          <li>
+            <span class="note-idx">01</span>
+            <div class="note-main">
+              <a href="notes/lean-ai.html">Lean AI</a>
+              <p>A quality engineer's waste walk through four months of Hermes Agent: 7.6 billion tokens read to write 36 million. Half of what it reads is tool output it already read, and the fix was already in Hermes, switched off.</p>
+            </div>
+            <span class="note-stat">7.6B → 36M tok</span>
+          </li>
+          <li>
+            <span class="note-idx">02</span>
+            <div class="note-main">
+              <a href="notes/hermes-agent-two-sparks.html">Hermes Agent on two DGX Sparks</a>
+              <p>Four months of Nous Research's agent on a local DeepSeek-V4.1 pair: what runs, the three engine patches now upstream, and four lessons from running Hermes all day, checked against today's code.</p>
+            </div>
+            <span class="note-stat">3 upstream fixes</span>
+          </li>
+          <li>
+            <span class="note-idx">03</span>
+            <div class="note-main">
+              <a href="notes/prefill-interleave.html">A 90-second stall, fixed</a>
+              <p>One long prompt stalled every live conversation on a two-machine setup, for two minutes on mine. I wrote the patch and it was merged upstream. The bug, the fix, and who measured what.</p>
+            </div>
+            <span class="note-stat">90s → 1.3s stall</span>
+          </li>
         </ul>
       </section>
     </main>
 
     <footer>
-      <span>© 2026 Coinupbtc</span>
-      <a href="https://coinupbtc.com/">coinupbtc.com</a>
-      <a href="https://github.com/Coinupbtc">github.com/Coinupbtc</a>
-      <a href="https://x.com/coinupbtc">x.com/coinupbtc</a>
+      <span>© 2026 Coinupbtc · Zero trackers · Press ⌘K</span>
+      <div class="links">
+        <a href="https://coinupbtc.com/">coinupbtc.com</a>
+        <a href="https://github.com/Coinupbtc">github.com/Coinupbtc</a>
+        <a href="https://x.com/coinupbtc">x.com/coinupbtc</a>
+      </div>
     </footer>
   </div>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal">
+      <div class="cmd-input-wrap">
+        <span class="label">⌘K</span>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to any demo, game, write-up, or toggle theme..." autocomplete="off">
+        <button class="modal-close" type="button" id="cmd-close">ESC</button>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Theme toggle (shared key with coinupbtc.com) */
+      var themeBtn = document.getElementById('theme-toggle');
+      function isDark() {
+        var t = root.getAttribute('data-theme');
+        if (t) return t === 'dark';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncTheme() {
+        var dark = isDark();
+        themeBtn.textContent = dark ? 'Light' : 'Dark';
+        themeBtn.setAttribute('aria-pressed', String(dark));
+      }
+      themeBtn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('coinupbtc-theme', next); } catch (e) {}
+        syncTheme();
+      });
+      syncTheme();
+
+      /* Caliper Scroll Progress */
+      var fill = document.getElementById('caliper-fill');
+      function onScroll() {
+        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        fill.style.width = Math.min(100, Math.max(0, (window.scrollY / max) * 100)).toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* Card spotlight tracking */
+      if (!reduced) {
+        document.querySelectorAll('.unit').forEach(function (el) {
+          el.addEventListener('pointermove', function (e) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          }, { passive: true });
+        });
+      }
+
+      /* Interactive Hero Canvas: Moiré Lattice / Oscilloscope / Token Field */
+      var canvas = document.getElementById('lab-canvas');
+      var shell = document.getElementById('hero-shell');
+      var ctx = canvas.getContext('2d');
+      var mode = 'moire';
+      var paused = reduced;
+      var pointer = { x: 0.68, y: 0.45, active: false };
+      var pulses = [];
+      var pulseCount = 0;
+      var nodes = [];
+      for (var ni = 0; ni < 36; ni++) {
+        nodes.push({
+          x: Math.random(), y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.00055, vy: (Math.random() - 0.5) * 0.00055
+        });
+      }
+      var W = 1, H = 1, DPR = 1;
+      function resize() {
+        DPR = Math.min(2, window.devicePixelRatio || 1);
+        var r = shell.getBoundingClientRect();
+        W = Math.max(300, Math.floor(r.width));
+        H = Math.max(220, Math.floor(r.height));
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      shell.addEventListener('pointermove', function (e) {
+        var r = shell.getBoundingClientRect();
+        pointer.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        pointer.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        pointer.active = true;
+      }, { passive: true });
+      canvas.addEventListener('click', function (e) {
+        var r = shell.getBoundingClientRect();
+        pulses.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 4, a: 0.9 });
+        pulseCount++;
+        document.getElementById('hud-pulses').textContent = String(pulseCount);
+      });
+
+      var phaseEl = document.getElementById('hud-phase');
+      var fpsEl = document.getElementById('hud-fps');
+      var pauseBtn = document.getElementById('canvas-pause');
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+
+      document.querySelectorAll('[data-mode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          mode = b.getAttribute('data-mode');
+          document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          if (paused) draw(performance.now());
+        });
+      });
+      pauseBtn.addEventListener('click', function () {
+        paused = !paused;
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+        if (!paused) requestAnimationFrame(loop);
+      });
+
+      function colors() {
+        return isDark()
+          ? { a: 'rgba(62,232,168,', b: 'rgba(56,189,248,', c: 'rgba(251,133,84,' }
+          : { a: 'rgba(9,104,78,', b: 'rgba(18,107,138,', c: 'rgba(184,66,22,' };
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        var col = colors();
+        var sec = t * 0.001;
+        var px = pointer.x * W, py = pointer.y * H;
+
+        if (mode === 'moire') {
+          var cx = W * 0.72 + (pointer.x - 0.5) * 90;
+          var cy = H * 0.45 + (pointer.y - 0.5) * 60;
+          var angle = (pointer.x - 0.5) * 0.22 + Math.sin(sec * 0.45) * 0.045;
+          phaseEl.textContent = (angle * 57.2958).toFixed(2) + '°';
+          ctx.lineWidth = 1;
+          /* Base grid */
+          ctx.strokeStyle = col.b + '0.16)';
+          var step = 22;
+          ctx.beginPath();
+          for (var x = 0; x <= W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+          for (var y = 0; y <= H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+          ctx.stroke();
+          /* Rotated vernier interference grid */
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle);
+          ctx.strokeStyle = col.a + '0.26)';
+          var step2 = 22.8 + (pointer.y - 0.5) * 2.4;
+          var span = Math.max(W, H) * 1.25;
+          ctx.beginPath();
+          for (var gx = -span; gx <= span; gx += step2) { ctx.moveTo(gx, -span); ctx.lineTo(gx, span); }
+          for (var gy = -span; gy <= span; gy += step2) { ctx.moveTo(-span, gy); ctx.lineTo(span, gy); }
+          ctx.stroke();
+          /* Concentric reticle rings */
+          ctx.strokeStyle = col.a + '0.28)';
+          for (var rr = 48; rr <= 260; rr += 52) {
+            ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.restore();
+        } else if (mode === 'scope') {
+          var freq = 0.014 + pointer.x * 0.012;
+          var amp = H * (0.14 + pointer.y * 0.14);
+          phaseEl.textContent = ((sec * 42) % 360).toFixed(1) + '°';
+          /* Graticule */
+          ctx.strokeStyle = col.b + '0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (var sx = 0; sx < W; sx += 44) { ctx.moveTo(sx, 0); ctx.lineTo(sx, H); }
+          for (var sy = 0; sy < H; sy += 44) { ctx.moveTo(0, sy); ctx.lineTo(W, sy); }
+          ctx.stroke();
+          /* Wave 1: Verify carrier */
+          ctx.strokeStyle = col.a + '0.78)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (var i = 0; i <= W; i += 4) {
+            var wy = H * 0.5 + Math.sin(i * freq + sec * 2.1) * amp * Math.cos(i * 0.003 - sec * 0.7);
+            if (i === 0) ctx.moveTo(i, wy); else ctx.lineTo(i, wy);
+          }
+          ctx.stroke();
+          /* Wave 2: Speculative draft harmonic */
+          ctx.strokeStyle = col.b + '0.58)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          for (var j = 0; j <= W; j += 4) {
+            var wy2 = H * 0.5 + Math.sin(j * freq * 1.65 - sec * 2.9) * (amp * 0.65);
+            if (j === 0) ctx.moveTo(j, wy2); else ctx.lineTo(j, wy2);
+          }
+          ctx.stroke();
+          /* Cursor trigger line */
+          ctx.strokeStyle = col.c + '0.45)';
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          phaseEl.textContent = Math.round(pointer.x * 100) + ',' + Math.round(pointer.y * 100);
+          for (var k = 0; k < nodes.length; k++) {
+            var n = nodes[k];
+            if (!paused) {
+              n.x += n.vx; n.y += n.vy;
+              if (n.x < 0 || n.x > 1) n.vx *= -1;
+              if (n.y < 0 || n.y > 1) n.vy *= -1;
+            }
+            var nx = n.x * W, ny = n.y * H;
+            var dmx = px - nx, dmy = py - ny, dm = Math.hypot(dmx, dmy);
+            if (dm < 170 && dm > 1) {
+              ctx.strokeStyle = col.b + ((1 - dm / 170) * 0.45).toFixed(2) + ')';
+              ctx.lineWidth = 1.1;
+              ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(px, py); ctx.stroke();
+            }
+            for (var m = k + 1; m < nodes.length; m++) {
+              var n2 = nodes[m];
+              var dist = Math.hypot((n2.x - n.x) * W, (n2.y - n.y) * H);
+              if (dist < 130) {
+                ctx.strokeStyle = col.a + ((1 - dist / 130) * 0.34).toFixed(2) + ')';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(n2.x * W, n2.y * H); ctx.stroke();
+              }
+            }
+            ctx.fillStyle = col.a + '0.85)';
+            ctx.beginPath(); ctx.arc(nx, ny, 2.3, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        /* Click calibration pulses */
+        for (var pi = pulses.length - 1; pi >= 0; pi--) {
+          var p = pulses[pi];
+          ctx.strokeStyle = col.a + p.a.toFixed(2) + ')';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
+          p.r += 4.2; p.a -= 0.022;
+          if (p.a <= 0) pulses.splice(pi, 1);
+        }
+      }
+
+      var fc = 0, flast = performance.now();
+      function loop(now) {
+        if (paused || document.hidden) return;
+        draw(now);
+        fc++;
+        if (now - flast >= 1000) {
+          fpsEl.textContent = String(Math.min(240, Math.round((fc * 1000) / (now - flast))));
+          fc = 0; flast = now;
+        }
+        requestAnimationFrame(loop);
+      }
+      draw(performance.now());
+      if (!paused) requestAnimationFrame(loop);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !paused) { fc = 0; flast = performance.now(); requestAnimationFrame(loop); }
+      });
+
+      /* Command Palette */
+      var cmdModal = document.getElementById('cmd-modal');
+      var cmdInput = document.getElementById('cmd-input');
+      var cmdList = document.getElementById('cmd-list');
+      var cmdIdx = 0;
+      var cmds = [
+        { label: 'The Arcade (22 browser games)', tag: 'Play', href: 'https://coinupbtc.com/arcade/' },
+        { label: 'Blockfield (live Bitcoin mempool)', tag: 'Play', href: 'https://coinupbtc.com/bitcoin-blockfield/' },
+        { label: 'Falling Sand (25-element chemistry)', tag: 'Play', href: 'https://coinupbtc.com/falling-sand/' },
+        { label: 'Gravity Lander (Three.js 3D)', tag: 'Play', href: 'https://coinupbtc.com/gravity-lander/' },
+        { label: 'Render Cost (13s → 7.5ms timed live)', tag: 'Bench', href: 'demos/render-cost.html' },
+        { label: 'Speculative Decoding', tag: 'Bench', href: 'demos/spec-decode.html' },
+        { label: 'Memory Packer (121 GiB × N)', tag: 'Bench', href: 'demos/memory-pack.html' },
+        { label: 'Context Carry (50.8% re-read)', tag: 'Bench', href: 'demos/context-carry.html' },
+        { label: 'Lean Audit (token waste dashboard)', tag: 'Bench', href: 'demos/lean-audit.html' },
+        { label: 'Moiré Bench (vernier interference)', tag: 'Bench', href: 'demos/moire.html' },
+        { label: 'Note: Lean AI', tag: 'Write-up', href: 'notes/lean-ai.html' },
+        { label: 'Note: Hermes Agent on two Sparks', tag: 'Write-up', href: 'notes/hermes-agent-two-sparks.html' },
+        { label: 'Note: A 90-second stall, fixed', tag: 'Write-up', href: 'notes/prefill-interleave.html' },
+        { label: 'Go to coinupbtc.com (Quality Engineer portfolio)', tag: 'Home', href: 'https://coinupbtc.com/' },
+        { label: 'Toggle Light / Dark Theme', tag: 'Action', run: function () { themeBtn.click(); closeCmd(); } }
+      ];
+      var filtered = cmds.slice();
+      function renderCmds() {
+        var q = cmdInput.value.trim().toLowerCase();
+        filtered = cmds.filter(function (c) { return (c.label + ' ' + c.tag).toLowerCase().indexOf(q) !== -1; });
+        cmdIdx = Math.min(cmdIdx, Math.max(0, filtered.length - 1));
+        cmdList.innerHTML = '';
+        filtered.forEach(function (c, i) {
+          var li = document.createElement('li');
+          var el = document.createElement(c.href ? 'a' : 'div');
+          el.className = 'cmd-item';
+          el.setAttribute('role', 'option');
+          el.setAttribute('aria-selected', String(i === cmdIdx));
+          if (c.href) el.href = c.href;
+          el.innerHTML = '<span>' + c.label + '</span><small>' + c.tag + '</small>';
+          el.addEventListener('click', function () { if (c.run) c.run(); else closeCmd(); });
+          li.appendChild(el);
+          cmdList.appendChild(li);
+        });
+      }
+      function openCmd() {
+        cmdModal.setAttribute('data-open', 'true');
+        cmdInput.value = ''; cmdIdx = 0; renderCmds();
+        setTimeout(function () { cmdInput.focus(); }, 20);
+      }
+      function closeCmd() { cmdModal.removeAttribute('data-open'); }
+      document.getElementById('cmd-open').addEventListener('click', openCmd);
+      document.getElementById('cmd-close').addEventListener('click', closeCmd);
+      cmdModal.addEventListener('click', function (e) { if (e.target === cmdModal) closeCmd(); });
+      cmdInput.addEventListener('input', function () { cmdIdx = 0; renderCmds(); });
+      cmdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, filtered.length); renderCmds(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length); renderCmds(); }
+        else if (e.key === 'Enter' && filtered[cmdIdx]) {
+          e.preventDefault();
+          var c = filtered[cmdIdx];
+          if (c.run) c.run(); else { closeCmd(); window.location.href = c.href; }
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+        else if (e.key === 'Escape') closeCmd();
+      });
+    })();
+  </script>
 </body>
 </html>
