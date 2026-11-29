@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Lab · coinupbtc.xyz</title>
-  <meta name="description" content="Browser games, local DGX Spark films/music/2.7K art, and six calibrated browser instruments built and measured by Coinupbtc.">
+  <title>The Lab — coinupbtc.xyz</title>
+  <meta name="description" content="Built at home, measured in the open. Interactive 4-node DGX Spark lab, locally rendered cinema & audio studio, browser games, and six live calibrated proofs.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#040507">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Lab · coinupbtc.xyz">
-  <meta property="og:title" content="The Lab · coinupbtc.xyz">
-  <meta property="og:description" content="Things to play with, and things I measured: Local AI Studio, 22 browser games, live Bitcoin block war, falling sand, 3D lunar lander, and six timed instruments.">
+  <meta property="og:title" content="The Lab — coinupbtc.xyz">
+  <meta property="og:description" content="Built at home, measured in the open. Local AI Studio, 22 browser games, live Bitcoin mempool war, and six browser instruments.">
   <meta property="og:url" content="https://coinupbtc.xyz/">
   <meta property="og:image" content="https://coinupbtc.xyz/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Lab: things to play with, and things I measured. coinupbtc.xyz">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@coinupbtc">
   <meta name="twitter:image" content="https://coinupbtc.xyz/assets/og-image.png">
   <link rel="canonical" href="https://coinupbtc.xyz/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2310f5a0' stroke-opacity='.55'/%3E%3Cpath d='M6 17c3-7 6-7 10 0s7 7 10 0' stroke='%2310f5a0' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,25 +35,17 @@
   </script>
   <style>
     :root {
-      --bg: #040507;
-      --bg-elev: #0a0d13;
-      --bg-card: #0b0e15;
-      --bg-well: #06080c;
-      --ink: #f4f6fa;
-      --ink-2: #b4bccb;
-      --mute: #7c879b;
-      --dim: #525b6d;
-      --line: rgba(255, 255, 255, 0.085);
-      --line-hi: rgba(255, 255, 255, 0.17);
-      --accent: #10f5a0;
-      --accent-soft: rgba(16, 245, 160, 0.11);
-      --cyan: #38bdf8;
-      --hot: #ff6b4a;
-      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: "Instrument Serif", Georgia, serif;
-      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --wrap: 84rem;
+      --bg: #000000;
+      --s1: #070709;
+      --s2: #0e0e12;
+      --ink: #ffffff;
+      --ink-2: #a1a1a8;
+      --mute: #63636a;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-hi: rgba(255, 255, 255, 0.25);
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --wrap: 86rem;
       color-scheme: dark;
     }
 
@@ -63,1132 +54,596 @@
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-body);
+      font-family: var(--font);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.026;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
+    body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     img, video { display: block; max-width: 100%; }
 
     .skip {
       position: fixed; left: -9999px; top: 1rem; z-index: 200;
-      background: var(--ink); color: var(--bg); padding: 0.6rem 1rem; border-radius: 999px;
-      font: 600 0.8rem/1 var(--font-mono);
+      background: #fff; color: #000; padding: 0.6rem 1rem;
+      font: 500 0.78rem/1 var(--mono);
     }
     .skip:focus { left: 1rem; }
 
-    /* Top Scroll Caliper Line */
-    .caliper-rail {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.04);
-      pointer-events: none;
+    /* Apple / Anduril Edge-to-Edge Top Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+      height: 52px;
+      background: rgba(0, 0, 0, 0.74);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
     }
-    .caliper-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-      box-shadow: 0 0 12px var(--accent);
+    .topbar-inner {
+      max-width: var(--wrap); height: 100%; margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3.5vw, 3rem);
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
     }
-
-    /* Floating Glass Header */
-    .nav-shell {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 70;
-      padding: 0.9rem clamp(1rem, 3vw, 2.25rem);
-      pointer-events: none;
+    .wordmark {
+      font: 600 0.76rem/1 var(--mono);
+      letter-spacing: 0.18em; text-transform: uppercase;
     }
-    .nav-bar {
-      pointer-events: auto;
-      max-width: var(--wrap);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.52rem 0.65rem 0.52rem 1rem;
-      border-radius: 999px;
-      background: rgba(7, 9, 14, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font: 600 0.92rem/1 var(--font-display);
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-    .brand-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    .brand-sub {
-      color: var(--mute);
-      font: 500 0.7rem/1 var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding-left: 0.55rem;
-      border-left: 1px solid var(--line);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.15rem;
-    }
-    .nav-links a {
-      padding: 0.48rem 0.82rem;
-      border-radius: 999px;
-      font: 500 0.8rem/1 var(--font-body);
-      color: var(--ink-2);
-      transition: color 180ms ease, background 180ms ease;
-    }
-    .nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
-    .nav-actions { display: flex; align-items: center; gap: 0.45rem; }
-    .cmd-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.46rem 0.78rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--ink-2);
-      font: 500 0.72rem/1 var(--font-mono);
-      transition: border-color 180ms ease, color 180ms ease;
-    }
-    .cmd-chip:hover { border-color: rgba(255, 255, 255, 0.3); color: var(--ink); }
-    .cmd-chip kbd {
-      padding: 0.12rem 0.34rem;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 0.68rem;
-      color: var(--ink);
-    }
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.92rem;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--bg);
-      font: 600 0.78rem/1 var(--font-display);
-      letter-spacing: -0.01em;
-      transition: transform 180ms ease, opacity 180ms ease;
-    }
-    .nav-pill:hover { transform: translateY(-1px); opacity: 0.92; }
+    .wordmark span { color: var(--mute); font-weight: 400; margin-left: 0.5rem; }
+    .nav { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.1rem); }
+    .nav a { font: 400 0.8rem/1 var(--font); color: var(--ink-2); transition: color 160ms ease; }
+    .nav a:hover { color: #ffffff; }
 
     /* =========================================================================
-       FULL-BLEED GPU WEBGL SHADER HERO
+       100SVH INTERACTIVE 3D 4-NODE DGX SPARK CLUSTER HERO
        ========================================================================= */
-    .hero-stage {
+    .hero {
       position: relative;
-      min-height: 92svh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      background: #000000;
       overflow: hidden;
-      background: #030407;
       border-bottom: 1px solid var(--line);
     }
-    #shader-canvas {
+    #cluster-3d {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       z-index: 1;
-      cursor: crosshair;
+      cursor: grab;
     }
-    .hero-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
+    #cluster-3d:active { cursor: grabbing; }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
       background:
-        radial-gradient(900px 560px at 72% 40%, transparent 15%, rgba(4, 5, 7, 0.68) 82%),
-        linear-gradient(180deg, rgba(4, 5, 7, 0.65) 0%, rgba(4, 5, 7, 0.1) 28%, rgba(4, 5, 7, 0.18) 65%, #040507 100%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.42) 40%, rgba(0, 0, 0, 0.04) 72%, rgba(0, 0, 0, 0.25) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 20%, transparent 72%, rgba(0, 0, 0, 0.94) 100%);
     }
-    .hero-inner {
+    .hero-body {
       position: relative;
       z-index: 5;
       max-width: var(--wrap);
       width: 100%;
       margin: auto auto 0;
-      padding: 7.4rem clamp(1.25rem, 3.5vw, 2.5rem) 2.2rem;
-      display: grid;
-      gap: 2.8rem;
-      pointer-events: none;
-    }
-    .hero-copy {
-      max-width: 64rem;
-      pointer-events: auto;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin: 0 0 1.15rem;
-      font: 500 0.72rem/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .eyebrow::before {
-      content: "";
-      width: 20px; height: 1px;
-      background: var(--accent);
-    }
-    .hero-copy h1 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2.55rem, 1.45rem + 4.1vw, 5.15rem);
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -0.045em;
-      color: #ffffff;
-      text-shadow: 0 18px 60px rgba(0, 0, 0, 0.75);
-    }
-    .hero-copy h1 em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--accent);
-      padding-right: 0.05em;
-    }
-    .hero-lede {
-      margin: 1.35rem 0 0;
-      max-width: 38rem;
-      font-size: clamp(1rem, 0.94rem + 0.3vw, 1.16rem);
-      line-height: 1.62;
-      color: rgba(226, 232, 240, 0.82);
-    }
-    .hero-lede a {
-      color: var(--ink);
-      border-bottom: 1px solid rgba(16, 245, 160, 0.5);
-      transition: color 160ms ease, border-color 160ms ease;
-    }
-    .hero-lede a:hover { color: var(--accent); border-color: var(--accent); }
-    .hero-ctas {
-      margin-top: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.85rem 1.4rem;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--bg);
-      font: 600 0.88rem/1 var(--font-display);
-      letter-spacing: -0.015em;
-      box-shadow: 0 12px 36px -10px rgba(255, 255, 255, 0.45);
-      transition: transform 180ms ease, background 180ms ease;
-    }
-    .btn-primary:hover { transform: translateY(-2px); background: #ffffff; }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.3rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(8, 11, 16, 0.62);
-      color: var(--ink);
-      font: 500 0.86rem/1 var(--font-display);
-      backdrop-filter: blur(14px);
-      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-    }
-    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.38); background: rgba(16, 21, 31, 0.82); transform: translateY(-2px); }
-
-    /* Interactive Shader HUD Bar */
-    .shader-hud {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding: 0.7rem 0.9rem;
-      border-radius: 16px;
-      background: rgba(7, 9, 14, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
-      backdrop-filter: blur(18px);
-    }
-    .shader-modes { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
-    .mode-btn {
-      padding: 0.48rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: transparent;
-      color: var(--mute);
-      font: 500 0.68rem/1 var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: all 160ms ease;
-    }
-    .mode-btn:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.25); }
-    .mode-btn[aria-pressed="true"] {
-      background: var(--accent-soft);
-      border-color: rgba(16, 245, 160, 0.55);
-      color: var(--accent);
-    }
-    .shader-telemetry {
-      display: flex;
-      align-items: center;
-      gap: 1.15rem;
-      flex-wrap: wrap;
-      font: 500 0.68rem/1 var(--font-mono);
-      color: var(--mute);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .shader-telemetry strong { color: var(--ink); font-weight: 600; }
-    .shader-telemetry .eng { color: var(--accent); }
-
-    /* =========================================================================
-       SECTIONS & ARCHITECTURAL HEADINGS
-       ========================================================================= */
-    .section {
-      max-width: var(--wrap);
-      margin: 0 auto;
-      padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 3.5vw, 2.5rem);
-    }
-    .section + .section { border-top: 1px solid var(--line); }
-    .sec-head {
+      padding: 6.5rem clamp(1.25rem, 3.5vw, 3rem) 2.4rem;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 2rem;
+      gap: 2.5rem;
       flex-wrap: wrap;
-      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+      pointer-events: none;
     }
-    .sec-head h2 {
+    .hero-copy { pointer-events: auto; max-width: 46rem; }
+    .kicker {
+      margin: 0 0 1.35rem;
+      font: 400 0.72rem/1 var(--mono);
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2);
+    }
+    .hero-copy h1 {
       margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-      font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.04em;
+      font-size: clamp(2.45rem, 1.3rem + 3.8vw, 4.55rem);
+      font-weight: 600; line-height: 0.98; letter-spacing: -0.05em;
     }
-    .sec-head h2 em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent);
+    .hero-copy h1 span { color: var(--ink-2); font-weight: 400; }
+    .hero-copy p.lede {
+      margin: 1.45rem 0 0;
+      max-width: 31rem;
+      font-size: clamp(0.98rem, 0.92rem + 0.2vw, 1.08rem);
+      line-height: 1.58; color: var(--ink-2);
     }
-    .sec-meta {
-      font: 500 0.72rem/1 var(--font-mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--mute);
-      padding: 0.48rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.02);
+    .hero-copy p.lede a { color: #ffffff; border-bottom: 1px solid var(--line-hi); }
+    .actions {
+      margin-top: 2.1rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
     }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      height: 44px; padding: 0 1.35rem; border-radius: 2px;
+      border: 1px solid #ffffff; background: #ffffff; color: #000000;
+      font: 500 0.84rem/1 var(--font); letter-spacing: -0.01em;
+      transition: opacity 160ms ease, transform 160ms ease; white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-line {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      height: 44px; padding: 0 1.25rem; border-radius: 2px;
+      border: 1px solid var(--line-hi); background: rgba(0, 0, 0, 0.55); color: #ffffff;
+      font: 400 0.84rem/1 var(--font); backdrop-filter: blur(12px);
+      transition: border-color 160ms ease, background 160ms ease; white-space: nowrap;
+    }
+    .btn-line:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+
+    /* Bottom Hero 3D Hardware Console Bar */
+    .cluster-bar {
+      position: relative; z-index: 5;
+      border-top: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(14px);
+    }
+    .cluster-bar-inner {
+      max-width: var(--wrap); margin: 0 auto;
+      padding: 0.85rem clamp(1.25rem, 3.5vw, 3rem);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.25rem; flex-wrap: wrap;
+    }
+    .cluster-ctrls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .c-btn {
+      height: 34px; padding: 0 0.9rem; border-radius: 2px;
+      border: 1px solid var(--line-hi); background: transparent; color: var(--ink-2);
+      font: 500 0.68rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+      transition: all 160ms ease;
+    }
+    .c-btn:hover { color: #ffffff; border-color: #ffffff; }
+    .c-btn[aria-pressed="true"] { background: #ffffff; color: #000000; border-color: #ffffff; }
+    .cluster-specs {
+      display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap;
+      font: 400 0.68rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--mute); font-variant-numeric: tabular-nums;
+    }
+    .cluster-specs strong { color: #ffffff; font-weight: 500; }
 
     /* =========================================================================
-       01. STUDIO MONOLITH (REAL LOCAL VIDEO + 2.7K ART)
+       ARCHITECTURAL SECTIONS
        ========================================================================= */
-    .studio-monolith {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: 1.15rem;
-      padding: 1.15rem;
-      border-radius: 24px;
-      background:
-        radial-gradient(800px 420px at 0% 0%, rgba(16, 245, 160, 0.08), transparent 60%),
-        linear-gradient(180deg, #0d1018 0%, #080a0f 100%);
-      border: 1px solid var(--line-hi);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.11) inset, 0 40px 90px -45px rgba(0, 0, 0, 0.95);
+    .sec {
+      max-width: var(--wrap); margin: 0 auto;
+      padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 3.5vw, 3rem);
     }
-    .studio-reel {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #020305;
+    .sec-border { border-top: 1px solid var(--line); }
+    .sec-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .sec-idx {
+      font: 400 0.7rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--mute); margin: 0 0 1rem;
+    }
+    .sec-top h2 {
+      margin: 0; font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.8rem);
+      font-weight: 600; line-height: 0.98; letter-spacing: -0.045em;
+    }
+    .sec-top p { margin: 0; max-width: 26rem; font-size: 0.94rem; line-height: 1.58; color: var(--ink-2); }
+
+    /* 01. STUDIO FULL-BLEED CINEMA + 4-STILL STRIP */
+    .studio-frame {
       border: 1px solid var(--line);
-      min-height: 360px;
+      background: #040406;
+      overflow: hidden;
     }
-    .studio-reel video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .studio-hero-vid {
+      position: relative;
+      border-bottom: 1px solid var(--line);
     }
-    .studio-reel-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(4, 5, 7, 0.12) 0%, transparent 45%, rgba(4, 5, 7, 0.88) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1rem 1.15rem;
+    .studio-hero-vid video {
+      width: 100%; max-height: 560px; object-fit: cover;
     }
-    .studio-pill {
-      align-self: flex-start;
-      padding: 0.36rem 0.72rem;
-      border-radius: 999px;
-      background: rgba(4, 5, 7, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(12px);
-      font: 500 0.66rem/1 var(--font-mono);
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .studio-reel-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-    }
-    .studio-reel-foot span {
-      font: 500 0.72rem/1.3 var(--font-mono);
+    .studio-vid-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 0.95rem 1.35rem;
+      background: var(--s1);
+      border-top: 1px solid var(--line);
+      font: 400 0.72rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--ink-2);
     }
-    .mute-pill {
-      padding: 0.45rem 0.82rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(4, 5, 7, 0.76);
-      color: var(--ink);
-      font: 500 0.68rem/1 var(--font-mono);
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
+    .studio-vid-acts { display: flex; align-items: center; gap: 1rem; }
+    .studio-vid-acts button {
+      background: none; border: 1px solid var(--line-hi); color: #fff;
+      padding: 0.42rem 0.85rem; border-radius: 2px;
+      font: 400 0.68rem/1 var(--mono); text-transform: uppercase;
     }
-    .mute-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .studio-vid-acts button:hover { border-color: #fff; }
+    .studio-vid-acts a { color: #ffffff; border-bottom: 1px solid var(--line-hi); }
 
-    .studio-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.1rem;
-    }
-    .studio-mosaic {
+    .still-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.7rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
     }
-    .studio-mosaic a {
-      position: relative;
-      display: block;
-      border-radius: 12px;
-      overflow: hidden;
+    .still-tile {
+      position: relative; display: block; overflow: hidden; background: #000;
       aspect-ratio: 16 / 10;
-      border: 1px solid var(--line);
     }
-    .studio-mosaic img {
+    .still-tile img {
       width: 100%; height: 100%; object-fit: cover;
-      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
     }
-    .studio-mosaic a:hover img { transform: scale(1.06); }
-    .studio-panel-copy {
-      padding: 0.25rem 0.3rem;
-      display: grid;
-      gap: 0.95rem;
-    }
-    .studio-panel-copy p {
-      margin: 0;
-      color: var(--ink-2);
-      font-size: 0.94rem;
-      line-height: 1.6;
-    }
-    .studio-specs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--line);
-    }
-    .studio-specs div strong {
-      display: block;
-      font: 700 1.25rem/1.1 var(--font-display);
-      color: #ffffff;
-    }
-    .studio-specs div span {
-      display: block;
-      margin-top: 0.25rem;
-      font: 500 0.64rem/1.2 var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--mute);
-    }
+    .still-tile:hover img { transform: scale(1.05); filter: contrast(1.05); }
 
-    /* =========================================================================
-       02. PLAY BENTO GRID (REAL LIVE SCREENSHOTS — ZERO CLIP-ART)
-       ========================================================================= */
-    .bento-play {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.15rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    /* 02 & 03. EDGE-TO-EDGE 1PX ARCHITECTURAL HAIRLINE GRIDS */
+    .grid-2 {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px; background: var(--line); border: 1px solid var(--line);
     }
-    .bento-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border-radius: 20px;
-      overflow: hidden;
-      background: linear-gradient(180deg, #0d1018 0%, #080a0f 100%);
-      border: 1px solid var(--line);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 28px 64px -38px rgba(0, 0, 0, 0.95);
-      transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+    .grid-3 {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px; background: var(--line); border: 1px solid var(--line);
     }
-    .bento-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(16, 245, 160, 0.1), transparent 65%);
-      transition: opacity 220ms ease;
-      z-index: 4;
+    .tile {
+      display: flex; flex-direction: column;
+      background: var(--s1);
+      transition: background 200ms ease;
     }
-    .bento-card:hover::before { opacity: 1; }
-    .bento-card:hover {
-      border-color: rgba(255, 255, 255, 0.24);
-      transform: translateY(-3px);
-      box-shadow: 0 1px 0 rgba(16, 245, 160, 0.18) inset, 0 36px 80px -36px rgba(0, 0, 0, 0.98);
-    }
-    .bento-card.span-7 { grid-column: span 7; }
-    .bento-card.span-5 { grid-column: span 5; }
-    .bento-card.span-4 { grid-column: span 4; }
-
-    .shot-viewport {
-      position: relative;
-      display: block;
-      overflow: hidden;
-      background: #020305;
+    .tile:hover { background: var(--s2); }
+    .tile-shot {
+      display: block; overflow: hidden; background: #000;
       border-bottom: 1px solid var(--line);
     }
-    .shot-viewport img {
-      width: 100%;
-      aspect-ratio: 16 / 9.6;
-      object-fit: cover;
-      object-position: top center;
-      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+    .tile-shot img {
+      width: 100%; aspect-ratio: 16 / 9.8; object-fit: cover; object-position: top center;
+      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .bento-card:hover .shot-viewport img { transform: scale(1.045); filter: contrast(1.05); }
-    .shot-viewport::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 58%, rgba(8, 10, 15, 0.72) 100%);
-      pointer-events: none;
+    .tile:hover .tile-shot img { transform: scale(1.035); }
+    .tile-body {
+      padding: 1.5rem 1.65rem 1.75rem;
+      display: flex; flex-direction: column; flex: 1; gap: 0.65rem;
     }
-    .shot-badge-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.15rem;
-      background: #070a0f;
-      border-bottom: 1px solid var(--line);
-    }
-    .shot-tag {
-      font: 500 0.64rem/1 var(--font-mono);
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
+    .tile-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      font: 400 0.66rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--mute);
     }
-    .shot-tag.live { color: var(--accent); }
+    .tile-meta strong { color: #ffffff; font-weight: 500; }
+    .tile-body h3 {
+      margin: 0.15rem 0 0; font-size: 1.38rem; font-weight: 500; letter-spacing: -0.03em;
+    }
+    .grid-3 .tile-body h3 { font-size: 1.18rem; }
+    .tile-body p {
+      margin: 0; font-size: 0.88rem; line-height: 1.56; color: var(--ink-2);
+    }
+    .tile-foot {
+      margin-top: auto; padding-top: 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+      font: 400 0.76rem/1 var(--mono);
+    }
+    .tile-foot a.go { color: #ffffff; }
+    .tile-foot a.ref { color: var(--mute); border-bottom: 1px solid var(--line-hi); }
+    .tile-foot a.ref:hover { color: #ffffff; }
 
-    .card-body {
-      padding: 1.35rem 1.45rem 1.45rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 0.7rem;
-      position: relative;
-      z-index: 3;
-    }
-    .card-body h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.42rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: #ffffff;
-    }
-    .card-body p {
-      margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.58;
-      color: var(--ink-2);
-    }
-    .card-proof {
-      margin-top: auto;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--line);
-      font: 400 0.76rem/1.5 var(--font-mono);
-      color: var(--mute);
-    }
-    .card-proof strong { color: var(--ink); font-weight: 600; }
-    .card-proof a { color: var(--accent); border-bottom: 1px solid rgba(16, 245, 160, 0.35); }
-    .card-proof a:hover { border-color: var(--accent); }
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      padding-top: 0.35rem;
-    }
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font: 600 0.82rem/1 var(--font-display);
-      color: var(--ink);
-      transition: color 160ms ease, gap 160ms ease;
-    }
-    .bento-card:hover .card-cta { color: var(--accent); gap: 0.65rem; }
-
-    /* =========================================================================
-       03. BENCH INSTRUMENT GRID (3×2 REAL SCREENSHOTS)
-       ========================================================================= */
-    .bench-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.15rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .bench-grid .shot-viewport img { aspect-ratio: 16 / 10; }
-    .bench-grid .card-body { padding: 1.15rem 1.25rem 1.25rem; }
-    .bench-grid .card-body h3 { font-size: 1.2rem; }
-    .bench-grid .card-body p { font-size: 0.87rem; }
-
-    /* =========================================================================
-       04. FIELD NOTES LEDGER
-       ========================================================================= */
-    .notes-ledger {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    /* 04. FIELD NOTES LEDGER */
+    .notes {
+      list-style: none; margin: 0; padding: 0;
       border-top: 1px solid var(--line);
     }
     .note-row {
-      display: grid;
-      grid-template-columns: 56px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 1.6rem 1.15rem;
-      border-bottom: 1px solid var(--line);
-      transition: background 180ms ease;
+      display: grid; grid-template-columns: 64px minmax(0, 1fr) auto;
+      align-items: center; gap: 1.5rem;
+      padding: 1.8rem 0; border-bottom: 1px solid var(--line);
+      transition: opacity 160ms ease;
     }
-    .note-row:hover { background: rgba(255, 255, 255, 0.028); }
-    .note-num {
-      font: 500 0.78rem/1 var(--font-mono);
-      color: var(--accent);
-    }
-    .note-copy h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-    }
-    .note-row:hover .note-copy h3 { color: var(--accent); }
-    .note-copy p {
-      margin: 0.45rem 0 0;
-      max-width: 56ch;
-      font-size: 0.92rem;
-      line-height: 1.58;
-      color: var(--ink-2);
-    }
+    .note-row:hover { opacity: 0.8; }
+    .note-idx { font: 400 0.72rem/1 var(--mono); color: var(--mute); letter-spacing: 0.12em; }
+    .note-row h3 { margin: 0; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.025em; }
+    .note-row p { margin: 0.45rem 0 0; max-width: 52ch; font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); }
     .note-stat {
-      padding: 0.42rem 0.78rem;
-      border-radius: 999px;
-      border: 1px solid var(--line-hi);
-      background: rgba(255, 255, 255, 0.03);
-      font: 500 0.72rem/1 var(--font-mono);
-      color: var(--ink);
-      white-space: nowrap;
+      font: 400 0.72rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.42rem 0.72rem; border: 1px solid var(--line-hi); white-space: nowrap;
     }
 
-    /* Footer */
-    .site-foot {
-      max-width: var(--wrap);
-      margin: 0 auto;
-      padding: 2.2rem clamp(1.25rem, 3.5vw, 2.5rem) 3.4rem;
+    footer {
+      max-width: var(--wrap); margin: 0 auto;
+      padding: 2rem clamp(1.25rem, 3.5vw, 3rem) 3.2rem;
       border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font: 400 0.78rem/1.4 var(--font-mono);
-      color: var(--mute);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      font: 400 0.72rem/1.4 var(--mono); color: var(--mute);
     }
-    .foot-links { display: flex; gap: 1.35rem; flex-wrap: wrap; }
-    .foot-links a:hover { color: var(--ink); }
+    .foot-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+    .foot-links a:hover { color: #ffffff; }
 
-    /* Command Palette Modal */
+    /* Silent ⌘K Palette */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 130;
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 12vh 1rem 1rem;
-      background: rgba(2, 3, 5, 0.84);
-      backdrop-filter: blur(18px);
+      position: fixed; inset: 0; z-index: 140;
+      display: none; align-items: flex-start; justify-content: center;
+      padding: 10vh 1rem 1rem; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(18px);
     }
     .modal-backdrop[data-open="true"] { display: flex; }
-    .modal {
-      width: min(600px, 100%);
-      border-radius: 18px;
-      background: #0b0e15;
-      border: 1px solid var(--line-hi);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.95);
-      overflow: hidden;
-    }
-    .cmd-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.95rem 1.1rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .cmd-kicker { font: 600 0.72rem/1 var(--font-mono); color: var(--accent); }
-    .cmd-input {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font: 400 0.95rem/1.3 var(--font-body);
-      outline: none;
-    }
-    .modal-close {
-      padding: 0.35rem 0.6rem;
-      border-radius: 8px;
-      border: 1px solid var(--line-hi);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--mute);
-      font: 500 0.68rem/1 var(--font-mono);
-    }
-    .cmd-list {
-      list-style: none;
-      margin: 0;
-      padding: 0.45rem;
-      max-height: 52vh;
-      overflow: auto;
-      display: grid;
-      gap: 2px;
-    }
-    .cmd-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.68rem 0.85rem;
-      border-radius: 10px;
-      color: var(--ink);
-      font-size: 0.9rem;
-    }
-    .cmd-item[aria-selected="true"], .cmd-item:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .cmd-item small {
-      font: 500 0.68rem/1 var(--font-mono);
-      color: var(--mute);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
+    .modal { width: min(600px, 100%); background: #08080a; border: 1px solid var(--line-hi); }
+    .cmd-wrap { display: flex; align-items: center; gap: 0.8rem; padding: 0.95rem 1.2rem; border-bottom: 1px solid var(--line); }
+    .cmd-input { flex: 1; background: none; border: 0; color: #fff; font: 400 0.92rem/1.3 var(--font); outline: none; }
+    .modal-close { background: none; border: 1px solid var(--line-hi); color: var(--ink-2); padding: 0.32rem 0.6rem; font: 400 0.68rem/1 var(--mono); }
+    .cmd-list { list-style: none; margin: 0; padding: 0.35rem; max-height: 50vh; overflow: auto; }
+    .cmd-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.72rem 0.85rem; color: var(--ink-2); font-size: 0.88rem; }
+    .cmd-item[aria-selected="true"], .cmd-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .cmd-item small { font: 400 0.66rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute); }
 
-    @media (max-width: 1040px) {
-      .studio-monolith { grid-template-columns: minmax(0, 1fr); }
-      .bento-card.span-7, .bento-card.span-5 { grid-column: span 6; }
-      .bento-card.span-4 { grid-column: span 6; }
+    @media (max-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .still-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      .nav-links, .brand-sub, .cmd-chip { display: none; }
-      .nav-bar { padding: 0.48rem 0.55rem 0.48rem 0.9rem; }
-      .bento-card.span-7, .bento-card.span-5, .bento-card.span-4 { grid-column: span 12; }
-      .note-row { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; padding: 1.25rem 0.25rem; }
+      .wordmark span, .nav a:nth-child(n+4) { display: none; }
+      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .note-row { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
       .note-stat { justify-self: start; }
-      .studio-reel { min-height: 240px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="caliper-rail" aria-hidden="true"><div class="caliper-fill" id="caliper-fill"></div></div>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav-shell">
-    <nav class="nav-bar" aria-label="Lab navigation">
-      <a class="brand" href="#main">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Coinupbtc</span>
-        <span class="brand-sub">The Lab</span>
-      </a>
-      <div class="nav-links">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#main">Coinupbtc <span>/ LAB</span></a>
+      <nav class="nav" aria-label="Primary">
         <a href="studio/">Studio</a>
         <a href="#play">Play</a>
         <a href="#bench">Bench</a>
         <a href="#notes">Notes</a>
-        <a href="https://github.com/Coinupbtc">GitHub</a>
-      </div>
-      <div class="nav-actions">
-        <button class="cmd-chip" id="cmd-open" type="button" aria-label="Open command palette">Search <kbd>⌘K</kbd></button>
-        <a class="nav-pill" href="https://coinupbtc.com/">coinupbtc.com ↗</a>
-      </div>
-    </nav>
+        <a href="https://coinupbtc.com/">coinupbtc.com</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <!-- FULL-BLEED INTERACTIVE GPU WEBGL SHADER HERO -->
-    <section class="hero-stage" id="hero-stage" aria-label="Interactive WebGL shader lab">
-      <canvas id="shader-canvas" aria-hidden="true"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
+    <!-- 100SVH INTERACTIVE 3D 4-NODE DGX SPARK CLUSTER HERO -->
+    <section class="hero" id="hero">
+      <canvas id="cluster-3d" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="hero-inner">
+      <div class="hero-body">
         <div class="hero-copy">
-          <p class="eyebrow">INTERACTIVE HARDWARE LAB · MOVE OR CLICK THE FIELD</p>
-          <h1>Things to play with,<br>and <em>things I measured.</em></h1>
-          <p class="hero-lede">Toys first, calibrated instruments second. Browser games, locally rendered DGX Spark films &amp; music, and six live proofs where every number links straight to the code. For my ISO 13485 quality engineering dossier, start at <a href="https://coinupbtc.com/">coinupbtc.com</a>.</p>
-          <div class="hero-ctas">
-            <a class="btn-primary" href="studio/">Enter Local AI Studio ↗</a>
-            <a class="btn-ghost" href="#play">Explore 4 Live Builds</a>
-            <a class="btn-ghost" href="#bench">6 Measured Instruments</a>
+          <p class="kicker">4× DGX SPARK · LOCAL SILICON · DRAG TO ORBIT</p>
+          <h1>Built at home.<br><span>Measured in the open.</span></h1>
+          <p class="lede">Games, locally rendered cinema &amp; audio, and six browser instruments tied straight to real telemetry. For quality engineering, see <a href="https://coinupbtc.com/">coinupbtc.com</a>.</p>
+          <div class="actions">
+            <a class="btn" href="studio/">Enter Local AI Studio ↗</a>
+            <a class="btn-line" href="#play">Live Builds</a>
+            <a class="btn-line" href="#bench">6 Bench Proofs</a>
           </div>
         </div>
+      </div>
 
-        <div class="shader-hud" role="group" aria-label="Shader field controls">
-          <div class="shader-modes">
-            <button class="mode-btn" type="button" data-mode="0" aria-pressed="true">01 Interference</button>
-            <button class="mode-btn" type="button" data-mode="1" aria-pressed="false">02 Wavefront</button>
-            <button class="mode-btn" type="button" data-mode="2" aria-pressed="false">03 Liquid Field</button>
-            <button class="mode-btn" type="button" id="shader-pause" aria-pressed="false">Pause</button>
+      <div class="cluster-bar">
+        <div class="cluster-bar-inner">
+          <div class="cluster-ctrls" role="group" aria-label="3D cluster view controls">
+            <button class="c-btn" id="btn-assembled" type="button" aria-pressed="true">Assembled</button>
+            <button class="c-btn" id="btn-exploded" type="button" aria-pressed="false">Exploded View</button>
+            <button class="c-btn" id="btn-load" type="button" aria-pressed="false">TP4 Ring Load</button>
           </div>
-          <div class="shader-telemetry">
-            <span>ENGINE <strong class="eng" id="hud-eng">GLSL</strong></span>
-            <span>Δφ <strong id="hud-phase">0.00°</strong></span>
-            <span>FPS <strong id="hud-fps">60</strong></span>
-            <span>PULSES <strong id="hud-pulses">0</strong></span>
+          <div class="cluster-specs">
+            <span>TOPOLOGY <strong>4-NODE RING</strong></span>
+            <span>MEMORY <strong>484 GiB TOTAL</strong></span>
+            <span>MODE <strong id="hud-mode">STANDBY</strong></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01. LOCAL AI STUDIO MONOLITH -->
-    <section class="section" id="studio" aria-labelledby="studio-h">
-      <div class="sec-head">
+    <!-- 01. LOCAL AI STUDIO -->
+    <section class="sec" id="studio" aria-labelledby="studio-h">
+      <div class="sec-top">
         <div>
-          <p class="eyebrow">01 · LOCAL AI STUDIO · ZERO CLOUD APIS</p>
-          <h2 id="studio-h">Films, music &amp; 2.7K stills <em>rendered at home</em></h2>
+          <p class="sec-idx">01 / LOCAL AI STUDIO · ZERO CLOUD APIS</p>
+          <h2 id="studio-h">Cinema, music &amp; 2.7K stills</h2>
         </div>
-        <span class="sec-meta">NVIDIA DGX SPARK CLUSTER</span>
+        <p>Every film, full-length song, and native 2752×1536 photograph rendered locally on home DGX Spark silicon.</p>
       </div>
 
-      <div class="studio-monolith">
-        <div class="studio-reel">
+      <div class="studio-frame">
+        <div class="studio-hero-vid">
           <video id="xyz-studio-vid" autoplay muted loop playsinline preload="metadata" poster="studio/media/video/four-sparks.webp">
             <source src="studio/media/video/four-sparks.mp4" type="video/mp4">
           </video>
-          <div class="studio-reel-overlay">
-            <span class="studio-pill">MINIMAX H3 · LOCAL HARDWARE FILM</span>
-            <div class="studio-reel-foot">
-              <span>FOUR SPARKS · 13.5 S · H.264 + AAC</span>
-              <button class="mute-pill" type="button" id="xyz-vid-mute">Unmute</button>
+          <div class="studio-vid-foot">
+            <span>MINIMAX H3 · FOUR SPARKS (13.5 S) · 4 FILMS · 4 TRACKS · 6 STILLS</span>
+            <div class="studio-vid-acts">
+              <button type="button" id="xyz-vid-mute">Unmute</button>
+              <a href="studio/">Open Full Cinema Studio ↗</a>
             </div>
           </div>
         </div>
-
-        <div class="studio-panel">
-          <div class="studio-mosaic">
-            <a href="studio/#darkroom" aria-label="Twilight Lighthouse 2.7K still"><img src="studio/media/art/coastal-lighthouse.webp" alt="Twilight Lighthouse (MiniMax-H3-Image 2752×1536)" loading="lazy"></a>
-            <a href="studio/#darkroom" aria-label="Roadside Vacancy 2.7K still"><img src="studio/media/art/neon-vacancy.webp" alt="Roadside Vacancy (MiniMax-H3-Image 2752×1536)" loading="lazy"></a>
-            <a href="studio/#darkroom" aria-label="Suburban Dusk Patrol 2.7K still"><img src="studio/media/art/drones-dusk.webp" alt="Suburban Dusk Patrol (MiniMax-H3-Image 2752×1536)" loading="lazy"></a>
-            <a href="studio/#darkroom" aria-label="Tonkotsu Ramen 2.7K still"><img src="studio/media/art/tonkotsu-ramen.webp" alt="Tonkotsu Ramen (MiniMax-H3-Image 2752×1536)" loading="lazy"></a>
-          </div>
-          <div class="studio-panel-copy">
-            <p>Full-screen cinema theater, a live 64-band Web Audio FFT mastering deck running 4 original MiniMax Music 3 tracks, and 6 native 2752×1536 darkroom stills rendered at ~16 seconds per frame on local silicon.</p>
-            <div class="studio-specs">
-              <div><strong>4 Films</strong><span>MiniMax H3</span></div>
-              <div><strong>4 Tracks</strong><span>MiniMax Music 3</span></div>
-              <div><strong>2.7K Stills</strong><span>~16 s / frame</span></div>
-            </div>
-            <div>
-              <a class="btn-primary" href="studio/">Open Full Cinema Studio →</a>
-            </div>
-          </div>
+        <div class="still-strip">
+          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/coastal-lighthouse.webp" alt="Twilight Lighthouse 2.7K" loading="lazy"></a>
+          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/neon-vacancy.webp" alt="Roadside Vacancy 2.7K" loading="lazy"></a>
+          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/drones-dusk.webp" alt="Suburban Dusk Patrol 2.7K" loading="lazy"></a>
+          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/tonkotsu-ramen.webp" alt="Tonkotsu Ramen 2.7K" loading="lazy"></a>
         </div>
       </div>
     </section>
 
-    <!-- 02. PLAY — ASYMMETRIC BENTO WITH REAL LIVE SCREENSHOTS -->
-    <section class="section" id="play" aria-labelledby="play-h">
-      <div class="sec-head">
+    <!-- 02. PLAY — 2×2 ARCHITECTURAL HAIRLINE SHOWCASE -->
+    <section class="sec sec-border" id="play" aria-labelledby="play-h">
+      <div class="sec-top">
         <div>
-          <p class="eyebrow">02 · INTERACTIVE BUILDS</p>
-          <h2 id="play-h">Things to <em>play with</em></h2>
+          <p class="sec-idx">02 / LIVE BROWSER BUILDS</p>
+          <h2 id="play-h">Things to play with</h2>
         </div>
-        <span class="sec-meta">4 LIVE BROWSER BUILDS</span>
+        <p>Phone-first browser games and real-time simulations, tested against the same public checklists I use on tools.</p>
       </div>
 
-      <ul class="bento-play">
-        <li class="bento-card span-7">
-          <a class="shot-viewport" href="https://coinupbtc.com/arcade/" aria-label="Open The Arcade">
-            <div class="shot-badge-row">
-              <span class="shot-tag">ARCADE SHELF</span>
-              <span class="shot-tag live">22 TITLES · 11 PASSING</span>
-            </div>
-            <img src="assets/previews/arcade.webp" alt="The Arcade storefront showing Bone Tide and 22 phone-first games" loading="lazy">
-          </a>
-          <div class="card-body">
+      <ul class="grid-2">
+        <li class="tile">
+          <a class="tile-shot" href="https://coinupbtc.com/arcade/"><img src="assets/previews/arcade.webp" alt="The Arcade storefront" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>ARCADE</span><strong>22 TITLES · 11 PASSING</strong></div>
             <h3>The Arcade</h3>
-            <p>22 phone-first browser games built off the clock: horde survivors, a bridge-physics puzzle, tower defense, rhythm games, blackjack, and a zombie FPS. Pick one and play instantly.</p>
-            <p class="card-proof"><strong>Quality gate:</strong> Every title is held to the same <a href="https://coinupbtc.com/arcade/quality.html">public checklist</a> — <strong>11 of 22</strong> pass every item today.</p>
-            <div class="card-foot">
-              <a class="card-cta" href="https://coinupbtc.com/arcade/">Open The Arcade <span>→</span></a>
+            <p>22 phone-first browser games — horde survivors, bridge physics, tower defense, rhythm, and FPS — each graded publicly.</p>
+            <div class="tile-foot">
+              <a class="go" href="https://coinupbtc.com/arcade/">Open Arcade →</a>
+              <a class="ref" href="https://coinupbtc.com/arcade/quality.html">Quality checklist</a>
             </div>
           </div>
         </li>
 
-        <li class="bento-card span-5">
-          <a class="shot-viewport" href="https://coinupbtc.com/bitcoin-blockfield/" aria-label="Open Blockfield">
-            <div class="shot-badge-row">
-              <span class="shot-tag">LIVE DATA</span>
-              <span class="shot-tag live">MEMPOOL.SPACE</span>
-            </div>
-            <img src="assets/previews/blockfield.webp" alt="Blockfield live Bitcoin mempool block war dashboard" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="https://coinupbtc.com/bitcoin-blockfield/"><img src="assets/previews/blockfield.webp" alt="Blockfield live Bitcoin mempool" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>LIVE DATA</span><strong>MEMPOOL.SPACE</strong></div>
             <h3>Blockfield</h3>
-            <p>The live Bitcoin mempool staged as a real-time block war: the next three blocks fighting over fee bands while inscriptions float across the grid.</p>
-            <p class="card-proof"><strong>Live feed:</strong> Polls mempool.space every few seconds for real purge floor, hashrate, and halving telemetry.</p>
-            <div class="card-foot">
-              <a class="card-cta" href="https://coinupbtc.com/bitcoin-blockfield/">Watch Blockfield <span>→</span></a>
+            <p>The live Bitcoin mempool rendered as a real-time block war with live fee floors, hashrate, and halving telemetry.</p>
+            <div class="tile-foot">
+              <a class="go" href="https://coinupbtc.com/bitcoin-blockfield/">Watch Live →</a>
             </div>
           </div>
         </li>
 
-        <li class="bento-card span-5">
-          <a class="shot-viewport" href="https://coinupbtc.com/falling-sand/" aria-label="Open Falling Sand">
-            <div class="shot-badge-row">
-              <span class="shot-tag">PHYSICS SANDBOX</span>
-              <span class="shot-tag live">25 ELEMENTS</span>
-            </div>
-            <img src="assets/previews/falling-sand.webp" alt="Falling Sand chemistry simulation with blue water, lava, fire, and bridge truss" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="https://coinupbtc.com/falling-sand/"><img src="assets/previews/falling-sand.webp" alt="Falling Sand chemistry sim" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>SANDBOX</span><strong>25 ELEMENTS</strong></div>
             <h3>Falling sand</h3>
-            <p>Draw with sand, water, lava, wood, gunpowder, and fire and watch cellular chemistry unfold. Drop little people in and build them a bridge.</p>
-            <p class="card-proof"><strong>Try:</strong> Load the Bridge preset, pour water and lava, then ignite wood beneath the span.</p>
-            <div class="card-foot">
-              <a class="card-cta" href="https://coinupbtc.com/falling-sand/">Launch Sandbox <span>→</span></a>
+            <p>Cellular chemistry set with sand, water, lava, wood, fire, and miniature people. Load the bridge preset and stress-test it.</p>
+            <div class="tile-foot">
+              <a class="go" href="https://coinupbtc.com/falling-sand/">Launch Sandbox →</a>
             </div>
           </div>
         </li>
 
-        <li class="bento-card span-7">
-          <a class="shot-viewport" href="https://coinupbtc.com/gravity-lander/" aria-label="Open Gravity Lander">
-            <div class="shot-badge-row">
-              <span class="shot-tag">3D FLIGHT SIM</span>
-              <span class="shot-tag live">THREE.JS WEBGL</span>
-            </div>
-            <img src="assets/previews/gravity-lander.webp" alt="Gravity Lander 3D lunar descent telemetry and lit landing pads" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="https://coinupbtc.com/gravity-lander/"><img src="assets/previews/gravity-lander.webp" alt="Gravity Lander 3D lunar descent" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>3D FLIGHT SIM</span><strong>THREE.JS WEBGL</strong></div>
             <h3>Gravity lander</h3>
-            <p>Touch down on the moon from your phone or desktop. Thrust is a thumb, fuel reserves are real, and lunar gravity is far less forgiving than it looks.</p>
-            <p class="card-proof"><strong>Controls:</strong> Built phone-first in Three.js with 360° attitude telemetry; runs in landscape and portrait.</p>
-            <div class="card-foot">
-              <a class="card-cta" href="https://coinupbtc.com/gravity-lander/">Fly Descent <span>→</span></a>
+            <p>Phone-first 3D lunar descent with real fuel burn, 360° attitude telemetry, and unforgiving touchdown speed limits.</p>
+            <div class="tile-foot">
+              <a class="go" href="https://coinupbtc.com/gravity-lander/">Fly Descent →</a>
             </div>
           </div>
         </li>
       </ul>
     </section>
 
-    <!-- 03. THE BENCH — SIX REAL INSTRUMENT PREVIEWS -->
-    <section class="section" id="bench" aria-labelledby="bench-h">
-      <div class="sec-head">
+    <!-- 03. THE BENCH — 3×2 ARCHITECTURAL HAIRLINE INSTRUMENTS -->
+    <section class="sec sec-border" id="bench" aria-labelledby="bench-h">
+      <div class="sec-top">
         <div>
-          <p class="eyebrow">03 · THE BENCH</p>
-          <h2 id="bench-h">Six instruments <em>measured in the browser</em></h2>
+          <p class="sec-idx">03 / THE BENCH</p>
+          <h2 id="bench-h">Six measured instruments</h2>
         </div>
-        <span class="sec-meta">6 INTERACTIVE PROOFS</span>
+        <p>Interactive browser proofs backed by actual benchmark numbers from local serving, UI profiling, and agent audits.</p>
       </div>
 
-      <ul class="bench-grid">
-        <li class="bento-card span-4">
-          <a class="shot-viewport" href="demos/render-cost.html" aria-label="Open Render Cost demo">
-            <div class="shot-badge-row">
-              <span class="shot-tag">PERFORMANCE</span>
-              <span class="shot-tag live">1,733× SPEEDUP</span>
-            </div>
-            <img src="assets/previews/render-cost.webp" alt="Render cost side-by-side live DOM benchmark" loading="lazy">
-          </a>
-          <div class="card-body">
+      <ul class="grid-3">
+        <li class="tile">
+          <a class="tile-shot" href="demos/render-cost.html"><img src="assets/previews/render-cost.webp" alt="Render cost benchmark" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>PERFORMANCE</span><strong>1,733×</strong></div>
             <h3>Render cost</h3>
-            <p>Selecting one row used to rebuild every row in the list. Run the bug and the fix side by side and time both directly on your CPU.</p>
-            <p class="card-proof"><strong>Measured:</strong> 13 s before → 7.5 ms after at 516 records.</p>
-            <div class="card-foot"><a class="card-cta" href="demos/render-cost.html">Open Instrument <span>→</span></a></div>
+            <p>O(N) row rebuild vs. O(1) targeted patch timed live on your CPU (13 s → 7.5 ms at 516 records).</p>
+            <div class="tile-foot"><a class="go" href="demos/render-cost.html">Open Demo →</a></div>
           </div>
         </li>
 
-        <li class="bento-card span-4">
-          <a class="shot-viewport" href="demos/spec-decode.html" aria-label="Open Speculative Decoding demo">
-            <div class="shot-badge-row">
-              <span class="shot-tag">AI SERVING</span>
-              <span class="shot-tag live">2.17× THROUGHPUT</span>
-            </div>
-            <img src="assets/previews/spec-decode.webp" alt="Speculative decoding throughput simulator" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="demos/spec-decode.html"><img src="assets/previews/spec-decode.webp" alt="Speculative decoding simulator" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>AI SERVING</span><strong>34.3 → 74.5 T/S</strong></div>
             <h3>Speculative decoding</h3>
-            <p>A small model drafts tokens and the large model verifies them in one pass. Sweep draft length and acceptance rate to find the break-even.</p>
-            <p class="card-proof"><strong>Measured:</strong> 34.33 → 74.48 tok/s · <a href="https://github.com/Coinupbtc/miaai35-tune/blob/main/REPORT.md#9-addendum-2026-07-09-v3-pass13-ngram-speculative-decode--kept--balanced-v3">Report §9</a></p>
-            <div class="card-foot"><a class="card-cta" href="demos/spec-decode.html">Open Instrument <span>→</span></a></div>
+            <p>Sweep draft length and acceptance rate to locate the exact speculative speed-up envelope.</p>
+            <div class="tile-foot">
+              <a class="go" href="demos/spec-decode.html">Open Demo →</a>
+              <a class="ref" href="https://github.com/Coinupbtc/miaai35-tune/blob/main/REPORT.md#9-addendum-2026-07-09-v3-pass13-ngram-speculative-decode--kept--balanced-v3">Report §9</a>
+            </div>
           </div>
         </li>
 
-        <li class="bento-card span-4">
-          <a class="shot-viewport" href="demos/memory-pack.html" aria-label="Open Memory Packer demo">
-            <div class="shot-badge-row">
-              <span class="shot-tag">CAPACITY</span>
-              <span class="shot-tag live">121 GiB / NODE</span>
-            </div>
-            <img src="assets/previews/memory-pack.webp" alt="121 GB DGX Spark memory packer" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="demos/memory-pack.html"><img src="assets/previews/memory-pack.webp" alt="Memory packer" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>CAPACITY</span><strong>121 GiB / NODE</strong></div>
             <h3>Memory packer</h3>
-            <p>Pick one, two, or three DGX Spark machines and the models you want to co-locate. Each machine has its own memory; two nodes are not one pool.</p>
-            <p class="card-proof"><strong>Measured:</strong> Video model holds 89.42 GiB on Rank 0 · <a href="https://github.com/Coinupbtc/MiniMax-H3-2x-DGX-Spark/blob/main/docs/RESULTS.md#load-profile">Results</a></p>
-            <div class="card-foot"><a class="card-cta" href="demos/memory-pack.html">Open Instrument <span>→</span></a></div>
+            <p>Plan multi-model placement across discrete DGX Spark nodes (video model: 89.42 GiB on Rank 0).</p>
+            <div class="tile-foot">
+              <a class="go" href="demos/memory-pack.html">Open Demo →</a>
+              <a class="ref" href="https://github.com/Coinupbtc/MiniMax-H3-2x-DGX-Spark/blob/main/docs/RESULTS.md#load-profile">Results</a>
+            </div>
           </div>
         </li>
 
-        <li class="bento-card span-4">
-          <a class="shot-viewport" href="demos/context-carry.html" aria-label="Open Context Carry demo">
-            <div class="shot-badge-row">
-              <span class="shot-tag">AGENT EFFICIENCY</span>
-              <span class="shot-tag live">54× RE-READS</span>
-            </div>
-            <img src="assets/previews/context-carry.webp" alt="Context carry token amplification simulator" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="demos/context-carry.html"><img src="assets/previews/context-carry.webp" alt="Context carry simulator" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>AGENT AUDIT</span><strong>54× RE-READS</strong></div>
             <h3>Context carry</h3>
-            <p>Every agent turn re-reads the entire session, old tool output included. Watch token burn compound step by step, then toggle pruning on.</p>
-            <p class="card-proof"><strong>Oct 20–28 audit:</strong> 50.8% old tool output, each token re-read 54×.</p>
-            <div class="card-foot"><a class="card-cta" href="demos/context-carry.html">Open Instrument <span>→</span></a></div>
+            <p>Oct 20–28 audit: 50.8% of prompt reads were stale tool output. Toggle pruning to measure recovery.</p>
+            <div class="tile-foot"><a class="go" href="demos/context-carry.html">Open Demo →</a></div>
           </div>
         </li>
 
-        <li class="bento-card span-4">
-          <a class="shot-viewport" href="demos/lean-audit.html" aria-label="Open Lean Audit demo">
-            <div class="shot-badge-row">
-              <span class="shot-tag">WASTE WALK</span>
-              <span class="shot-tag live">7.6B TOKENS</span>
-            </div>
-            <img src="assets/previews/lean-audit.webp" alt="Lean AI token waste breakdown dashboard" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="demos/lean-audit.html"><img src="assets/previews/lean-audit.webp" alt="Lean audit dashboard" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>WASTE WALK</span><strong>7.6B TOKENS</strong></div>
             <h3>Lean audit</h3>
-            <p>Explore the real token-stream waste breakdown across four months of local Hermes Agent sessions — WIP Inventory, Overprocessing, and Value-Add.</p>
-            <p class="card-proof"><strong>Backed by:</strong> <a href="https://github.com/Coinupbtc/lean-ai">leanaudit</a> &amp; <a href="notes/lean-ai.html">Lean AI write-up</a>.</p>
-            <div class="card-foot"><a class="card-cta" href="demos/lean-audit.html">Open Audit <span>→</span></a></div>
+            <p>Four-month Hermes Agent token-stream breakdown: WIP Inventory, Overprocessing, and Value-Add.</p>
+            <div class="tile-foot">
+              <a class="go" href="demos/lean-audit.html">Open Audit →</a>
+              <a class="ref" href="https://github.com/Coinupbtc/lean-ai">leanaudit</a>
+            </div>
           </div>
         </li>
 
-        <li class="bento-card span-4">
-          <a class="shot-viewport" href="demos/moire.html" aria-label="Open Moiré Bench demo">
-            <div class="shot-badge-row">
-              <span class="shot-tag">METROLOGY</span>
-              <span class="shot-tag live">1% VERNIER STEP</span>
-            </div>
-            <img src="assets/previews/moire.webp" alt="Moiré optical interference vernier bench" loading="lazy">
-          </a>
-          <div class="card-body">
+        <li class="tile">
+          <a class="tile-shot" href="demos/moire.html"><img src="assets/previews/moire.webp" alt="Moiré optical bench" loading="lazy"></a>
+          <div class="tile-body">
+            <div class="tile-meta"><span>METROLOGY</span><strong>1% STEP</strong></div>
             <h3>Moiré bench</h3>
-            <p>Two grids that almost align. The interference pattern reveals exactly where they disagree — the same optical principle behind a vernier caliper.</p>
-            <p class="card-proof"><strong>Try:</strong> Shift one grid by 1% and watch the fringe amplify the error.</p>
-            <div class="card-foot"><a class="card-cta" href="demos/moire.html">Open Instrument <span>→</span></a></div>
+            <p>Optical vernier interference: shift one lattice spacing by 1% and watch phase error amplify.</p>
+            <div class="tile-foot"><a class="go" href="demos/moire.html">Open Demo →</a></div>
           </div>
         </li>
       </ul>
     </section>
 
     <!-- 04. FIELD NOTES -->
-    <section class="section" id="notes" aria-labelledby="notes-h">
-      <div class="sec-head">
+    <section class="sec sec-border" id="notes" aria-labelledby="notes-h">
+      <div class="sec-top">
         <div>
-          <p class="eyebrow">04 · ENGINEERING LEDGER</p>
-          <h2 id="notes-h">Field <em>write-ups</em></h2>
+          <p class="sec-idx">04 / FIELD NOTES</p>
+          <h2 id="notes-h">Write-ups</h2>
         </div>
-        <span class="sec-meta">3 PUBLISHED NOTES</span>
       </div>
 
-      <ul class="notes-ledger">
+      <ul class="notes">
         <li>
           <a class="note-row" href="notes/lean-ai.html">
-            <span class="note-num">01</span>
-            <div class="note-copy">
+            <span class="note-idx">01</span>
+            <div>
               <h3>Lean AI</h3>
-              <p>A quality engineer's waste walk through four months of Hermes Agent: 7.6 billion tokens read to write 36 million. Half of what it reads is tool output it already read, and the fix was already in Hermes, switched off.</p>
+              <p>Four months of Hermes Agent audited like a factory line: 7.6 billion tokens read to write 36 million.</p>
             </div>
             <span class="note-stat">7.6B → 36M TOK</span>
           </a>
         </li>
         <li>
           <a class="note-row" href="notes/hermes-agent-two-sparks.html">
-            <span class="note-num">02</span>
-            <div class="note-copy">
+            <span class="note-idx">02</span>
+            <div>
               <h3>Hermes Agent on two DGX Sparks</h3>
-              <p>Four months of Nous Research's agent on a local DeepSeek-V4.1 pair: what runs, the three engine patches now upstream, and four lessons from running Hermes all day, checked against today's code.</p>
+              <p>Running local DeepSeek-V4.1 daily, the three upstream engine patches, and lessons checked against code.</p>
             </div>
             <span class="note-stat">3 UPSTREAM FIXES</span>
           </a>
         </li>
         <li>
           <a class="note-row" href="notes/prefill-interleave.html">
-            <span class="note-num">03</span>
-            <div class="note-copy">
+            <span class="note-idx">03</span>
+            <div>
               <h3>A 90-second stall, fixed</h3>
-              <p>One long prompt stalled every live conversation on a two-machine setup, for two minutes on mine. I wrote the patch and it was merged upstream. The bug, the fix, and who measured what.</p>
+              <p>Long prefill prompts froze every concurrent session on dual Sparks — root cause, upstream patch, and measurements.</p>
             </div>
             <span class="note-stat">90S → 1.3S STALL</span>
           </a>
@@ -1197,57 +652,35 @@
     </section>
   </main>
 
-  <footer class="site-foot">
-    <span>© 2026 Coinupbtc · Zero trackers · Press ⌘K to jump</span>
+  <footer>
+    <span>© 2026 Coinupbtc · Zero trackers · Press ⌘K</span>
     <div class="foot-links">
-      <a href="studio/">Local AI Studio</a>
+      <a href="studio/">Studio</a>
       <a href="https://coinupbtc.com/">coinupbtc.com</a>
-      <a href="https://github.com/Coinupbtc">github.com/Coinupbtc</a>
-      <a href="https://x.com/coinupbtc">x.com/coinupbtc</a>
+      <a href="https://github.com/Coinupbtc">GitHub</a>
+      <a href="https://x.com/coinupbtc">X</a>
     </div>
   </footer>
 
-  <!-- Command Palette Modal -->
-  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <!-- Silent ⌘K Command Palette -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation">
     <div class="modal">
-      <div class="cmd-input-wrap">
-        <span class="cmd-kicker">⌘K</span>
-        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to Studio, games, bench instruments, or notes..." autocomplete="off">
+      <div class="cmd-wrap">
+        <span style="font:500 0.72rem/1 var(--mono); color:var(--mute)">⌘K</span>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to Studio, builds, bench demos, or notes..." autocomplete="off">
         <button class="modal-close" type="button" id="cmd-close">ESC</button>
       </div>
       <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
     </div>
   </div>
 
+  <script src="assets/vendor/three.min.js"></script>
   <script>
     (function () {
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* Scroll caliper */
-      var fill = document.getElementById('caliper-fill');
-      var scrollRatio = 0;
-      function onScroll() {
-        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        scrollRatio = Math.min(1, Math.max(0, window.scrollY / max));
-        fill.style.width = (scrollRatio * 100).toFixed(2) + '%';
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      /* Card radial specular spotlight */
-      if (!reduced) {
-        document.querySelectorAll('.bento-card').forEach(function (el) {
-          el.addEventListener('pointermove', function (e) {
-            var r = el.getBoundingClientRect();
-            el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-            el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-          }, { passive: true });
-        });
-      }
-
-      /* Studio ambient mute toggle */
-      var sVid = document.getElementById('xyz-studio-vid');
-      var sMute = document.getElementById('xyz-vid-mute');
+      /* Studio ambient mute */
+      var sVid = document.getElementById('xyz-studio-vid'), sMute = document.getElementById('xyz-vid-mute');
       if (sVid && sMute) {
         sMute.addEventListener('click', function () {
           sVid.muted = !sVid.muted;
@@ -1257,391 +690,291 @@
       }
 
       /* =======================================================================
-         REAL GPU WEBGL GLSL FRAGMENT SHADER HERO (+ LUMINOUS 2D FALLBACK)
+         THREE.JS PBR 3D 4-NODE NVIDIA DGX SPARK CLUSTER + TP4 OPTICAL RING
          ======================================================================= */
-      var canvas = document.getElementById('shader-canvas');
-      var stage = document.getElementById('hero-stage');
-      var hudEng = document.getElementById('hud-eng');
-      var hudPhase = document.getElementById('hud-phase');
-      var hudFps = document.getElementById('hud-fps');
-      var hudPulses = document.getElementById('hud-pulses');
-      var pauseBtn = document.getElementById('shader-pause');
+      var canvas = document.getElementById('cluster-3d');
+      var heroEl = document.getElementById('hero');
+      var btnAssem = document.getElementById('btn-assembled');
+      var btnExpl = document.getElementById('btn-exploded');
+      var btnLoad = document.getElementById('btn-load');
+      var hudMode = document.getElementById('hud-mode');
 
-      var mode = 0;
-      var paused = reduced;
-      var targetMouse = { x: 0.72, y: 0.42 };
-      var mouse = { x: 0.72, y: 0.42 };
-      var pulses = []; // {x, y, t0}
-      var pulseCount = 0;
+      var explodeTarget = 0, explodeCur = 0;
+      var loadMode = false;
+      var scrollP = 0;
 
-      pauseBtn.setAttribute('aria-pressed', String(paused));
-      pauseBtn.textContent = paused ? 'Resume' : 'Pause';
-
-      document.querySelectorAll('[data-mode]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          mode = parseInt(b.getAttribute('data-mode'), 10) || 0;
-          document.querySelectorAll('[data-mode]').forEach(function (x) {
-            x.setAttribute('aria-pressed', String(x === b));
-          });
-          if (paused) renderFrame(performance.now());
-        });
-      });
-      pauseBtn.addEventListener('click', function () {
-        paused = !paused;
-        pauseBtn.setAttribute('aria-pressed', String(paused));
-        pauseBtn.textContent = paused ? 'Resume' : 'Pause';
-        if (!paused) requestAnimationFrame(loop);
-      });
-
-      stage.addEventListener('pointermove', function (e) {
-        var r = stage.getBoundingClientRect();
-        targetMouse.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        targetMouse.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      window.addEventListener('scroll', function () {
+        scrollP = Math.max(0, Math.min(1, window.scrollY / Math.max(1, heroEl.offsetHeight)));
       }, { passive: true });
-      canvas.addEventListener('click', function (e) {
-        var r = stage.getBoundingClientRect();
-        var nx = (e.clientX - r.left) / r.width;
-        var ny = (e.clientY - r.top) / r.height;
-        pulses.push({ x: nx, y: ny, t0: performance.now() * 0.001 });
-        if (pulses.length > 5) pulses.shift();
-        pulseCount++;
-        hudPulses.textContent = String(pulseCount);
-        if (paused) renderFrame(performance.now());
+
+      btnAssem.addEventListener('click', function () {
+        explodeTarget = 0;
+        btnAssem.setAttribute('aria-pressed', 'true');
+        btnExpl.setAttribute('aria-pressed', 'false');
+      });
+      btnExpl.addEventListener('click', function () {
+        explodeTarget = 1;
+        btnAssem.setAttribute('aria-pressed', 'false');
+        btnExpl.setAttribute('aria-pressed', 'true');
+      });
+      btnLoad.addEventListener('click', function () {
+        loadMode = !loadMode;
+        btnLoad.setAttribute('aria-pressed', String(loadMode));
+        hudMode.textContent = loadMode ? 'TP4 INFERENCE · ACTIVE' : 'STANDBY';
       });
 
-      /* Attempt real WebGL1 GLSL fragment shader */
-      var gl = null, prog = null, locs = {};
-      try {
-        gl = canvas.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'high-performance' });
-      } catch (e) { gl = null; }
-
-      if (gl) {
-        var vsSrc = 'attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
-        var fsSrc = [
-          'precision highp float;',
-          'uniform vec2 u_res;',
-          'uniform float u_time;',
-          'uniform vec2 u_mouse;',
-          'uniform float u_scroll;',
-          'uniform float u_mode;',
-          'uniform vec3 u_pulses[5];',
-          'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453123); }',
-          'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);',
-          '  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }',
-          'void main(){',
-          '  vec2 uv = gl_FragCoord.xy / u_res;',
-          '  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);',
-          '  vec2 m = (vec2(u_mouse.x, 1.0 - u_mouse.y) * u_res - 0.5 * u_res) / min(u_res.x, u_res.y);',
-          '  float t = u_time * 0.55 + u_scroll * 2.2;',
-          '  vec3 col = vec3(0.015, 0.02, 0.032);',
-          '  float wave = 0.0;',
-          '  if (u_mode < 0.5) {',
-          '    /* Mode 0: Optical Vernier Moiré + Caustic Rings */',
-          '    float d1 = length(p - vec2(0.32, 0.04));',
-          '    float d2 = length(p - m);',
-          '    float ang = (u_mouse.x - 0.5) * 0.35 + sin(t * 0.4) * 0.08;',
-          '    mat2 rot = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));',
-          '    vec2 g1 = abs(fract(p * 11.0) - 0.5);',
-          '    vec2 g2 = abs(fract((rot * (p - m)) * 11.4) - 0.5);',
-          '    float grid = smoothstep(0.47, 0.5, max(g1.x, g1.y)) * 0.22 + smoothstep(0.47, 0.5, max(g2.x, g2.y)) * 0.28;',
-          '    float rings = sin(d1 * 34.0 - t * 2.6) * sin(d2 * 28.0 - t * 3.1);',
-          '    float caustic = pow(max(0.0, 0.5 + 0.5 * rings), 4.0) * exp(-d2 * 1.45);',
-          '    float halo = exp(-d2 * 2.4) * 0.65 + exp(-d1 * 1.8) * 0.35;',
-          '    col += vec3(0.06, 0.96, 0.63) * (caustic * 0.85 + grid * 0.45);',
-          '    col += vec3(0.22, 0.74, 0.97) * (halo * 0.45 + smoothstep(0.85, 1.0, sin(d2 * 44.0 - t * 4.0)) * exp(-d2 * 1.9) * 0.45);',
-          '    col += vec3(1.0, 0.42, 0.29) * pow(exp(-length(p - vec2(-0.42, -0.22)) * 2.5), 2.0) * 0.16;',
-          '  } else if (u_mode < 1.5) {',
-          '    /* Mode 1: Volumetric Acoustic Wavefront Interference */',
-          '    vec2 s1 = vec2(0.36, 0.14); vec2 s2 = vec2(-0.18, -0.24); vec2 s3 = m;',
-          '    float w = sin(length(p - s1) * 32.0 - t * 3.8) + sin(length(p - s2) * 28.0 - t * 3.1) + 1.35 * sin(length(p - s3) * 36.0 - t * 4.4);',
-          '    float crest = smoothstep(1.2, 2.9, abs(w));',
-          '    float fine = smoothstep(0.92, 1.0, cos(w * 2.4));',
-          '    col += vec3(0.06, 0.96, 0.63) * crest * 0.72;',
-          '    col += vec3(0.22, 0.74, 0.97) * fine * 0.42;',
-          '    col += vec3(0.06, 0.96, 0.63) * exp(-length(p - s3) * 2.6) * 0.4;',
-          '  } else {',
-          '    /* Mode 2: Liquid Iridescent Field */',
-          '    vec2 q = p * 2.4;',
-          '    float n1 = noise(q + vec2(t * 0.35, -t * 0.25));',
-          '    float n2 = noise(q * 1.9 - vec2(n1 * 2.2) + m * 1.5);',
-          '    float n3 = noise(q * 3.2 + vec2(n2 * 2.6, t * 0.4));',
-          '    float ridge = pow(1.0 - abs(sin((n2 + n3) * 5.0 + t)), 6.0);',
-          '    float glow = exp(-length(p - m) * 2.1);',
-          '    col += mix(vec3(0.04, 0.32, 0.48), vec3(0.06, 0.96, 0.63), n2) * 0.34;',
-          '    col += vec3(0.35, 0.85, 1.0) * ridge * (0.55 + glow * 0.7);',
-          '    col += vec3(1.0, 0.42, 0.29) * pow(n3, 4.0) * glow * 0.55;',
-          '  }',
-          '  /* Interactive click shockwave rings */',
-          '  for (int i = 0; i < 5; i++) {',
-          '    vec3 pl = u_pulses[i];',
-          '    if (pl.z > 0.0) {',
-          '      float age = u_time - pl.z;',
-          '      if (age > 0.0 && age < 2.2) {',
-          '        vec2 pm = (vec2(pl.x, 1.0 - pl.y) * u_res - 0.5 * u_res) / min(u_res.x, u_res.y);',
-          '        float ring = exp(-pow((length(p - pm) - age * 0.72) * 22.0, 2.0)) * (1.0 - age / 2.2);',
-          '        col += vec3(0.45, 1.0, 0.85) * ring * 1.15;',
-          '      }',
-          '    }',
-          '  }',
-          '  gl_FragColor = vec4(col, 1.0);',
-          '}'
-        ].join('\n');
-
-        function compile(type, src) {
-          var s = gl.createShader(type);
-          gl.shaderSource(s, src);
-          gl.compileShader(s);
-          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-          return s;
+      var drag = { down: false, lx: 0, ly: 0, rotY: -0.52, rotX: 0.24, tY: -0.52, tX: 0.24 };
+      canvas.addEventListener('pointerdown', function (e) { drag.down = true; drag.lx = e.clientX; drag.ly = e.clientY; });
+      window.addEventListener('pointerup', function () { drag.down = false; });
+      window.addEventListener('pointermove', function (e) {
+        if (drag.down) {
+          drag.tY += (e.clientX - drag.lx) * 0.008;
+          drag.tX = Math.max(-0.2, Math.min(0.75, drag.tX + (e.clientY - drag.ly) * 0.006));
+          drag.lx = e.clientX; drag.ly = e.clientY;
         }
-        var vs = compile(gl.VERTEX_SHADER, vsSrc);
-        var fs = compile(gl.FRAGMENT_SHADER, fsSrc);
-        if (vs && fs) {
-          prog = gl.createProgram();
-          gl.attachShader(prog, vs);
-          gl.attachShader(prog, fs);
-          gl.linkProgram(prog);
-          if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-            gl.useProgram(prog);
-            var buf = gl.createBuffer();
-            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-            var aPos = gl.getAttribLocation(prog, 'a_pos');
-            gl.enableVertexAttribArray(aPos);
-            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-            locs = {
-              res: gl.getUniformLocation(prog, 'u_res'),
-              time: gl.getUniformLocation(prog, 'u_time'),
-              mouse: gl.getUniformLocation(prog, 'u_mouse'),
-              scroll: gl.getUniformLocation(prog, 'u_scroll'),
-              mode: gl.getUniformLocation(prog, 'u_mode'),
-              pulses: gl.getUniformLocation(prog, 'u_pulses')
-            };
-            hudEng.textContent = 'WEBGL GLSL';
-          } else {
-            gl = null;
-          }
-        } else {
-          gl = null;
-        }
+      }, { passive: true });
+
+      function buildStudioEnv(renderer) {
+        var pmrem = new THREE.PMREMGenerator(renderer);
+        var env = new THREE.Scene();
+        env.background = new THREE.Color(0x030305);
+        var wMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        var sMat = new THREE.MeshBasicMaterial({ color: 0xa0a8b8 });
+        var top = new THREE.Mesh(new THREE.PlaneGeometry(22, 8), wMat);
+        top.position.set(0, 9, 2); top.rotation.x = Math.PI / 2; env.add(top);
+        var right = new THREE.Mesh(new THREE.PlaneGeometry(12, 10), sMat);
+        right.position.set(12, 3, 2); right.rotation.y = -Math.PI / 2; env.add(right);
+        var left = new THREE.Mesh(new THREE.PlaneGeometry(8, 12), new THREE.MeshBasicMaterial({ color: 0x565c68 }));
+        left.position.set(-12, 4, 5); left.rotation.y = Math.PI / 2; env.add(left);
+        var back = new THREE.Mesh(new THREE.PlaneGeometry(20, 3), wMat);
+        back.position.set(0, 3, -12); env.add(back);
+        var tex = pmrem.fromScene(env, 0.04).texture;
+        pmrem.dispose();
+        return tex;
       }
 
-      /* High-contrast luminous 2D Canvas volumetric fallback when WebGL is unavailable */
-      var ctx2d = gl ? null : canvas.getContext('2d');
-      if (!gl) hudEng.textContent = '2D FIELD';
+      if (window.THREE) {
+        try {
+          var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+          renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.28;
 
-      var W = 1, H = 1, DPR = 1;
-      function resize() {
-        DPR = Math.min(2, window.devicePixelRatio || 1);
-        var r = stage.getBoundingClientRect();
-        W = Math.max(320, Math.floor(r.width));
-        H = Math.max(420, Math.floor(r.height));
-        canvas.width = Math.floor(W * DPR);
-        canvas.height = Math.floor(H * DPR);
-        if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-        else if (ctx2d) ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
-      }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
+          var scene = new THREE.Scene();
+          scene.background = new THREE.Color(0x000000);
+          scene.environment = buildStudioEnv(renderer);
 
-      function renderFrame(now) {
-        var sec = now * 0.001;
-        mouse.x += (targetMouse.x - mouse.x) * 0.08;
-        mouse.y += (targetMouse.y - mouse.y) * 0.08;
-        var angleDeg = ((mouse.x - 0.5) * 18 + Math.sin(sec * 0.6) * 2.4).toFixed(2);
-        hudPhase.textContent = angleDeg + '°';
+          var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+          camera.position.set(0, 1.85, 10.6);
 
-        if (gl && prog) {
-          gl.uniform2f(locs.res, canvas.width, canvas.height);
-          gl.uniform1f(locs.time, sec);
-          gl.uniform2f(locs.mouse, mouse.x, mouse.y);
-          gl.uniform1f(locs.scroll, scrollRatio);
-          gl.uniform1f(locs.mode, mode);
-          var pArr = new Float32Array(15);
-          for (var i = 0; i < 5; i++) {
-            if (pulses[i]) { pArr[i*3] = pulses[i].x; pArr[i*3+1] = pulses[i].y; pArr[i*3+2] = pulses[i].t0; }
-          }
-          gl.uniform3fv(locs.pulses, pArr);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        } else if (ctx2d) {
-          ctx2d.globalCompositeOperation = 'source-over';
-          ctx2d.fillStyle = '#030508';
-          ctx2d.fillRect(0, 0, W, H);
+          var key = new THREE.DirectionalLight(0xffffff, 4.4);
+          key.position.set(6, 10, 8); scene.add(key);
+          var frontFill = new THREE.DirectionalLight(0xe4eaf6, 2.2);
+          frontFill.position.set(-3, 3, 9); scene.add(frontFill);
+          var rim = new THREE.DirectionalLight(0xd8e2f5, 2.8);
+          rim.position.set(-7, 5, -6); scene.add(rim);
+          var ringLight = new THREE.PointLight(0xffffff, 4.5, 16);
+          ringLight.position.set(1.5, 1.0, 1.5); scene.add(ringLight);
 
-          var mx = mouse.x * W, my = mouse.y * H;
-          var ax = W * 0.74, ay = H * 0.44;
+          var cluster = new THREE.Group();
+          scene.add(cluster);
 
-          /* Volumetric additive neon pools */
-          ctx2d.globalCompositeOperation = 'lighter';
-          var g1 = ctx2d.createRadialGradient(mx, my, 10, mx, my, Math.max(W, H) * 0.46);
-          g1.addColorStop(0, 'rgba(16, 245, 160, 0.28)');
-          g1.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
-          g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx2d.fillStyle = g1;
-          ctx2d.fillRect(0, 0, W, H);
+          /* Materials: Brushed Dark Titanium, Machined Silver, Satin Louvers, Optical Die */
+          var obsidian = new THREE.MeshStandardMaterial({ color: 0x22252d, metalness: 0.88, roughness: 0.24 });
+          var titanium = new THREE.MeshStandardMaterial({ color: 0xd8dde8, metalness: 0.96, roughness: 0.15 });
+          var darkFin = new THREE.MeshStandardMaterial({ color: 0x12141a, metalness: 0.86, roughness: 0.3 });
+          var siliconDie = new THREE.MeshStandardMaterial({ color: 0x4b5568, metalness: 0.98, roughness: 0.08 });
+          var statusLedMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.8 });
+          var dieGlowMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.25 });
 
-          var g2 = ctx2d.createRadialGradient(ax, ay, 20, ax, ay, Math.max(W, H) * 0.52);
-          g2.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
-          g2.addColorStop(0.55, 'rgba(16, 245, 160, 0.08)');
-          g2.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx2d.fillStyle = g2;
-          ctx2d.fillRect(0, 0, W, H);
+          /* Reflective Architectural Slate Floor + Subtle Hairline Grid */
+          var floorGrid = new THREE.GridHelper(14, 28, 0x2c2e36, 0x14151a);
+          floorGrid.position.y = -1.02;
+          cluster.add(floorGrid);
 
-          if (mode === 0) {
-            /* High-contrast luminous vernier moiré lattice + glowing concentric rings */
-            ctx2d.lineWidth = 1;
-            ctx2d.strokeStyle = 'rgba(56, 189, 248, 0.14)';
-            var step = 28;
-            ctx2d.beginPath();
-            for (var x = 0; x <= W; x += step) { ctx2d.moveTo(x, 0); ctx2d.lineTo(x, H); }
-            for (var y = 0; y <= H; y += step) { ctx2d.moveTo(0, y); ctx2d.lineTo(W, y); }
-            ctx2d.stroke();
+          /* Build 4 DGX Spark Nodes Standing Side-by-Side */
+          var nodes = [];
+          var spacingBase = 0.98;
+          for (var i = 0; i < 4; i++) {
+            var node = new THREE.Group();
+            var baseX = (i - 1.5) * spacingBase;
+            node.position.set(baseX, 0, 0);
 
-            ctx2d.save();
-            ctx2d.translate(mx, my);
-            ctx2d.rotate((mouse.x - 0.5) * 0.28 + Math.sin(sec * 0.5) * 0.05);
-            ctx2d.strokeStyle = 'rgba(16, 245, 160, 0.24)';
-            ctx2d.beginPath();
-            var span = Math.max(W, H);
-            for (var gx = -span; gx <= span; gx += 26) { ctx2d.moveTo(gx, -span); ctx2d.lineTo(gx, span); }
-            for (var gy = -span; gy <= span; gy += 26) { ctx2d.moveTo(-span, gy); ctx2d.lineTo(span, gy); }
-            ctx2d.stroke();
-            ctx2d.restore();
-
-            for (var r = 1; r <= 18; r++) {
-              var rad = r * 26 + ((sec * 24) % 26);
-              var alpha = Math.max(0.03, 0.34 - r * 0.017);
-              ctx2d.strokeStyle = 'rgba(16, 245, 160,' + alpha.toFixed(3) + ')';
-              ctx2d.beginPath(); ctx2d.arc(ax, ay, rad, 0, Math.PI * 2); ctx2d.stroke();
-              ctx2d.strokeStyle = 'rgba(56, 189, 248,' + (alpha * 0.9).toFixed(3) + ')';
-              ctx2d.beginPath(); ctx2d.arc(mx, my, rad * 0.88, 0, Math.PI * 2); ctx2d.stroke();
+            /* Outer Anodized Chassis Shell (slides UP in exploded view!) */
+            var shell = new THREE.Group();
+            var body = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.92, 1.64), obsidian);
+            shell.add(body);
+            /* Machined Titanium Front Frame Bezel */
+            var frontRimT = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.032, 0.04), titanium);
+            frontRimT.position.set(0, 0.955, 0.82); shell.add(frontRimT);
+            var frontRimB = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.032, 0.04), titanium);
+            frontRimB.position.set(0, -0.955, 0.82); shell.add(frontRimB);
+            var frontRimL = new THREE.Mesh(new THREE.BoxGeometry(0.032, 1.92, 0.04), titanium);
+            frontRimL.position.set(-0.335, 0, 0.82); shell.add(frontRimL);
+            var frontRimR = new THREE.Mesh(new THREE.BoxGeometry(0.032, 1.92, 0.04), titanium);
+            frontRimR.position.set(0.335, 0, 0.82); shell.add(frontRimR);
+            /* Machined Vertical Intake Louvers on Front Face */
+            for (var f = 0; f < 9; f++) {
+              var fin = new THREE.Mesh(new THREE.BoxGeometry(0.016, 1.56, 0.05), darkFin);
+              fin.position.set(-0.24 + f * 0.06, 0, 0.825);
+              shell.add(fin);
             }
-          } else if (mode === 1) {
-            /* Luminous harmonic interference wave ribbons */
-            for (var l = 0; l < 12; l++) {
-              ctx2d.beginPath();
-              ctx2d.strokeStyle = l % 2 === 0 ? 'rgba(16, 245, 160, 0.34)' : 'rgba(56, 189, 248, 0.28)';
-              ctx2d.lineWidth = l === 5 ? 2.2 : 1.2;
-              for (var wx = 0; wx <= W; wx += 8) {
-                var u = wx / W;
-                var wy = H * (0.18 + l * 0.062) + Math.sin(u * 9 + sec * 1.9 + l * 0.55) * (28 + mouse.y * 44) * Math.cos(u * 4 - sec * 0.7);
-                if (wx === 0) ctx2d.moveTo(wx, wy); else ctx2d.lineTo(wx, wy);
-              }
-              ctx2d.stroke();
-            }
-          } else {
-            /* Luminous contour rings */
-            for (var c = 1; c <= 22; c++) {
-              var cr = c * 24;
-              ctx2d.strokeStyle = c % 2 === 0 ? 'rgba(16, 245, 160, 0.22)' : 'rgba(56, 189, 248, 0.2)';
-              ctx2d.beginPath();
-              for (var a = 0; a <= Math.PI * 2 + 0.1; a += 0.12) {
-                var wobble = 1 + 0.16 * Math.sin(a * 4 + sec * 1.4 + c * 0.3) + 0.08 * Math.cos(a * 7 - sec);
-                var px = mx + Math.cos(a) * cr * wobble;
-                var py = my + Math.sin(a) * cr * wobble;
-                if (a === 0) ctx2d.moveTo(px, py); else ctx2d.lineTo(px, py);
-              }
-              ctx2d.stroke();
-            }
+            /* Signature Minimal Optical Status Blade */
+            var led = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.42, 0.02), statusLedMat);
+            led.position.set(0.24, 0.56, 0.835);
+            shell.add(led);
+            node.add(shell);
+
+            /* Internal Compute Core Slab + Silicon Die (revealed on Explode!) */
+            var core = new THREE.Group();
+            var pcb = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.62, 1.38), darkFin);
+            core.add(pcb);
+            var die = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.56, 0.56), siliconDie);
+            die.position.set(0.02, 0.08, 0.05);
+            core.add(die);
+            var dieRing = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.6, 0.6), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.35 }));
+            dieRing.position.copy(die.position);
+            core.add(dieRing);
+            var heatPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.48, 16), titanium);
+            heatPipe.position.set(-0.08, 0, -0.35);
+            core.add(heatPipe);
+            var dieGlow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.48), dieGlowMat);
+            dieGlow.position.set(0.02, -0.38, 0.05);
+            core.add(dieGlow);
+            node.add(core);
+
+            cluster.add(node);
+            nodes.push({ grp: node, shell: shell, core: core, baseX: baseX, idx: i });
           }
 
-          /* Shockwave pulses */
-          pulses.forEach(function (pl) {
-            var age = sec - pl.t0;
-            if (age > 0 && age < 2.2) {
-              var a = (1 - age / 2.2) * 0.85;
-              ctx2d.strokeStyle = 'rgba(16, 245, 160,' + a.toFixed(3) + ')';
-              ctx2d.lineWidth = 2.5;
-              ctx2d.beginPath();
-              ctx2d.arc(pl.x * W, pl.y * H, age * Math.min(W, H) * 0.55, 0, Math.PI * 2);
-              ctx2d.stroke();
-            }
-          });
-          ctx2d.globalCompositeOperation = 'source-over';
-        }
+          /* Optical TP4 Interconnect Ring Cables + Animated Light Packets */
+          var ringCurvePts = [
+            new THREE.Vector3(-1.47, -0.58, -0.82),
+            new THREE.Vector3(-0.49, -0.58, -1.24),
+            new THREE.Vector3(0.49, -0.58, -1.24),
+            new THREE.Vector3(1.47, -0.58, -0.82),
+            new THREE.Vector3(1.92, -0.58, 0.0),
+            new THREE.Vector3(1.47, -0.58, 1.12),
+            new THREE.Vector3(0.0, -0.58, 1.35),
+            new THREE.Vector3(-1.47, -0.58, 1.12),
+            new THREE.Vector3(-1.92, -0.58, 0.0)
+          ];
+          var ringCurve = new THREE.CatmullRomCurve3(ringCurvePts, true);
+          var ringTube = new THREE.Mesh(
+            new THREE.TubeGeometry(ringCurve, 128, 0.014, 10, true),
+            new THREE.MeshStandardMaterial({ color: 0x8a909e, metalness: 0.9, roughness: 0.2, transparent: true, opacity: 0.72 })
+          );
+          cluster.add(ringTube);
+
+          var packets = [];
+          var pktGeo = new THREE.SphereGeometry(0.042, 12, 12);
+          var pktMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+          for (var pk = 0; pk < 14; pk++) {
+            var mesh = new THREE.Mesh(pktGeo, pktMat);
+            cluster.add(mesh);
+            packets.push({ mesh: mesh, offset: pk / 14 });
+          }
+
+          function resize3D() {
+            var r = heroEl.getBoundingClientRect();
+            var w = Math.max(320, r.width), h = Math.max(520, r.height);
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            cluster.position.x = w > 980 ? 1.65 : 0;
+            cluster.position.y = w > 980 ? 0.58 : 0.62;
+            cluster.scale.setScalar(w > 980 ? 0.96 : 0.62);
+          }
+          resize3D();
+          window.addEventListener('resize', resize3D, { passive: true });
+
+          var phase = 0;
+          function animate(now) {
+            var dt = 0.016;
+            if (!drag.down && !reduced) drag.tY += 0.0018;
+            drag.rotY += (drag.tY - drag.rotY) * 0.07;
+            drag.rotX += (drag.tX - drag.rotX) * 0.07;
+
+            var wantExpl = Math.max(explodeTarget, scrollP * 1.15);
+            explodeCur += (wantExpl - explodeCur) * 0.08;
+
+            /* Explode 4 Sparks horizontally + lift chassis shells to expose internal dies */
+            nodes.forEach(function (n) {
+              var spread = (n.idx - 1.5) * (spacingBase + explodeCur * 0.48);
+              n.grp.position.x = spread;
+              n.shell.position.y = explodeCur * 1.15;
+              n.shell.position.z = explodeCur * 0.35;
+              n.core.position.y = -explodeCur * 0.18;
+              n.core.rotation.y = explodeCur * 0.35;
+            });
+
+            /* Animate optical light packets along the 4-node ring */
+            var speed = loadMode ? 0.36 : 0.09;
+            phase = (phase + dt * speed) % 1;
+            packets.forEach(function (pk) {
+              var u = (phase + pk.offset) % 1;
+              pk.mesh.position.copy(ringCurve.getPointAt(u));
+              pk.mesh.scale.setScalar(loadMode ? 1.35 : 0.85);
+            });
+            statusLedMat.emissiveIntensity = loadMode ? 2.8 + Math.sin(now * 0.012) * 0.9 : 1.4;
+            dieGlowMat.emissiveIntensity = loadMode ? 2.4 : 0.65;
+            ringLight.intensity = loadMode ? 5.5 : 2.8;
+
+            cluster.rotation.y = drag.rotY + scrollP * 0.95;
+            cluster.rotation.x = drag.rotX;
+
+            renderer.render(scene, camera);
+            if (!reduced) requestAnimationFrame(animate);
+          }
+          requestAnimationFrame(animate);
+        } catch (err) {}
       }
 
-      var frames = 0, lastFps = performance.now();
-      function loop(now) {
-        if (paused) return;
-        renderFrame(now);
-        frames++;
-        if (now - lastFps >= 600) {
-          hudFps.textContent = String(Math.min(120, Math.round((frames * 1000) / (now - lastFps))));
-          frames = 0;
-          lastFps = now;
-        }
-        requestAnimationFrame(loop);
-      }
-      renderFrame(performance.now());
-      if (!paused) requestAnimationFrame(loop);
-
-      /* =======================================================================
-         ⌘K COMMAND PALETTE
-         ======================================================================= */
-      var cmdModal = document.getElementById('cmd-modal');
-      var cmdInput = document.getElementById('cmd-input');
-      var cmdList = document.getElementById('cmd-list');
+      /* Silent ⌘K Command Palette */
+      var cmdModal = document.getElementById('cmd-modal'), cmdInput = document.getElementById('cmd-input'), cmdList = document.getElementById('cmd-list');
       var cmdItems = [
-        { label: 'Local AI Studio (films, music, 2.7K art)', cat: 'Studio', href: 'studio/' },
-        { label: 'The Arcade (22 games · 11 passing)', cat: 'Play', href: 'https://coinupbtc.com/arcade/' },
-        { label: 'Blockfield (live Bitcoin mempool war)', cat: 'Play', href: 'https://coinupbtc.com/bitcoin-blockfield/' },
-        { label: 'Falling sand (25-element chemistry sim)', cat: 'Play', href: 'https://coinupbtc.com/falling-sand/' },
-        { label: 'Gravity lander (Three.js 3D lunar sim)', cat: 'Play', href: 'https://coinupbtc.com/gravity-lander/' },
-        { label: 'Render cost (13s → 7.5ms DOM benchmark)', cat: 'Bench', href: 'demos/render-cost.html' },
-        { label: 'Speculative decoding (34.33 → 74.48 tok/s)', cat: 'Bench', href: 'demos/spec-decode.html' },
-        { label: 'Memory packer (121 GiB/node Spark planner)', cat: 'Bench', href: 'demos/memory-pack.html' },
-        { label: 'Context carry (54× token re-read simulator)', cat: 'Bench', href: 'demos/context-carry.html' },
-        { label: 'Lean audit (7.6B token waste breakdown)', cat: 'Bench', href: 'demos/lean-audit.html' },
-        { label: 'Moiré bench (1% vernier interference)', cat: 'Bench', href: 'demos/moire.html' },
-        { label: 'Note: Lean AI (7.6B → 36M tokens)', cat: 'Notes', href: 'notes/lean-ai.html' },
-        { label: 'Note: Hermes Agent on two DGX Sparks', cat: 'Notes', href: 'notes/hermes-agent-two-sparks.html' },
-        { label: 'Note: A 90-second stall, fixed', cat: 'Notes', href: 'notes/prefill-interleave.html' },
-        { label: 'Quality Engineering Dossier (coinupbtc.com)', cat: 'Site', href: 'https://coinupbtc.com/' },
-        { label: 'GitHub (@Coinupbtc)', cat: 'Code', href: 'https://github.com/Coinupbtc' }
+        { label: 'Local AI Studio', cat: 'Studio', href: 'studio/' },
+        { label: 'The Arcade (22 games)', cat: 'Play', href: 'https://coinupbtc.com/arcade/' },
+        { label: 'Blockfield (live Bitcoin mempool)', cat: 'Play', href: 'https://coinupbtc.com/bitcoin-blockfield/' },
+        { label: 'Falling sand', cat: 'Play', href: 'https://coinupbtc.com/falling-sand/' },
+        { label: 'Gravity lander', cat: 'Play', href: 'https://coinupbtc.com/gravity-lander/' },
+        { label: 'Render cost (13s → 7.5ms)', cat: 'Bench', href: 'demos/render-cost.html' },
+        { label: 'Speculative decoding', cat: 'Bench', href: 'demos/spec-decode.html' },
+        { label: 'Memory packer', cat: 'Bench', href: 'demos/memory-pack.html' },
+        { label: 'Context carry', cat: 'Bench', href: 'demos/context-carry.html' },
+        { label: 'Lean audit', cat: 'Bench', href: 'demos/lean-audit.html' },
+        { label: 'Moiré bench', cat: 'Bench', href: 'demos/moire.html' },
+        { label: 'Quality Engineering Dossier (coinupbtc.com)', cat: 'Site', href: 'https://coinupbtc.com/' }
       ];
-      var selIdx = 0, filtered = cmdItems;
-      function renderCmd() {
+      var sel = 0, filt = cmdItems;
+      function drawCmd() {
         var q = cmdInput.value.trim().toLowerCase();
-        filtered = cmdItems.filter(function (it) {
-          return !q || it.label.toLowerCase().indexOf(q) >= 0 || it.cat.toLowerCase().indexOf(q) >= 0;
-        });
-        selIdx = Math.min(selIdx, Math.max(0, filtered.length - 1));
+        filt = cmdItems.filter(function (it) { return !q || it.label.toLowerCase().indexOf(q) >= 0 || it.cat.toLowerCase().indexOf(q) >= 0; });
+        sel = Math.min(sel, Math.max(0, filt.length - 1));
         cmdList.innerHTML = '';
-        filtered.forEach(function (it, idx) {
+        filt.forEach(function (it, idx) {
           var li = document.createElement('li');
           var a = document.createElement('a');
-          a.className = 'cmd-item';
-          a.href = it.href;
-          a.setAttribute('aria-selected', String(idx === selIdx));
+          a.className = 'cmd-item'; a.href = it.href;
+          a.setAttribute('aria-selected', String(idx === sel));
           a.innerHTML = '<span>' + it.label + '</span><small>' + it.cat + '</small>';
-          li.appendChild(a);
-          cmdList.appendChild(li);
+          li.appendChild(a); cmdList.appendChild(li);
         });
       }
-      function openCmd() {
-        cmdModal.setAttribute('data-open', 'true');
-        cmdInput.value = '';
-        selIdx = 0;
-        renderCmd();
-        setTimeout(function () { cmdInput.focus(); }, 20);
-      }
-      function closeCmd() { cmdModal.removeAttribute('data-open'); }
-      document.getElementById('cmd-open').addEventListener('click', openCmd);
-      document.getElementById('cmd-close').addEventListener('click', closeCmd);
-      cmdModal.addEventListener('click', function (e) { if (e.target === cmdModal) closeCmd(); });
-      cmdInput.addEventListener('input', function () { selIdx = 0; renderCmd(); });
+      document.getElementById('cmd-close').addEventListener('click', function () { cmdModal.removeAttribute('data-open'); });
+      cmdModal.addEventListener('click', function (e) { if (e.target === cmdModal) cmdModal.removeAttribute('data-open'); });
+      cmdInput.addEventListener('input', function () { sel = 0; drawCmd(); });
       document.addEventListener('keydown', function (e) {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          if (cmdModal.getAttribute('data-open') === 'true') closeCmd(); else openCmd();
-          return;
+          if (cmdModal.getAttribute('data-open') === 'true') cmdModal.removeAttribute('data-open');
+          else { cmdModal.setAttribute('data-open', 'true'); cmdInput.value = ''; sel = 0; drawCmd(); setTimeout(function () { cmdInput.focus(); }, 20); }
+        } else if (e.key === 'Escape') { cmdModal.removeAttribute('data-open'); }
+        else if (cmdModal.getAttribute('data-open') === 'true') {
+          if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(filt.length - 1, sel + 1); drawCmd(); }
+          if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); drawCmd(); }
+          if (e.key === 'Enter' && filt[sel]) window.location.href = filt[sel].href;
         }
-        if (cmdModal.getAttribute('data-open') !== 'true') return;
-        if (e.key === 'Escape') closeCmd();
-        if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = Math.min(filtered.length - 1, selIdx + 1); renderCmd(); }
-        if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = Math.max(0, selIdx - 1); renderCmd(); }
-        if (e.key === 'Enter' && filtered[selIdx]) { window.location.href = filtered[selIdx].href; }
       });
     })();
   </script>

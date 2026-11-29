@@ -1,49 +1,31 @@
-/* Shared Obsidian Hardware palette and typography for coinupbtc.xyz demos and notes.
-   Demo pages use inverted token names (--ink = background, --paper = text).
-   Dark-first obsidian matches coinupbtc.com, coinupbtc.xyz, and /studio/. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+/* Pure Apple Pro / Anduril monochrome palette for coinupbtc.xyz demos and notes.
+   Demo pages use inverted token names (--ink = background, --paper = text). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 html:root {
-  --ink: #05070a;        /* page background */
-  --ink-2: #0b0e14;      /* raised hardware panel */
-  --ink-3: #121721;      /* recessed instrument well */
-  --paper: #f1f5f9;      /* primary text */
-  --paper-2: #cbd5e1;    /* secondary text */
-  --mute: #8892a4;
-  --dim: #64748b;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-soft: rgba(255, 255, 255, 0.05);
-  --acid: #10f5a0;       /* luminous emerald instrument green */
-  --acid-soft: rgba(16, 245, 160, 0.11);
-  --hot: #ff6b4a;        /* laser amber-coral alert */
-  --cool: #38bdf8;       /* cyan telemetry */
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ink: #000000;
+  --ink-2: #08080a;
+  --ink-3: #101014;
+  --paper: #f5f5f7;
+  --paper-2: #c7c7cc;
+  --mute: #86868b;
+  --dim: #55555b;
+  --line: rgba(255, 255, 255, 0.11);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --acid: #ffffff;
+  --acid-soft: rgba(255, 255, 255, 0.08);
+  --hot: #ff453a;
+  --cool: #a1a1aa;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: dark;
-}
-
-html:root[data-theme="light"] {
-  --ink: #f5f7fa;
-  --ink-2: #ffffff;
-  --ink-3: #edf1f6;
-  --paper: #0b0f17;
-  --paper-2: #2c3545;
-  --mute: #5a6577;
-  --dim: #6b7688;
-  --line: rgba(11, 15, 23, 0.12);
-  --line-soft: rgba(11, 15, 23, 0.06);
-  --acid: #047857;
-  --acid-soft: rgba(4, 120, 87, 0.09);
-  --hot: #c2410c;
-  --cool: #0369a1;
-  color-scheme: light;
 }
 
 html h1, html h2, html h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 html h1::after { background: var(--acid-soft); }
