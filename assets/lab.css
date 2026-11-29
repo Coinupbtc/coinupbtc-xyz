@@ -1,44 +1,51 @@
-/* Shared palette and type for coinupbtc.xyz, matching coinupbtc.com.
-   The demo pages were written dark-first, so their token names are inverted:
-   --ink is the page background and --paper is the text color.
-   `html:root` outranks each page's own `:root` block so these values win. */
+/* Shared Obsidian Hardware palette and typography for coinupbtc.xyz demos and notes.
+   Demo pages use inverted token names (--ink = background, --paper = text).
+   Dark-first obsidian matches coinupbtc.com, coinupbtc.xyz, and /studio/. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 html:root {
-  --ink: #f3f6f4;        /* page background */
-  --ink-2: #ffffff;      /* raised panel */
-  --ink-3: #eaf0ec;
-  --paper: #0f1715;      /* text */
-  --paper-2: #263430;    /* secondary text */
-  --mute: #51615c;
-  --dim: #5e6a66;
-  --line: rgba(15, 23, 21, 0.12);
-  --line-soft: rgba(15, 23, 21, 0.07);
-  --acid: #09684e;       /* calibrated-label green */
-  --acid-soft: rgba(9, 104, 78, 0.09);
-  --hot: #b84216;
-  --cool: #126b8a;
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  html:root:not([data-theme="light"]) {
-    --ink: #080c0b; --ink-2: #101815; --ink-3: #15211d;
-    --paper: #ebf2ee; --paper-2: #c4d1cc; --mute: #889b94; --dim: #7b8e87;
-    --line: rgba(190, 225, 212, 0.12); --line-soft: rgba(190, 225, 212, 0.06);
-    --acid: #3ee8a8; --acid-soft: rgba(62, 232, 168, 0.1); --hot: #fb8554; --cool: #38bdf8;
-    color-scheme: dark;
-  }
-}
-html:root[data-theme="dark"] {
-  --ink: #080c0b; --ink-2: #101815; --ink-3: #15211d;
-  --paper: #ebf2ee; --paper-2: #c4d1cc; --mute: #889b94; --dim: #7b8e87;
-  --line: rgba(190, 225, 212, 0.12); --line-soft: rgba(190, 225, 212, 0.06);
-  --acid: #3ee8a8; --acid-soft: rgba(62, 232, 168, 0.1); --hot: #fb8554; --cool: #38bdf8;
+  --ink: #05070a;        /* page background */
+  --ink-2: #0b0e14;      /* raised hardware panel */
+  --ink-3: #121721;      /* recessed instrument well */
+  --paper: #f1f5f9;      /* primary text */
+  --paper-2: #cbd5e1;    /* secondary text */
+  --mute: #8892a4;
+  --dim: #64748b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-soft: rgba(255, 255, 255, 0.05);
+  --acid: #10f5a0;       /* luminous emerald instrument green */
+  --acid-soft: rgba(16, 245, 160, 0.11);
+  --hot: #ff6b4a;        /* laser amber-coral alert */
+  --cool: #38bdf8;       /* cyan telemetry */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 
-html h1, html h2, html h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+html:root[data-theme="light"] {
+  --ink: #f5f7fa;
+  --ink-2: #ffffff;
+  --ink-3: #edf1f6;
+  --paper: #0b0f17;
+  --paper-2: #2c3545;
+  --mute: #5a6577;
+  --dim: #6b7688;
+  --line: rgba(11, 15, 23, 0.12);
+  --line-soft: rgba(11, 15, 23, 0.06);
+  --acid: #047857;
+  --acid-soft: rgba(4, 120, 87, 0.09);
+  --hot: #c2410c;
+  --cool: #0369a1;
+  color-scheme: light;
+}
+
+html h1, html h2, html h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
 html h1::after { background: var(--acid-soft); }
 html :is(code, kbd, pre, output, samp) { font-family: var(--font-mono); }
 html button, html input, html select { font-family: inherit; }
