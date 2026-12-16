@@ -1,982 +1,457 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Lab — coinupbtc.xyz</title>
-  <meta name="description" content="Built at home, measured in the open. Interactive 4-node DGX Spark lab, locally rendered cinema & audio studio, browser games, and six live calibrated proofs.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Built at home, measured in the open. Four champagne-gold NVIDIA DGX Sparks running local cinema, audio, browser games, and six calibrated instruments.">
+  <link rel="canonical" href="https://coinupbtc.xyz/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="The Lab · coinupbtc.xyz">
   <meta property="og:title" content="The Lab — coinupbtc.xyz">
-  <meta property="og:description" content="Built at home, measured in the open. Local AI Studio, 22 browser games, live Bitcoin mempool war, and six browser instruments.">
+  <meta property="og:description" content="Built at home, measured in the open. Four champagne-gold NVIDIA DGX Sparks running local cinema, audio, browser games, and six calibrated instruments.">
   <meta property="og:url" content="https://coinupbtc.xyz/">
   <meta property="og:image" content="https://coinupbtc.xyz/assets/og-image.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@coinupbtc">
+  <meta name="twitter:title" content="The Lab — coinupbtc.xyz">
+  <meta name="twitter:description" content="Built at home, measured in the open. Four champagne-gold NVIDIA DGX Sparks running local cinema, audio, browser games, and six calibrated instruments.">
   <meta name="twitter:image" content="https://coinupbtc.xyz/assets/og-image.png">
-  <link rel="canonical" href="https://coinupbtc.xyz/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0E'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23D9B46B' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23D9B46B'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('coinupbtc_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/lab-theme.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "The Lab · coinupbtc.xyz",
+    "name": "The Lab — coinupbtc.xyz",
     "url": "https://coinupbtc.xyz/",
-    "author": { "@type": "Person", "name": "Coinupbtc", "url": "https://coinupbtc.com/" }
+    "author": {
+      "@type": "Person",
+      "name": "Coinupbtc",
+      "url": "https://coinupbtc.com/"
+    }
   }
   </script>
-  <style>
-    :root {
-      --bg: #000000;
-      --s1: #070709;
-      --s2: #0e0e12;
-      --ink: #ffffff;
-      --ink-2: #a1a1a8;
-      --mute: #63636a;
-      --line: rgba(255, 255, 255, 0.11);
-      --line-hi: rgba(255, 255, 255, 0.25);
-      --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --wrap: 86rem;
-      color-scheme: dark;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    img, video { display: block; max-width: 100%; }
-
-    .skip {
-      position: fixed; left: -9999px; top: 1rem; z-index: 200;
-      background: #fff; color: #000; padding: 0.6rem 1rem;
-      font: 500 0.78rem/1 var(--mono);
-    }
-    .skip:focus { left: 1rem; }
-
-    /* Apple / Anduril Edge-to-Edge Top Bar */
-    .topbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 80;
-      height: 52px;
-      background: rgba(0, 0, 0, 0.74);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-    }
-    .topbar-inner {
-      max-width: var(--wrap); height: 100%; margin: 0 auto;
-      padding: 0 clamp(1.25rem, 3.5vw, 3rem);
-      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-    }
-    .wordmark {
-      font: 600 0.76rem/1 var(--mono);
-      letter-spacing: 0.18em; text-transform: uppercase;
-    }
-    .wordmark span { color: var(--mute); font-weight: 400; margin-left: 0.5rem; }
-    .nav { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.1rem); }
-    .nav a { font: 400 0.8rem/1 var(--font); color: var(--ink-2); transition: color 160ms ease; }
-    .nav a:hover { color: #ffffff; }
-
-    /* =========================================================================
-       100SVH INTERACTIVE 3D 4-NODE DGX SPARK CLUSTER HERO
-       ========================================================================= */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #000000;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-    #cluster-3d {
-      position: absolute;
-      inset: 0;
-      width: 100%; height: 100%;
-      z-index: 1;
-      cursor: grab;
-    }
-    #cluster-3d:active { cursor: grabbing; }
-    .hero-scrim {
-      position: absolute; inset: 0; z-index: 2; pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.42) 40%, rgba(0, 0, 0, 0.04) 72%, rgba(0, 0, 0, 0.25) 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 20%, transparent 72%, rgba(0, 0, 0, 0.94) 100%);
-    }
-    .hero-body {
-      position: relative;
-      z-index: 5;
-      max-width: var(--wrap);
-      width: 100%;
-      margin: auto auto 0;
-      padding: 6.5rem clamp(1.25rem, 3.5vw, 3rem) 2.4rem;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2.5rem;
-      flex-wrap: wrap;
-      pointer-events: none;
-    }
-    .hero-copy { pointer-events: auto; max-width: 46rem; }
-    .kicker {
-      margin: 0 0 1.35rem;
-      font: 400 0.72rem/1 var(--mono);
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2);
-    }
-    .hero-copy h1 {
-      margin: 0;
-      font-size: clamp(2.45rem, 1.3rem + 3.8vw, 4.55rem);
-      font-weight: 600; line-height: 0.98; letter-spacing: -0.05em;
-    }
-    .hero-copy h1 span { color: var(--ink-2); font-weight: 400; }
-    .hero-copy p.lede {
-      margin: 1.45rem 0 0;
-      max-width: 31rem;
-      font-size: clamp(0.98rem, 0.92rem + 0.2vw, 1.08rem);
-      line-height: 1.58; color: var(--ink-2);
-    }
-    .hero-copy p.lede a { color: #ffffff; border-bottom: 1px solid var(--line-hi); }
-    .actions {
-      margin-top: 2.1rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      height: 44px; padding: 0 1.35rem; border-radius: 2px;
-      border: 1px solid #ffffff; background: #ffffff; color: #000000;
-      font: 500 0.84rem/1 var(--font); letter-spacing: -0.01em;
-      transition: opacity 160ms ease, transform 160ms ease; white-space: nowrap;
-    }
-    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
-    .btn-line {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      height: 44px; padding: 0 1.25rem; border-radius: 2px;
-      border: 1px solid var(--line-hi); background: rgba(0, 0, 0, 0.55); color: #ffffff;
-      font: 400 0.84rem/1 var(--font); backdrop-filter: blur(12px);
-      transition: border-color 160ms ease, background 160ms ease; white-space: nowrap;
-    }
-    .btn-line:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-
-    /* Bottom Hero 3D Hardware Console Bar */
-    .cluster-bar {
-      position: relative; z-index: 5;
-      border-top: 1px solid var(--line);
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(14px);
-    }
-    .cluster-bar-inner {
-      max-width: var(--wrap); margin: 0 auto;
-      padding: 0.85rem clamp(1.25rem, 3.5vw, 3rem);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1.25rem; flex-wrap: wrap;
-    }
-    .cluster-ctrls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .c-btn {
-      height: 34px; padding: 0 0.9rem; border-radius: 2px;
-      border: 1px solid var(--line-hi); background: transparent; color: var(--ink-2);
-      font: 500 0.68rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
-      transition: all 160ms ease;
-    }
-    .c-btn:hover { color: #ffffff; border-color: #ffffff; }
-    .c-btn[aria-pressed="true"] { background: #ffffff; color: #000000; border-color: #ffffff; }
-    .cluster-specs {
-      display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap;
-      font: 400 0.68rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--mute); font-variant-numeric: tabular-nums;
-    }
-    .cluster-specs strong { color: #ffffff; font-weight: 500; }
-
-    /* =========================================================================
-       ARCHITECTURAL SECTIONS
-       ========================================================================= */
-    .sec {
-      max-width: var(--wrap); margin: 0 auto;
-      padding: clamp(5rem, 9vw, 8.5rem) clamp(1.25rem, 3.5vw, 3rem);
-    }
-    .sec-border { border-top: 1px solid var(--line); }
-    .sec-top {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 2rem; flex-wrap: wrap;
-      margin-bottom: clamp(2.5rem, 5vw, 4rem);
-    }
-    .sec-idx {
-      font: 400 0.7rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--mute); margin: 0 0 1rem;
-    }
-    .sec-top h2 {
-      margin: 0; font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.8rem);
-      font-weight: 600; line-height: 0.98; letter-spacing: -0.045em;
-    }
-    .sec-top p { margin: 0; max-width: 26rem; font-size: 0.94rem; line-height: 1.58; color: var(--ink-2); }
-
-    /* 01. STUDIO FULL-BLEED CINEMA + 4-STILL STRIP */
-    .studio-frame {
-      border: 1px solid var(--line);
-      background: #040406;
-      overflow: hidden;
-    }
-    .studio-hero-vid {
-      position: relative;
-      border-bottom: 1px solid var(--line);
-    }
-    .studio-hero-vid video {
-      width: 100%; max-height: 560px; object-fit: cover;
-    }
-    .studio-vid-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      padding: 0.95rem 1.35rem;
-      background: var(--s1);
-      border-top: 1px solid var(--line);
-      font: 400 0.72rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--ink-2);
-    }
-    .studio-vid-acts { display: flex; align-items: center; gap: 1rem; }
-    .studio-vid-acts button {
-      background: none; border: 1px solid var(--line-hi); color: #fff;
-      padding: 0.42rem 0.85rem; border-radius: 2px;
-      font: 400 0.68rem/1 var(--mono); text-transform: uppercase;
-    }
-    .studio-vid-acts button:hover { border-color: #fff; }
-    .studio-vid-acts a { color: #ffffff; border-bottom: 1px solid var(--line-hi); }
-
-    .still-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1px;
-      background: var(--line);
-    }
-    .still-tile {
-      position: relative; display: block; overflow: hidden; background: #000;
-      aspect-ratio: 16 / 10;
-    }
-    .still-tile img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
-    }
-    .still-tile:hover img { transform: scale(1.05); filter: contrast(1.05); }
-
-    /* 02 & 03. EDGE-TO-EDGE 1PX ARCHITECTURAL HAIRLINE GRIDS */
-    .grid-2 {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px; background: var(--line); border: 1px solid var(--line);
-    }
-    .grid-3 {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1px; background: var(--line); border: 1px solid var(--line);
-    }
-    .tile {
-      display: flex; flex-direction: column;
-      background: var(--s1);
-      transition: background 200ms ease;
-    }
-    .tile:hover { background: var(--s2); }
-    .tile-shot {
-      display: block; overflow: hidden; background: #000;
-      border-bottom: 1px solid var(--line);
-    }
-    .tile-shot img {
-      width: 100%; aspect-ratio: 16 / 9.8; object-fit: cover; object-position: top center;
-      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .tile:hover .tile-shot img { transform: scale(1.035); }
-    .tile-body {
-      padding: 1.5rem 1.65rem 1.75rem;
-      display: flex; flex-direction: column; flex: 1; gap: 0.65rem;
-    }
-    .tile-meta {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-      font: 400 0.66rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--mute);
-    }
-    .tile-meta strong { color: #ffffff; font-weight: 500; }
-    .tile-body h3 {
-      margin: 0.15rem 0 0; font-size: 1.38rem; font-weight: 500; letter-spacing: -0.03em;
-    }
-    .grid-3 .tile-body h3 { font-size: 1.18rem; }
-    .tile-body p {
-      margin: 0; font-size: 0.88rem; line-height: 1.56; color: var(--ink-2);
-    }
-    .tile-foot {
-      margin-top: auto; padding-top: 1rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
-      font: 400 0.76rem/1 var(--mono);
-    }
-    .tile-foot a.go { color: #ffffff; }
-    .tile-foot a.ref { color: var(--mute); border-bottom: 1px solid var(--line-hi); }
-    .tile-foot a.ref:hover { color: #ffffff; }
-
-    /* 04. FIELD NOTES LEDGER */
-    .notes {
-      list-style: none; margin: 0; padding: 0;
-      border-top: 1px solid var(--line);
-    }
-    .note-row {
-      display: grid; grid-template-columns: 64px minmax(0, 1fr) auto;
-      align-items: center; gap: 1.5rem;
-      padding: 1.8rem 0; border-bottom: 1px solid var(--line);
-      transition: opacity 160ms ease;
-    }
-    .note-row:hover { opacity: 0.8; }
-    .note-idx { font: 400 0.72rem/1 var(--mono); color: var(--mute); letter-spacing: 0.12em; }
-    .note-row h3 { margin: 0; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.025em; }
-    .note-row p { margin: 0.45rem 0 0; max-width: 52ch; font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); }
-    .note-stat {
-      font: 400 0.72rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.42rem 0.72rem; border: 1px solid var(--line-hi); white-space: nowrap;
-    }
-
-    footer {
-      max-width: var(--wrap); margin: 0 auto;
-      padding: 2rem clamp(1.25rem, 3.5vw, 3rem) 3.2rem;
-      border-top: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      font: 400 0.72rem/1.4 var(--mono); color: var(--mute);
-    }
-    .foot-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
-    .foot-links a:hover { color: #ffffff; }
-
-    /* Silent ⌘K Palette */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 140;
-      display: none; align-items: flex-start; justify-content: center;
-      padding: 10vh 1rem 1rem; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(18px);
-    }
-    .modal-backdrop[data-open="true"] { display: flex; }
-    .modal { width: min(600px, 100%); background: #08080a; border: 1px solid var(--line-hi); }
-    .cmd-wrap { display: flex; align-items: center; gap: 0.8rem; padding: 0.95rem 1.2rem; border-bottom: 1px solid var(--line); }
-    .cmd-input { flex: 1; background: none; border: 0; color: #fff; font: 400 0.92rem/1.3 var(--font); outline: none; }
-    .modal-close { background: none; border: 1px solid var(--line-hi); color: var(--ink-2); padding: 0.32rem 0.6rem; font: 400 0.68rem/1 var(--mono); }
-    .cmd-list { list-style: none; margin: 0; padding: 0.35rem; max-height: 50vh; overflow: auto; }
-    .cmd-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.72rem 0.85rem; color: var(--ink-2); font-size: 0.88rem; }
-    .cmd-item[aria-selected="true"], .cmd-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
-    .cmd-item small { font: 400 0.66rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute); }
-
-    @media (max-width: 1024px) {
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .still-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 720px) {
-      .wordmark span, .nav a:nth-child(n+4) { display: none; }
-      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
-      .note-row { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
-      .note-stat { justify-self: start; }
-    }
-  </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="wordmark" href="#main">Coinupbtc <span>/ LAB</span></a>
-      <nav class="nav" aria-label="Primary">
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Coinupbtc Lab home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>COINUPBTC</span>
+        <span class="brand-slash" aria-hidden="true">/</span>
+        <span class="brand-sub">LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="studio/">Studio</a>
+        <a href="songs/">Songs</a>
         <a href="#play">Play</a>
         <a href="#bench">Bench</a>
         <a href="#notes">Notes</a>
         <a href="https://coinupbtc.com/">coinupbtc.com</a>
       </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light theme">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span>Light</span>
+        </button>
+        <button class="pill-btn" type="button" data-open-cmd aria-label="Open command palette">⌘K</button>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
     </div>
   </header>
 
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="studio/">Studio</a>
+    <a href="songs/">Songs</a>
+    <a href="#play">Play</a>
+    <a href="#bench">Bench</a>
+    <a href="#notes">Notes</a>
+    <a href="https://coinupbtc.com/">coinupbtc.com</a>
+  </div>
+
   <main id="main">
-    <!-- 100SVH INTERACTIVE 3D 4-NODE DGX SPARK CLUSTER HERO -->
-    <section class="hero" id="hero">
-      <canvas id="cluster-3d" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="hero-body">
-        <div class="hero-copy">
-          <p class="kicker">4× DGX SPARK · LOCAL SILICON · DRAG TO ORBIT</p>
-          <h1>Built at home.<br><span>Measured in the open.</span></h1>
-          <p class="lede">Games, locally rendered cinema &amp; audio, and six browser instruments tied straight to real telemetry. For quality engineering, see <a href="https://coinupbtc.com/">coinupbtc.com</a>.</p>
-          <div class="actions">
-            <a class="btn" href="studio/">Enter Local AI Studio ↗</a>
-            <a class="btn-line" href="#play">Live Builds</a>
-            <a class="btn-line" href="#bench">6 Bench Proofs</a>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">4× DGX SPARK · LOCAL SILICON · ZERO RENTED GPUs</p>
+            <h1 class="hero-title">Built at home.<br><em class="serif-accent">Measured in the open.</em></h1>
+            <p class="hero-lede">Locally rendered cinema and music, 22 phone-first games, open-source agent tools, and six browser instruments tied straight to real telemetry. For quality &amp; validation engineering, see <a href="https://coinupbtc.com/">coinupbtc.com</a>.</p>
+            <div class="cta-row">
+              <a class="btn btn-gold" href="studio/">Enter Local AI Studio ↗</a>
+              <a class="btn btn-outline" href="#play">Live Builds</a>
+              <a class="btn btn-ghost" href="#bench">6 Bench Proofs</a>
+            </div>
+          </div>
+          <div class="hero-frame">
+            <img class="hero-photo" src="assets/media/dgx-spark-quad.webp" width="1376" height="768" alt="Four champagne-gold Founders Edition NVIDIA DGX Sparks connected via braided QSFP cables" fetchpriority="high" data-lightbox data-caption="4× Founders Edition NVIDIA DGX Sparks — 484 GiB unified memory, ConnectX-7 200 GbE ring, zero rented GPUs.">
+            <div class="telemetry-bar">
+              <div class="telemetry-cell">4× DGX SPARK</div>
+              <div class="telemetry-cell">484 GiB TOTAL</div>
+              <div class="telemetry-cell">CX7 200 GbE</div>
+              <div class="telemetry-cell">0 CLOUD GPUs</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="cluster-bar">
-        <div class="cluster-bar-inner">
-          <div class="cluster-ctrls" role="group" aria-label="3D cluster view controls">
-            <button class="c-btn" id="btn-assembled" type="button" aria-pressed="true">Assembled</button>
-            <button class="c-btn" id="btn-exploded" type="button" aria-pressed="false">Exploded View</button>
-            <button class="c-btn" id="btn-load" type="button" aria-pressed="false">TP4 Ring Load</button>
+        <div class="topo-bar">
+          <div class="topo-head">
+            <div class="topo-tabs" role="tablist" aria-label="Hardware topology modes">
+              <button class="topo-tab active" type="button" role="tab" data-mode="tp4" aria-selected="true">TP4 Ring · 484 GiB</button>
+              <button class="topo-tab" type="button" role="tab" data-mode="dual" aria-selected="false">Dual-Pair · Chat + Media</button>
+              <button class="topo-tab" type="button" role="tab" data-mode="solo" aria-selected="false">Solo Node · 121 GiB</button>
+            </div>
+            <span id="nodes-active-label" class="spec-label">4 / 4 Nodes Active</span>
           </div>
-          <div class="cluster-specs">
-            <span>TOPOLOGY <strong>4-NODE RING</strong></span>
-            <span>MEMORY <strong>484 GiB TOTAL</strong></span>
-            <span>MODE <strong id="hud-mode">STANDBY</strong></span>
+          <div class="topo-body">
+            <svg class="topo-svg" viewBox="0 0 440 164" role="img" aria-label="Four DGX Spark nodes connected by ConnectX-7 optical links">
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <rect id="link-ring" class="active" x="96" y="42" width="248" height="80" rx="14" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 5"/>
+                <line id="link-pair-a" class="dim" x1="154" y1="42" x2="286" y2="42" stroke="var(--cyan)" stroke-width="3"/>
+                <line id="link-pair-b" class="dim" x1="154" y1="122" x2="286" y2="122" stroke="var(--cyan)" stroke-width="3"/>
+                <line data-cross-pair x1="96" y1="64" x2="96" y2="100" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 4"/>
+                <line data-cross-pair x1="344" y1="64" x2="344" y2="100" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 4"/>
+              </g>
+              <g data-node="1" class="active" tabindex="0" role="button" aria-pressed="true" aria-label="Node 1">
+                <rect x="38" y="20" width="116" height="44" rx="10" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.6"/>
+                <text x="96" y="39" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">SPARK 1</text>
+                <text x="96" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" fill="var(--muted)">121 GiB · PAIR A</text>
+              </g>
+              <g data-node="2" class="active" tabindex="0" role="button" aria-pressed="true" aria-label="Node 2">
+                <rect x="286" y="20" width="116" height="44" rx="10" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.6"/>
+                <text x="344" y="39" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">SPARK 2</text>
+                <text x="344" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" fill="var(--muted)">121 GiB · PAIR A</text>
+              </g>
+              <g data-node="3" class="active" tabindex="0" role="button" aria-pressed="true" aria-label="Node 3">
+                <rect x="38" y="100" width="116" height="44" rx="10" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.6"/>
+                <text x="96" y="119" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">SPARK 3</text>
+                <text x="96" y="134" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" fill="var(--muted)">121 GiB · PAIR B</text>
+              </g>
+              <g data-node="4" class="active" tabindex="0" role="button" aria-pressed="true" aria-label="Node 4">
+                <rect x="286" y="100" width="116" height="44" rx="10" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.6"/>
+                <text x="344" y="119" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--text)">SPARK 4</text>
+                <text x="344" y="134" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" fill="var(--muted)">121 GiB · PAIR B</text>
+              </g>
+              <text x="220" y="86" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--muted)">CX7 · 200 GbE</text>
+            </svg>
+            <div>
+              <h2 id="topo-title" style="font-size:1.05rem;margin-bottom:0.4rem;">TP4 Ring · 4-Node Unified Inference</h2>
+              <p id="topo-desc" style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem;">All four champagne-gold DGX Sparks linked in a 200 GbE ConnectX-7 QSFP ring serving 1M-context DeepSeek-V4.1-Flash locally.</p>
+              <div class="topo-stats">
+                <div class="topo-stat"><div class="spec-label">Memory</div><div id="topo-mem" style="font-family:var(--font-mono);font-size:0.82rem;">484 GiB Unified</div></div>
+                <div class="topo-stat"><div class="spec-label">Fabric</div><div id="topo-fabric" style="font-family:var(--font-mono);font-size:0.82rem;">4× CX7 200 GbE Ring</div></div>
+                <div class="topo-stat"><div class="spec-label">Workload</div><div id="topo-workload" style="font-family:var(--font-mono);font-size:0.82rem;">DeepSeek-V4.1-Flash TP4</div></div>
+                <div class="topo-stat"><div class="spec-label">Status</div><div id="topo-status" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--pass);">ALL-CHAT ACTIVE</div></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01. LOCAL AI STUDIO -->
-    <section class="sec" id="studio" aria-labelledby="studio-h">
-      <div class="sec-top">
-        <div>
-          <p class="sec-idx">01 / LOCAL AI STUDIO · ZERO CLOUD APIS</p>
-          <h2 id="studio-h">Cinema, music &amp; 2.7K stills</h2>
-        </div>
-        <p>Every film, full-length song, and native 2752×1536 photograph rendered locally on home DGX Spark silicon.</p>
-      </div>
-
-      <div class="studio-frame">
-        <div class="studio-hero-vid">
-          <video id="xyz-studio-vid" autoplay muted loop playsinline preload="metadata" poster="studio/media/video/four-sparks.webp">
-            <source src="studio/media/video/four-sparks.mp4" type="video/mp4">
-          </video>
-          <div class="studio-vid-foot">
-            <span>MINIMAX H3 · FOUR SPARKS (13.5 S) · 4 FILMS · 4 TRACKS · 6 STILLS</span>
-            <div class="studio-vid-acts">
-              <button type="button" id="xyz-vid-mute">Unmute</button>
-              <a href="studio/">Open Full Cinema Studio ↗</a>
-            </div>
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · LOCAL AI STUDIO</p>
+            <h2 class="section-title">Cinema, music &amp; 2.7K stills</h2>
+            <p class="section-sub">Every film, full-length track, and native 2752×1536 photograph rendered locally on owned DGX Spark silicon.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="studio/">Open Full Cinema Studio ↗</a>
+            <a class="btn btn-outline" href="songs/">Song Shop (24 Tracks) ↗</a>
           </div>
         </div>
-        <div class="still-strip">
-          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/coastal-lighthouse.webp" alt="Twilight Lighthouse 2.7K" loading="lazy"></a>
-          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/neon-vacancy.webp" alt="Roadside Vacancy 2.7K" loading="lazy"></a>
-          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/drones-dusk.webp" alt="Suburban Dusk Patrol 2.7K" loading="lazy"></a>
-          <a class="still-tile" href="studio/#darkroom"><img src="studio/media/art/tonkotsu-ramen.webp" alt="Tonkotsu Ramen 2.7K" loading="lazy"></a>
+
+        <div class="cinema-grid">
+          <article class="cinema-card">
+            <div class="cinema-media">
+              <video id="koi-video" poster="assets/media/koi-poster.webp" autoplay muted loop playsinline preload="metadata">
+                <source src="assets/media/koi-loop.mp4" type="video/mp4">
+              </video>
+              <button class="video-toggle" type="button" data-video="koi-video" aria-pressed="true">Pause</button>
+            </div>
+            <div class="play-body">
+              <p class="spec-label">MINIMAX H3 · 1280×704 · 10.2 S</p>
+              <h3 style="font-size:1.05rem;">Koi Motion Study</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Photorealistic continuous circular motion rendered locally across two DGX Sparks.</p>
+            </div>
+          </article>
+          <article class="cinema-card">
+            <div class="cinema-media">
+              <video id="rain-video" poster="assets/media/rain-window-poster.webp" autoplay muted loop playsinline preload="metadata">
+                <source src="assets/media/rain-window.mp4" type="video/mp4">
+              </video>
+              <button class="video-toggle" type="button" data-video="rain-video" aria-pressed="true">Pause</button>
+            </div>
+            <div class="play-body">
+              <p class="spec-label">MINIMAX H3 · MACRO ZOOM · LOCAL SILICON</p>
+              <h3 style="font-size:1.05rem;">Neon Rain Window</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Handheld close-up rain streaking across steamy neon-lit glass — single continuous shot.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="stills-grid">
+          <figure class="still-card" style="margin:0;">
+            <img class="still-img" src="studio/media/art/coastal-lighthouse.webp" width="1376" height="768" alt="Twilight Lighthouse 2.7K" data-lightbox data-caption="Twilight Lighthouse 2.7K — native 2752×1536 local render.">
+          </figure>
+          <figure class="still-card" style="margin:0;">
+            <img class="still-img" src="studio/media/art/neon-vacancy.webp" width="1376" height="768" alt="Roadside Vacancy 2.7K" data-lightbox data-caption="Roadside Vacancy 2.7K — native 2752×1536 local render.">
+          </figure>
+          <figure class="still-card" style="margin:0;">
+            <img class="still-img" src="studio/media/art/drones-dusk.webp" width="1376" height="768" alt="Suburban Dusk Patrol 2.7K" data-lightbox data-caption="Suburban Dusk Patrol 2.7K — native 2752×1536 local render.">
+          </figure>
+          <figure class="still-card" style="margin:0;">
+            <img class="still-img" src="studio/media/art/cypress-bayou.webp" width="1376" height="768" alt="Moonlit Cypress Bayou 2.7K" data-lightbox data-caption="Moonlit Cypress Bayou 2.7K — native 2752×1536 local render.">
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 02. PLAY — 2×2 ARCHITECTURAL HAIRLINE SHOWCASE -->
-    <section class="sec sec-border" id="play" aria-labelledby="play-h">
-      <div class="sec-top">
-        <div>
-          <p class="sec-idx">02 / LIVE BROWSER BUILDS</p>
-          <h2 id="play-h">Things to play with</h2>
+    <section class="section" id="play">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · LIVE BUILDS &amp; TOOLS</p>
+            <h2 class="section-title">Things to play with</h2>
+            <p class="section-sub">Phone-first browser games, live Bitcoin mempool visualization, and open-source local agent tooling.</p>
+          </div>
         </div>
-        <p>Phone-first browser games and real-time simulations, tested against the same public checklists I use on tools.</p>
+
+        <article class="play-card" style="margin-bottom:1.25rem;">
+          <div class="play-thumb contain" style="aspect-ratio:16/9;background:#0A0B10;">
+            <img src="assets/media/agent-lights.webp" width="1200" height="675" alt="Agent Lights Rave Neon pill with live agent dots, quota battery gauges, Cloud Orch equalizer, and Neon Glass Hover HUD" data-lightbox data-caption="Agent Lights (Rave Neon UI) — always-on-top Windows overlay for AI coding agents on Linux.">
+          </div>
+          <div class="play-body">
+            <p class="spec-label">OPEN SOURCE · RAVE NEON OVERLAY</p>
+            <h3 style="font-size:1.15rem;">Agent Lights</h3>
+            <p style="color:var(--muted);font-size:0.92rem;">Always-on-top Windows pill with live agent dots, quota battery gauges, Cloud Orch equalizer toggle, and Neon Glass Hover HUD.</p>
+            <div class="card-links">
+              <a class="btn btn-outline" href="https://github.com/Coinupbtc/agent-lights">View on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="play-grid">
+          <article class="play-card">
+            <div class="play-thumb">
+              <img src="assets/previews/arcade.webp" width="1376" height="860" alt="The Arcade — 22 phone-first browser games">
+            </div>
+            <div class="play-body">
+              <p class="spec-label">22 TITLES · PHONE-FIRST</p>
+              <h3 style="font-size:1.05rem;">The Arcade</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Twenty-two original browser games tuned for touch and keyboard.</p>
+              <div class="card-links">
+                <a class="btn btn-outline" href="https://coinupbtc.com/arcade/">Play ↗</a>
+                <a class="btn btn-ghost" href="https://coinupbtc.com/arcade/quality.html">Quality report ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="play-card">
+            <div class="play-thumb">
+              <img src="assets/previews/blockfield.webp" width="1376" height="860" alt="Blockfield live Bitcoin mempool visualization">
+            </div>
+            <div class="play-body">
+              <p class="spec-label">LIVE DATA · MEMPOOL.SPACE</p>
+              <h3 style="font-size:1.05rem;">Blockfield</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Real-time Bitcoin mempool blocks rendered as a living field.</p>
+              <div class="card-links">
+                <a class="btn btn-outline" href="https://coinupbtc.com/bitcoin-blockfield/">Open ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="play-card">
+            <div class="play-thumb">
+              <img src="assets/previews/falling-sand.webp" width="1376" height="860" alt="Falling Sand 25-element physics sandbox">
+            </div>
+            <div class="play-body">
+              <p class="spec-label">SANDBOX · 25 ELEMENTS</p>
+              <h3 style="font-size:1.05rem;">Falling Sand</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">A 25-element cellular physics sandbox in a single page.</p>
+              <div class="card-links">
+                <a class="btn btn-outline" href="https://coinupbtc.com/falling-sand/">Open ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="play-card">
+            <div class="play-thumb">
+              <img src="assets/previews/gravity-lander.webp" width="1376" height="860" alt="Gravity Lander 3D WebGL flight simulator">
+            </div>
+            <div class="play-body">
+              <p class="spec-label">3D FLIGHT SIM · WEBGL</p>
+              <h3 style="font-size:1.05rem;">Gravity Lander</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">A WebGL lunar lander with real thrust physics and terrain.</p>
+              <div class="card-links">
+                <a class="btn btn-outline" href="https://coinupbtc.com/gravity-lander/">Open ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-
-      <ul class="grid-2">
-        <li class="tile">
-          <a class="tile-shot" href="https://coinupbtc.com/arcade/"><img src="assets/previews/arcade.webp" alt="The Arcade storefront" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>ARCADE</span><strong>22 TITLES · 11 PASSING</strong></div>
-            <h3>The Arcade</h3>
-            <p>22 phone-first browser games — horde survivors, bridge physics, tower defense, rhythm, and FPS — each graded publicly.</p>
-            <div class="tile-foot">
-              <a class="go" href="https://coinupbtc.com/arcade/">Open Arcade →</a>
-              <a class="ref" href="https://coinupbtc.com/arcade/quality.html">Quality checklist</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="https://coinupbtc.com/bitcoin-blockfield/"><img src="assets/previews/blockfield.webp" alt="Blockfield live Bitcoin mempool" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>LIVE DATA</span><strong>MEMPOOL.SPACE</strong></div>
-            <h3>Blockfield</h3>
-            <p>The live Bitcoin mempool rendered as a real-time block war with live fee floors, hashrate, and halving telemetry.</p>
-            <div class="tile-foot">
-              <a class="go" href="https://coinupbtc.com/bitcoin-blockfield/">Watch Live →</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="https://coinupbtc.com/falling-sand/"><img src="assets/previews/falling-sand.webp" alt="Falling Sand chemistry sim" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>SANDBOX</span><strong>25 ELEMENTS</strong></div>
-            <h3>Falling sand</h3>
-            <p>Cellular chemistry set with sand, water, lava, wood, fire, and miniature people. Load the bridge preset and stress-test it.</p>
-            <div class="tile-foot">
-              <a class="go" href="https://coinupbtc.com/falling-sand/">Launch Sandbox →</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="https://coinupbtc.com/gravity-lander/"><img src="assets/previews/gravity-lander.webp" alt="Gravity Lander 3D lunar descent" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>3D FLIGHT SIM</span><strong>THREE.JS WEBGL</strong></div>
-            <h3>Gravity lander</h3>
-            <p>Phone-first 3D lunar descent with real fuel burn, 360° attitude telemetry, and unforgiving touchdown speed limits.</p>
-            <div class="tile-foot">
-              <a class="go" href="https://coinupbtc.com/gravity-lander/">Fly Descent →</a>
-            </div>
-          </div>
-        </li>
-      </ul>
     </section>
 
-    <!-- 03. THE BENCH — 3×2 ARCHITECTURAL HAIRLINE INSTRUMENTS -->
-    <section class="sec sec-border" id="bench" aria-labelledby="bench-h">
-      <div class="sec-top">
-        <div>
-          <p class="sec-idx">03 / THE BENCH</p>
-          <h2 id="bench-h">Six measured instruments</h2>
+    <section class="section" id="bench">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · THE BENCH</p>
+            <h2 class="section-title">Six measured instruments</h2>
+            <p class="section-sub">Interactive browser tools tied directly to real hardware telemetry, serving benchmarks, and audit datasets.</p>
+          </div>
         </div>
-        <p>Interactive browser proofs backed by actual benchmark numbers from local serving, UI profiling, and agent audits.</p>
+
+        <div class="bench-grid">
+          <article class="bench-card">
+            <div class="bench-thumb"><img src="assets/previews/render-cost.webp" width="1376" height="860" alt="Render cost benchmark preview"></div>
+            <div class="bench-body">
+              <p class="spec-label">PERFORMANCE · 1,733×</p>
+              <h3 style="font-size:1rem;">Render cost</h3>
+              <p style="color:var(--muted);font-size:0.88rem;">O(N) row rebuild vs. O(1) targeted patch timed live on your CPU — 13 s → 7.5 ms at 516 records.</p>
+              <div class="card-links"><a class="btn btn-outline" href="demos/render-cost.html">Run ↗</a></div>
+            </div>
+          </article>
+          <article class="bench-card">
+            <div class="bench-thumb"><img src="assets/previews/spec-decode.webp" width="1376" height="860" alt="Speculative decoding benchmark preview"></div>
+            <div class="bench-body">
+              <p class="spec-label">AI SERVING · 34.3 → 74.5 T/S</p>
+              <h3 style="font-size:1rem;">Speculative decoding</h3>
+              <p style="color:var(--muted);font-size:0.88rem;">N-gram speculative decode speedup verified against a 19-check release gate.</p>
+              <div class="card-links">
+                <a class="btn btn-outline" href="demos/spec-decode.html">Run ↗</a>
+                <a class="btn btn-ghost" href="https://github.com/Coinupbtc/miaai35-tune/blob/main/REPORT.md#9-addendum-2026-07-09-v3-pass13-ngram-speculative-decode--kept--balanced-v3">Report ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="bench-card">
+            <div class="bench-thumb"><img src="assets/previews/memory-pack.webp" width="1376" height="860" alt="Memory packer calculator preview"></div>
+            <div class="bench-body">
+              <p class="spec-label">CAPACITY · 121 GiB / NODE</p>
+              <h3 style="font-size:1rem;">Memory packer</h3>
+              <p style="color:var(--muted);font-size:0.88rem;">Unified-memory packing calculator anchored to real load profiles (video model: 89.42 GiB on Rank 0).</p>
+              <div class="card-links">
+                <a class="btn btn-outline" href="demos/memory-pack.html">Run ↗</a>
+                <a class="btn btn-ghost" href="https://github.com/Coinupbtc/MiniMax-H3-2x-DGX-Spark/blob/main/docs/RESULTS.md#load-profile">Results ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="bench-card">
+            <div class="bench-thumb"><img src="assets/previews/context-carry.webp" width="1376" height="860" alt="Context carry audit preview"></div>
+            <div class="bench-body">
+              <p class="spec-label">AGENT AUDIT · 54× RE-READS</p>
+              <h3 style="font-size:1rem;">Context carry</h3>
+              <p style="color:var(--muted);font-size:0.88rem;">Oct 20–28 prompt audit: 50.8% of prompt reads were stale tool output.</p>
+              <div class="card-links"><a class="btn btn-outline" href="demos/context-carry.html">Run ↗</a></div>
+            </div>
+          </article>
+          <article class="bench-card">
+            <div class="bench-thumb"><img src="assets/previews/lean-audit.webp" width="1376" height="860" alt="Lean audit waste walk preview"></div>
+            <div class="bench-body">
+              <p class="spec-label">WASTE WALK · 7.6B TOKENS</p>
+              <h3 style="font-size:1rem;">Lean audit</h3>
+              <p style="color:var(--muted);font-size:0.88rem;">Toyota's 8 manufacturing wastes quantified across four months of local agent traces.</p>
+              <div class="card-links">
+                <a class="btn btn-outline" href="demos/lean-audit.html">Run ↗</a>
+                <a class="btn btn-ghost" href="https://github.com/Coinupbtc/lean-ai">Repo ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="bench-card">
+            <div class="bench-thumb"><img src="assets/previews/moire.webp" width="1376" height="860" alt="Moiré bench optical interference preview"></div>
+            <div class="bench-body">
+              <p class="spec-label">METROLOGY · 1% STEP</p>
+              <h3 style="font-size:1rem;">Moiré bench</h3>
+              <p style="color:var(--muted);font-size:0.88rem;">Interactive optical interference grating benchmark for sub-pixel metrology alignment.</p>
+              <div class="card-links"><a class="btn btn-outline" href="demos/moire.html">Run ↗</a></div>
+            </div>
+          </article>
+        </div>
       </div>
-
-      <ul class="grid-3">
-        <li class="tile">
-          <a class="tile-shot" href="demos/render-cost.html"><img src="assets/previews/render-cost.webp" alt="Render cost benchmark" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>PERFORMANCE</span><strong>1,733×</strong></div>
-            <h3>Render cost</h3>
-            <p>O(N) row rebuild vs. O(1) targeted patch timed live on your CPU (13 s → 7.5 ms at 516 records).</p>
-            <div class="tile-foot"><a class="go" href="demos/render-cost.html">Open Demo →</a></div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="demos/spec-decode.html"><img src="assets/previews/spec-decode.webp" alt="Speculative decoding simulator" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>AI SERVING</span><strong>34.3 → 74.5 T/S</strong></div>
-            <h3>Speculative decoding</h3>
-            <p>Sweep draft length and acceptance rate to locate the exact speculative speed-up envelope.</p>
-            <div class="tile-foot">
-              <a class="go" href="demos/spec-decode.html">Open Demo →</a>
-              <a class="ref" href="https://github.com/Coinupbtc/miaai35-tune/blob/main/REPORT.md#9-addendum-2026-07-09-v3-pass13-ngram-speculative-decode--kept--balanced-v3">Report §9</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="demos/memory-pack.html"><img src="assets/previews/memory-pack.webp" alt="Memory packer" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>CAPACITY</span><strong>121 GiB / NODE</strong></div>
-            <h3>Memory packer</h3>
-            <p>Plan multi-model placement across discrete DGX Spark nodes (video model: 89.42 GiB on Rank 0).</p>
-            <div class="tile-foot">
-              <a class="go" href="demos/memory-pack.html">Open Demo →</a>
-              <a class="ref" href="https://github.com/Coinupbtc/MiniMax-H3-2x-DGX-Spark/blob/main/docs/RESULTS.md#load-profile">Results</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="demos/context-carry.html"><img src="assets/previews/context-carry.webp" alt="Context carry simulator" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>AGENT AUDIT</span><strong>54× RE-READS</strong></div>
-            <h3>Context carry</h3>
-            <p>Oct 20–28 audit: 50.8% of prompt reads were stale tool output. Toggle pruning to measure recovery.</p>
-            <div class="tile-foot"><a class="go" href="demos/context-carry.html">Open Demo →</a></div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="demos/lean-audit.html"><img src="assets/previews/lean-audit.webp" alt="Lean audit dashboard" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>WASTE WALK</span><strong>7.6B TOKENS</strong></div>
-            <h3>Lean audit</h3>
-            <p>Four-month Hermes Agent token-stream breakdown: WIP Inventory, Overprocessing, and Value-Add.</p>
-            <div class="tile-foot">
-              <a class="go" href="demos/lean-audit.html">Open Audit →</a>
-              <a class="ref" href="https://github.com/Coinupbtc/lean-ai">leanaudit</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="tile">
-          <a class="tile-shot" href="demos/moire.html"><img src="assets/previews/moire.webp" alt="Moiré optical bench" loading="lazy"></a>
-          <div class="tile-body">
-            <div class="tile-meta"><span>METROLOGY</span><strong>1% STEP</strong></div>
-            <h3>Moiré bench</h3>
-            <p>Optical vernier interference: shift one lattice spacing by 1% and watch phase error amplify.</p>
-            <div class="tile-foot"><a class="go" href="demos/moire.html">Open Demo →</a></div>
-          </div>
-        </li>
-      </ul>
     </section>
 
-    <!-- 04. FIELD NOTES -->
-    <section class="sec sec-border" id="notes" aria-labelledby="notes-h">
-      <div class="sec-top">
-        <div>
-          <p class="sec-idx">04 / FIELD NOTES</p>
-          <h2 id="notes-h">Write-ups</h2>
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 · FIELD NOTES</p>
+            <h2 class="section-title">Write-ups</h2>
+          </div>
         </div>
-      </div>
-
-      <ul class="notes">
-        <li>
+        <div class="notes-list">
           <a class="note-row" href="notes/lean-ai.html">
-            <span class="note-idx">01</span>
             <div>
-              <h3>Lean AI</h3>
-              <p>Four months of Hermes Agent audited like a factory line: 7.6 billion tokens read to write 36 million.</p>
+              <h3 style="font-size:1rem;">Lean AI</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Measuring manufacturing's eight wastes across four months of local agent work.</p>
             </div>
-            <span class="note-stat">7.6B → 36M TOK</span>
+            <span class="badge badge-gold">7.6B → 36M TOK</span>
+            <span aria-hidden="true">→</span>
           </a>
-        </li>
-        <li>
           <a class="note-row" href="notes/hermes-agent-two-sparks.html">
-            <span class="note-idx">02</span>
             <div>
-              <h3>Hermes Agent on two DGX Sparks</h3>
-              <p>Running local DeepSeek-V4.1 daily, the three upstream engine patches, and lessons checked against code.</p>
+              <h3 style="font-size:1rem;">Hermes Agent on two DGX Sparks</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Three upstream fixes for reliable multi-node local agent serving.</p>
             </div>
-            <span class="note-stat">3 UPSTREAM FIXES</span>
+            <span class="badge badge-cyan">3 UPSTREAM FIXES</span>
+            <span aria-hidden="true">→</span>
           </a>
-        </li>
-        <li>
           <a class="note-row" href="notes/prefill-interleave.html">
-            <span class="note-idx">03</span>
             <div>
-              <h3>A 90-second stall, fixed</h3>
-              <p>Long prefill prompts froze every concurrent session on dual Sparks — root cause, upstream patch, and measurements.</p>
+              <h3 style="font-size:1rem;">A 90-second stall, fixed</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">How prefill interleaving eliminated interactive stalls under concurrent load.</p>
             </div>
-            <span class="note-stat">90S → 1.3S STALL</span>
+            <span class="badge badge-pass">90S → 1.3S STALL</span>
+            <span aria-hidden="true">→</span>
           </a>
-        </li>
-      </ul>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <span>© 2026 Coinupbtc · Zero trackers · Press ⌘K</span>
-    <div class="foot-links">
-      <a href="studio/">Studio</a>
-      <a href="https://coinupbtc.com/">coinupbtc.com</a>
-      <a href="https://github.com/Coinupbtc">GitHub</a>
-      <a href="https://x.com/coinupbtc">X</a>
+  <footer class="footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;width:100%;">
+      <span>© 2026 Coinupbtc · Zero trackers · Press ⌘K</span>
+      <span style="display:flex;flex-wrap:wrap;gap:1rem;">
+        <a href="studio/">Studio</a>
+        <a href="songs/">Songs</a>
+        <a href="https://coinupbtc.com/">coinupbtc.com</a>
+        <a href="https://github.com/Coinupbtc">GitHub</a>
+        <a href="https://x.com/coinupbtc">X</a>
+      </span>
     </div>
   </footer>
 
-  <!-- Silent ⌘K Command Palette -->
-  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation">
-    <div class="modal">
-      <div class="cmd-wrap">
-        <span style="font:500 0.72rem/1 var(--mono); color:var(--mute)">⌘K</span>
-        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to Studio, builds, bench demos, or notes..." autocomplete="off">
-        <button class="modal-close" type="button" id="cmd-close">ESC</button>
+  <div id="lightbox-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <div class="lightbox-card">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.85rem 1rem;border-top:1px solid var(--border-subtle);">
+        <span id="lightbox-cap" style="font-size:0.82rem;color:var(--muted);"></span>
+        <span style="display:flex;align-items:center;gap:0.5rem;">
+          <span id="lightbox-count" class="spec-label"></span>
+          <button id="lightbox-prev" class="icon-btn" type="button" aria-label="Previous image">←</button>
+          <button id="lightbox-next" class="icon-btn" type="button" aria-label="Next image">→</button>
+          <button id="lightbox-close" class="icon-btn" type="button" aria-label="Close lightbox">✕</button>
+        </span>
       </div>
-      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
     </div>
   </div>
 
-  <script src="assets/vendor/three.min.js"></script>
-  <script>
-    (function () {
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <div id="cmd-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+        <span class="spec-label">Command Palette</span>
+        <button id="cmd-close" class="icon-btn" type="button" aria-label="Close command palette">✕</button>
+      </div>
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a page or action…" aria-label="Search commands" autocomplete="off">
+      <ul id="cmd-list" role="listbox" aria-label="Commands" style="list-style:none;margin:0.75rem 0 0;padding:0;display:grid;gap:0.15rem;"></ul>
+    </div>
+  </div>
 
-      /* Studio ambient mute */
-      var sVid = document.getElementById('xyz-studio-vid'), sMute = document.getElementById('xyz-vid-mute');
-      if (sVid && sMute) {
-        sMute.addEventListener('click', function () {
-          sVid.muted = !sVid.muted;
-          if (!sVid.muted && sVid.paused) { var p = sVid.play(); if (p && p.catch) p.catch(function () {}); }
-          sMute.textContent = sVid.muted ? 'Unmute' : 'Mute';
-        });
-      }
-
-      /* =======================================================================
-         THREE.JS PBR 3D 4-NODE NVIDIA DGX SPARK CLUSTER + TP4 OPTICAL RING
-         ======================================================================= */
-      var canvas = document.getElementById('cluster-3d');
-      var heroEl = document.getElementById('hero');
-      var btnAssem = document.getElementById('btn-assembled');
-      var btnExpl = document.getElementById('btn-exploded');
-      var btnLoad = document.getElementById('btn-load');
-      var hudMode = document.getElementById('hud-mode');
-
-      var explodeTarget = 0, explodeCur = 0;
-      var loadMode = false;
-      var scrollP = 0;
-
-      window.addEventListener('scroll', function () {
-        scrollP = Math.max(0, Math.min(1, window.scrollY / Math.max(1, heroEl.offsetHeight)));
-      }, { passive: true });
-
-      btnAssem.addEventListener('click', function () {
-        explodeTarget = 0;
-        btnAssem.setAttribute('aria-pressed', 'true');
-        btnExpl.setAttribute('aria-pressed', 'false');
-      });
-      btnExpl.addEventListener('click', function () {
-        explodeTarget = 1;
-        btnAssem.setAttribute('aria-pressed', 'false');
-        btnExpl.setAttribute('aria-pressed', 'true');
-      });
-      btnLoad.addEventListener('click', function () {
-        loadMode = !loadMode;
-        btnLoad.setAttribute('aria-pressed', String(loadMode));
-        hudMode.textContent = loadMode ? 'TP4 INFERENCE · ACTIVE' : 'STANDBY';
-      });
-
-      var drag = { down: false, lx: 0, ly: 0, rotY: -0.52, rotX: 0.24, tY: -0.52, tX: 0.24 };
-      canvas.addEventListener('pointerdown', function (e) { drag.down = true; drag.lx = e.clientX; drag.ly = e.clientY; });
-      window.addEventListener('pointerup', function () { drag.down = false; });
-      window.addEventListener('pointermove', function (e) {
-        if (drag.down) {
-          drag.tY += (e.clientX - drag.lx) * 0.008;
-          drag.tX = Math.max(-0.2, Math.min(0.75, drag.tX + (e.clientY - drag.ly) * 0.006));
-          drag.lx = e.clientX; drag.ly = e.clientY;
-        }
-      }, { passive: true });
-
-      function buildStudioEnv(renderer) {
-        var pmrem = new THREE.PMREMGenerator(renderer);
-        var env = new THREE.Scene();
-        env.background = new THREE.Color(0x030305);
-        var wMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        var sMat = new THREE.MeshBasicMaterial({ color: 0xa0a8b8 });
-        var top = new THREE.Mesh(new THREE.PlaneGeometry(22, 8), wMat);
-        top.position.set(0, 9, 2); top.rotation.x = Math.PI / 2; env.add(top);
-        var right = new THREE.Mesh(new THREE.PlaneGeometry(12, 10), sMat);
-        right.position.set(12, 3, 2); right.rotation.y = -Math.PI / 2; env.add(right);
-        var left = new THREE.Mesh(new THREE.PlaneGeometry(8, 12), new THREE.MeshBasicMaterial({ color: 0x565c68 }));
-        left.position.set(-12, 4, 5); left.rotation.y = Math.PI / 2; env.add(left);
-        var back = new THREE.Mesh(new THREE.PlaneGeometry(20, 3), wMat);
-        back.position.set(0, 3, -12); env.add(back);
-        var tex = pmrem.fromScene(env, 0.04).texture;
-        pmrem.dispose();
-        return tex;
-      }
-
-      if (window.THREE) {
-        try {
-          var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-          renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.28;
-
-          var scene = new THREE.Scene();
-          scene.background = new THREE.Color(0x000000);
-          scene.environment = buildStudioEnv(renderer);
-
-          var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-          camera.position.set(0, 1.85, 10.6);
-
-          var key = new THREE.DirectionalLight(0xffffff, 4.4);
-          key.position.set(6, 10, 8); scene.add(key);
-          var frontFill = new THREE.DirectionalLight(0xe4eaf6, 2.2);
-          frontFill.position.set(-3, 3, 9); scene.add(frontFill);
-          var rim = new THREE.DirectionalLight(0xd8e2f5, 2.8);
-          rim.position.set(-7, 5, -6); scene.add(rim);
-          var ringLight = new THREE.PointLight(0xffffff, 4.5, 16);
-          ringLight.position.set(1.5, 1.0, 1.5); scene.add(ringLight);
-
-          var cluster = new THREE.Group();
-          scene.add(cluster);
-
-          /* Materials: Brushed Dark Titanium, Machined Silver, Satin Louvers, Optical Die */
-          var obsidian = new THREE.MeshStandardMaterial({ color: 0x22252d, metalness: 0.88, roughness: 0.24 });
-          var titanium = new THREE.MeshStandardMaterial({ color: 0xd8dde8, metalness: 0.96, roughness: 0.15 });
-          var darkFin = new THREE.MeshStandardMaterial({ color: 0x12141a, metalness: 0.86, roughness: 0.3 });
-          var siliconDie = new THREE.MeshStandardMaterial({ color: 0x4b5568, metalness: 0.98, roughness: 0.08 });
-          var statusLedMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.8 });
-          var dieGlowMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.25 });
-
-          /* Reflective Architectural Slate Floor + Subtle Hairline Grid */
-          var floorGrid = new THREE.GridHelper(14, 28, 0x2c2e36, 0x14151a);
-          floorGrid.position.y = -1.02;
-          cluster.add(floorGrid);
-
-          /* Build 4 DGX Spark Nodes Standing Side-by-Side */
-          var nodes = [];
-          var spacingBase = 0.98;
-          for (var i = 0; i < 4; i++) {
-            var node = new THREE.Group();
-            var baseX = (i - 1.5) * spacingBase;
-            node.position.set(baseX, 0, 0);
-
-            /* Outer Anodized Chassis Shell (slides UP in exploded view!) */
-            var shell = new THREE.Group();
-            var body = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.92, 1.64), obsidian);
-            shell.add(body);
-            /* Machined Titanium Front Frame Bezel */
-            var frontRimT = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.032, 0.04), titanium);
-            frontRimT.position.set(0, 0.955, 0.82); shell.add(frontRimT);
-            var frontRimB = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.032, 0.04), titanium);
-            frontRimB.position.set(0, -0.955, 0.82); shell.add(frontRimB);
-            var frontRimL = new THREE.Mesh(new THREE.BoxGeometry(0.032, 1.92, 0.04), titanium);
-            frontRimL.position.set(-0.335, 0, 0.82); shell.add(frontRimL);
-            var frontRimR = new THREE.Mesh(new THREE.BoxGeometry(0.032, 1.92, 0.04), titanium);
-            frontRimR.position.set(0.335, 0, 0.82); shell.add(frontRimR);
-            /* Machined Vertical Intake Louvers on Front Face */
-            for (var f = 0; f < 9; f++) {
-              var fin = new THREE.Mesh(new THREE.BoxGeometry(0.016, 1.56, 0.05), darkFin);
-              fin.position.set(-0.24 + f * 0.06, 0, 0.825);
-              shell.add(fin);
-            }
-            /* Signature Minimal Optical Status Blade */
-            var led = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.42, 0.02), statusLedMat);
-            led.position.set(0.24, 0.56, 0.835);
-            shell.add(led);
-            node.add(shell);
-
-            /* Internal Compute Core Slab + Silicon Die (revealed on Explode!) */
-            var core = new THREE.Group();
-            var pcb = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.62, 1.38), darkFin);
-            core.add(pcb);
-            var die = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.56, 0.56), siliconDie);
-            die.position.set(0.02, 0.08, 0.05);
-            core.add(die);
-            var dieRing = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.6, 0.6), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.35 }));
-            dieRing.position.copy(die.position);
-            core.add(dieRing);
-            var heatPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.48, 16), titanium);
-            heatPipe.position.set(-0.08, 0, -0.35);
-            core.add(heatPipe);
-            var dieGlow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.48), dieGlowMat);
-            dieGlow.position.set(0.02, -0.38, 0.05);
-            core.add(dieGlow);
-            node.add(core);
-
-            cluster.add(node);
-            nodes.push({ grp: node, shell: shell, core: core, baseX: baseX, idx: i });
-          }
-
-          /* Optical TP4 Interconnect Ring Cables + Animated Light Packets */
-          var ringCurvePts = [
-            new THREE.Vector3(-1.47, -0.58, -0.82),
-            new THREE.Vector3(-0.49, -0.58, -1.24),
-            new THREE.Vector3(0.49, -0.58, -1.24),
-            new THREE.Vector3(1.47, -0.58, -0.82),
-            new THREE.Vector3(1.92, -0.58, 0.0),
-            new THREE.Vector3(1.47, -0.58, 1.12),
-            new THREE.Vector3(0.0, -0.58, 1.35),
-            new THREE.Vector3(-1.47, -0.58, 1.12),
-            new THREE.Vector3(-1.92, -0.58, 0.0)
-          ];
-          var ringCurve = new THREE.CatmullRomCurve3(ringCurvePts, true);
-          var ringTube = new THREE.Mesh(
-            new THREE.TubeGeometry(ringCurve, 128, 0.014, 10, true),
-            new THREE.MeshStandardMaterial({ color: 0x8a909e, metalness: 0.9, roughness: 0.2, transparent: true, opacity: 0.72 })
-          );
-          cluster.add(ringTube);
-
-          var packets = [];
-          var pktGeo = new THREE.SphereGeometry(0.042, 12, 12);
-          var pktMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-          for (var pk = 0; pk < 14; pk++) {
-            var mesh = new THREE.Mesh(pktGeo, pktMat);
-            cluster.add(mesh);
-            packets.push({ mesh: mesh, offset: pk / 14 });
-          }
-
-          function resize3D() {
-            var r = heroEl.getBoundingClientRect();
-            var w = Math.max(320, r.width), h = Math.max(520, r.height);
-            renderer.setSize(w, h, false);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            cluster.position.x = w > 980 ? 1.65 : 0;
-            cluster.position.y = w > 980 ? 0.58 : 0.62;
-            cluster.scale.setScalar(w > 980 ? 0.96 : 0.62);
-          }
-          resize3D();
-          window.addEventListener('resize', resize3D, { passive: true });
-
-          var phase = 0;
-          function animate(now) {
-            var dt = 0.016;
-            if (!drag.down && !reduced) drag.tY += 0.0018;
-            drag.rotY += (drag.tY - drag.rotY) * 0.07;
-            drag.rotX += (drag.tX - drag.rotX) * 0.07;
-
-            var wantExpl = Math.max(explodeTarget, scrollP * 1.15);
-            explodeCur += (wantExpl - explodeCur) * 0.08;
-
-            /* Explode 4 Sparks horizontally + lift chassis shells to expose internal dies */
-            nodes.forEach(function (n) {
-              var spread = (n.idx - 1.5) * (spacingBase + explodeCur * 0.48);
-              n.grp.position.x = spread;
-              n.shell.position.y = explodeCur * 1.15;
-              n.shell.position.z = explodeCur * 0.35;
-              n.core.position.y = -explodeCur * 0.18;
-              n.core.rotation.y = explodeCur * 0.35;
-            });
-
-            /* Animate optical light packets along the 4-node ring */
-            var speed = loadMode ? 0.36 : 0.09;
-            phase = (phase + dt * speed) % 1;
-            packets.forEach(function (pk) {
-              var u = (phase + pk.offset) % 1;
-              pk.mesh.position.copy(ringCurve.getPointAt(u));
-              pk.mesh.scale.setScalar(loadMode ? 1.35 : 0.85);
-            });
-            statusLedMat.emissiveIntensity = loadMode ? 2.8 + Math.sin(now * 0.012) * 0.9 : 1.4;
-            dieGlowMat.emissiveIntensity = loadMode ? 2.4 : 0.65;
-            ringLight.intensity = loadMode ? 5.5 : 2.8;
-
-            cluster.rotation.y = drag.rotY + scrollP * 0.95;
-            cluster.rotation.x = drag.rotX;
-
-            renderer.render(scene, camera);
-            if (!reduced) requestAnimationFrame(animate);
-          }
-          requestAnimationFrame(animate);
-        } catch (err) {}
-      }
-
-      /* Silent ⌘K Command Palette */
-      var cmdModal = document.getElementById('cmd-modal'), cmdInput = document.getElementById('cmd-input'), cmdList = document.getElementById('cmd-list');
-      var cmdItems = [
-        { label: 'Local AI Studio', cat: 'Studio', href: 'studio/' },
-        { label: 'The Arcade (22 games)', cat: 'Play', href: 'https://coinupbtc.com/arcade/' },
-        { label: 'Blockfield (live Bitcoin mempool)', cat: 'Play', href: 'https://coinupbtc.com/bitcoin-blockfield/' },
-        { label: 'Falling sand', cat: 'Play', href: 'https://coinupbtc.com/falling-sand/' },
-        { label: 'Gravity lander', cat: 'Play', href: 'https://coinupbtc.com/gravity-lander/' },
-        { label: 'Render cost (13s → 7.5ms)', cat: 'Bench', href: 'demos/render-cost.html' },
-        { label: 'Speculative decoding', cat: 'Bench', href: 'demos/spec-decode.html' },
-        { label: 'Memory packer', cat: 'Bench', href: 'demos/memory-pack.html' },
-        { label: 'Context carry', cat: 'Bench', href: 'demos/context-carry.html' },
-        { label: 'Lean audit', cat: 'Bench', href: 'demos/lean-audit.html' },
-        { label: 'Moiré bench', cat: 'Bench', href: 'demos/moire.html' },
-        { label: 'Quality Engineering Dossier (coinupbtc.com)', cat: 'Site', href: 'https://coinupbtc.com/' }
-      ];
-      var sel = 0, filt = cmdItems;
-      function drawCmd() {
-        var q = cmdInput.value.trim().toLowerCase();
-        filt = cmdItems.filter(function (it) { return !q || it.label.toLowerCase().indexOf(q) >= 0 || it.cat.toLowerCase().indexOf(q) >= 0; });
-        sel = Math.min(sel, Math.max(0, filt.length - 1));
-        cmdList.innerHTML = '';
-        filt.forEach(function (it, idx) {
-          var li = document.createElement('li');
-          var a = document.createElement('a');
-          a.className = 'cmd-item'; a.href = it.href;
-          a.setAttribute('aria-selected', String(idx === sel));
-          a.innerHTML = '<span>' + it.label + '</span><small>' + it.cat + '</small>';
-          li.appendChild(a); cmdList.appendChild(li);
-        });
-      }
-      document.getElementById('cmd-close').addEventListener('click', function () { cmdModal.removeAttribute('data-open'); });
-      cmdModal.addEventListener('click', function (e) { if (e.target === cmdModal) cmdModal.removeAttribute('data-open'); });
-      cmdInput.addEventListener('input', function () { sel = 0; drawCmd(); });
-      document.addEventListener('keydown', function (e) {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          if (cmdModal.getAttribute('data-open') === 'true') cmdModal.removeAttribute('data-open');
-          else { cmdModal.setAttribute('data-open', 'true'); cmdInput.value = ''; sel = 0; drawCmd(); setTimeout(function () { cmdInput.focus(); }, 20); }
-        } else if (e.key === 'Escape') { cmdModal.removeAttribute('data-open'); }
-        else if (cmdModal.getAttribute('data-open') === 'true') {
-          if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(filt.length - 1, sel + 1); drawCmd(); }
-          if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); drawCmd(); }
-          if (e.key === 'Enter' && filt[sel]) window.location.href = filt[sel].href;
-        }
-      });
-    })();
-  </script>
+  <script src="assets/js/lab-main.js" defer></script>
 </body>
 </html>
