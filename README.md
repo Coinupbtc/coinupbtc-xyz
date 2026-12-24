@@ -43,4 +43,4 @@ Or open `index.html` directly; every page works locally (Host needs a static ser
 ## Contact
 
 Pseudonymous: no real name, employer, phone or street address.
-[GitHub](https://github.com/Coinupbtc) · [X @coinupbtc](https://x.com/coinupbtc) · coinupbtc@gmail.com
+[GitHub](https://github.com/Coinupbtc) · [X @coinupbtc](https://x.com/coinupbtc)
